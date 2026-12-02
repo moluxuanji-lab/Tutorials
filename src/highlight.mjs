@@ -1,4 +1,4 @@
-// 轻量语法高亮器：按行处理，覆盖本教程站使用的 powershell / bash / python / cmake / cpp / json / 纯文本。
+// 轻量语法高亮器：按行处理，覆盖本教程站使用的 powershell / bash / python / cmake / cpp / json / yaml / 纯文本。
 
 const PS_KEYWORDS =
   'if|elseif|else|switch|foreach|for|while|do|until|try|catch|finally|throw|return|function|param|begin|process|end|filter|class|enum|using|trap|exit|break|continue|in|default';
@@ -261,6 +261,46 @@ function highlightPython(code) {
     .join('\n');
 }
 
+// ---- YAML：注释、字符串、行首键名、${{ }} 表达式
+
+const YAML_RE =
+  /(#[^\n]*)|("(?:[^"\\]|\\.)*")|('(?:[^']*)')|(\$\{\{[^}]*\}\})|(\b(?:true|false|null)\b)|(\b\d+(?:\.\d+)?\b)/g;
+
+const YAML_CLASS = ['tok-comment', 'tok-string', 'tok-string', 'tok-var', 'tok-keyword', 'tok-num'];
+
+const YAML_KEY_RE = /^(\s*(?:-\s+)*)([^\s#][^:]*?)(:)(\s|$)/;
+
+function withYamlVars(html) {
+  return html.replace(/\$\{\{[^}]*\}\}/g, '<span class="tok-var">$&</span>');
+}
+
+function highlightYaml(code) {
+  return code
+    .split('\n')
+    .map((line) => {
+      const key = YAML_KEY_RE.exec(line);
+      let head = '';
+      let rest = line;
+      if (key) {
+        head =
+          escapeHtml(key[1]) +
+          '<span class="tok-param">' +
+          escapeHtml(key[2]) +
+          '</span>' +
+          key[3] +
+          (key[4] || '');
+        rest = line.slice(key[0].length);
+      }
+      const body = tokenize(rest, YAML_RE, YAML_CLASS, (group, text) =>
+        group <= 2 && text.includes('${')
+          ? '<span class="' + YAML_CLASS[group] + '">' + withYamlVars(escapeHtml(text)) + '</span>'
+          : null
+      );
+      return head + body;
+    })
+    .join('\n');
+}
+
 export function escapeHtml(input) {
   return String(input)
     .replace(/&/g, '&amp;')
@@ -381,6 +421,7 @@ export function highlight(code, lang = 'text') {
   if (l === 'cmake') return highlightCMake(code);
   if (l === 'cpp' || l === 'c') return highlightCpp(code);
   if (l === 'json') return highlightJson(code);
+  if (l === 'yaml') return highlightYaml(code);
   return escapeHtml(code);
 }
 
@@ -390,6 +431,7 @@ export function normalizeLang(lang) {
   if (['bash', 'sh', 'shell', 'console'].includes(l)) return 'bash';
   if (['python', 'py', 'python3', 'py3'].includes(l)) return 'python';
   if (['text', 'output', 'plain'].includes(l)) return 'text';
+  if (['yaml', 'yml'].includes(l)) return 'yaml';
   if (['cpp', 'c++', 'cxx', 'cc'].includes(l)) return 'cpp';
   if (l === 'c') return 'c';
   return l;

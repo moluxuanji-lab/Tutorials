@@ -88,6 +88,17 @@ CONFIG 模式按 “前缀 + 固定子路径” 搜索。最常用的控制手�
 
 环境变量 ``PATH``、``CMAKE_PREFIX_PATH`` 也会参与搜索，这正是 “装好的库找不到” 时应依次检查的三处：``CMAKE_PREFIX_PATH`` → ``<包>_ROOT`` → ``<包>_DIR``。
 
+两个影响搜索策略的变量：
+
+.. code-block:: cmake
+
+   # 同名包两种模式都有时，优先用 CONFIG（库自带的 Config 通常维护更好）
+   set(CMAKE_FIND_PACKAGE_PREFER_CONFIG ON)
+
+   # 细粒度关闭搜索范围，加速配置或收敛行为（3.16+）
+   set(CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH OFF)   # 不再搜 PATH
+   set(CMAKE_FIND_USE_PACKAGE_REGISTRY OFF)          # 不搜用户包注册表
+
 四、可选依赖与组件
 ------------------
 

@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GitHub Actions · Git</title>
+<meta name="description" content="理解 Workflow、Event、Job、Step、Action、Runner 核心概念，掌握触发事件、环境变量、Secrets、矩阵构建与常用 Actions，用五个实战示例搭建自动化流程。">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<script>(function(){try{var t=localStorage.getItem("pst-theme");if(!t){t=window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
+</head>
+<body class="page-doc" data-page="github-actions" data-base="../">
+<header class="site-header"><div class="header-inner"><button class="icon-btn menu-btn" type="button" aria-label="打开目录" data-menu-toggle><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><a class="brand" href="../index.html" aria-label="Tutorials 教程库 首页"><span class="brand-mark"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 7 4 5-4 5M12 17h7"/></svg></span><span class="brand-text">Tutorials<span class="brand-sub">教程库</span></span><span class="brand-badge">GT</span></a><nav class="header-nav"><a href="index.html">课程首页</a><a href="../index.html">全部教程</a><a href="github-actions.html" class="is-active">实战应用</a></nav><div class="header-actions"><button class="search-trigger" type="button" data-open-search><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.4-3.4"/></svg><span class="search-trigger__text">搜索教程</span><kbd class="search-trigger__kbd">Ctrl K</kbd></button><button class="icon-btn theme-btn" type="button" aria-label="切换主题" data-theme-toggle><svg class="icon-sun" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.4M12 19.6V22M2 12h2.4M19.6 12H22M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M19.1 4.9l-1.7 1.7M6.6 17.4l-1.7 1.7"/></svg><svg class="icon-moon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M20.5 14.4A8.6 8.6 0 0 1 9.6 3.5a8.6 8.6 0 1 0 10.9 10.9Z"/></svg></button></div></div><div class="scroll-progress" aria-hidden="true"><span class="scroll-progress__bar"></span></div></header><div class="drawer-backdrop" data-menu-close></div>
+<div class="layout">
+<aside class="sidebar" id="sidebar">
+<div class="sidebar-inner"><div class="side-course"><a class="side-back" href="../index.html">← 全部教程</a><a class="side-course__card" href="index.html"><span class="side-course__mark" style="background:linear-gradient(135deg,#f05033,#fca33d)">GT</span><span class="side-course__meta"><span class="side-course__name">Git</span><span class="side-course__desc">16 章 · 入门 → 进阶</span></span></a></div><div class="side-group"><p class="side-label">入门</p><ul class="side-list"><li><a class="side-link" href="tutorial.html"><span class="side-num">01</span><span class="side-text">Git 教程</span></a></li><li><a class="side-link" href="install-setup.html"><span class="side-num">02</span><span class="side-text">Git 安装配置</span></a></li></ul></div><div class="side-group"><p class="side-label">核心概念</p><ul class="side-list"><li><a class="side-link" href="workflow.html"><span class="side-num">03</span><span class="side-text">Git 工作流程</span></a></li><li><a class="side-link" href="workspace.html"><span class="side-num">04</span><span class="side-text">Git 工作区、暂存区和版本库</span></a></li><li><a class="side-link" href="create-repository.html"><span class="side-num">05</span><span class="side-text">Git 创建仓库</span></a></li></ul></div><div class="side-group"><p class="side-label">常用操作</p><ul class="side-list"><li><a class="side-link" href="basic-operations.html"><span class="side-num">06</span><span class="side-text">Git 基本操作</span></a></li><li><a class="side-link" href="branch.html"><span class="side-num">07</span><span class="side-text">Git 分支管理</span></a></li><li><a class="side-link" href="commit-history.html"><span class="side-num">08</span><span class="side-text">Git 查看提交历史</span></a></li></ul></div><div class="side-group"><p class="side-label">进阶</p><ul class="side-list"><li><a class="side-link" href="tag.html"><span class="side-num">09</span><span class="side-text">Git 标签</span></a></li><li><a class="side-link" href="flow.html"><span class="side-num">10</span><span class="side-text">Git Flow</span></a></li><li><a class="side-link" href="advance.html"><span class="side-num">11</span><span class="side-text">Git 进阶操作</span></a></li></ul></div><div class="side-group"><p class="side-label">协作与工具</p><ul class="side-list"><li><a class="side-link" href="remote-repo.html"><span class="side-num">12</span><span class="side-text">Git 远程仓库（Github）</span></a></li><li><a class="side-link" href="server.html"><span class="side-num">13</span><span class="side-text">Git 服务器搭建</span></a></li><li><a class="side-link" href="sourcetree.html"><span class="side-num">14</span><span class="side-text">Sourcetree 使用教程</span></a></li></ul></div><div class="side-group"><p class="side-label">实战与测验</p><ul class="side-list"><li><a class="side-link" href="quiz.html"><span class="side-num">15</span><span class="side-text">Git 测验</span></a></li><li><a class="side-link is-active" href="github-actions.html"><span class="side-num">16</span><span class="side-text">GitHub Actions</span></a></li></ul></div><div class="side-group"><p class="side-label">其他教程</p><ul class="side-list"><li><a class="side-link" href="../powershell/index.html"><span class="side-num">PS</span><span class="side-text">PowerShell</span></a></li><li><a class="side-link" href="../python/index.html"><span class="side-num">PY</span><span class="side-text">Python</span></a></li><li><a class="side-link" href="../cmake/index.html"><span class="side-num">CM</span><span class="side-text">CMake</span></a></li></ul></div></div></aside>
+<main class="main" id="main">
+<article class="doc"><nav class="breadcrumb" aria-label="面包屑"><a href="../index.html">教程库</a><span>/</span><a href="index.html">Git</a><span>/</span><span>实战与测验</span></nav><h1 class="doc-title">GitHub Actions</h1><p class="doc-lead">理解 Workflow、Event、Job、Step、Action、Runner 核心概念，掌握触发事件、环境变量、Secrets、矩阵构建与常用 Actions，用五个实战示例搭建自动化流程。</p><div class="doc-meta"><span>第 16 章</span><span class="doc-meta__dot"></span><span>约 41 分钟</span><span class="doc-meta__dot"></span><span>共 16 章</span></div><div class="doc-body">
+<p>GitHub Actions 是 GitHub 内置的自动化平台，允许你在代码仓库中直接定义并运行自动化流程，无需借助任何外部 CI/CD 工具。</p>
+<p>常见的用途包括：代码推送后自动运行测试、合并 PR 后自动部署到服务器、定时执行数据抓取脚本等。</p>
+<p>GitHub Actions 对<strong>公开仓库完全免费</strong>，私有仓库每月有 2,000 分钟的免费额度。</p>
+<h2 id="sec-1" class="doc-heading">一、核心概念</h2>
+<p>在开始编写配置文件之前，需要先理解以下几个核心概念，它们之间的层级关系如下：</p>
+<figure class="codeblock" data-lang="text"><div class="codeblock__bar"><span class="codeblock__lang">输出</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-text">仓库（Repository）
+└── Workflow（工作流）          ← 一个 .yml 文件 = 一个 Workflow
+    ├── Event（触发事件）        ← 什么情况下启动这个 Workflow，如 push、PR
+    └── Job（作业）× N          ← 一个 Workflow 可以包含多个并行或串行的 Job
+        ├── Runner（运行器）     ← 执行 Job 的服务器，如 ubuntu-latest
+        └── Step（步骤）× N     ← Job 内按顺序执行的一系列操作
+            ├── Action          ← 可复用的封装好的操作，如 actions/checkout
+            └── Run             ← 直接执行 Shell 命令</code></pre></figure>
+<div class="table-wrap"><table><caption>核心概念一览</caption><thead><tr><th>概念</th><th>说明</th><th>类比</th></tr></thead><tbody><tr><td><strong>Workflow（工作流）</strong></td><td>整个自动化流程，由一个 <code>.yml</code> 文件定义，存放在 <code>.github/workflows/</code> 目录下</td><td>一份完整的工作计划书</td></tr><tr><td><strong>Event（事件）</strong></td><td>触发 Workflow 运行的条件，如代码推送、创建 PR、定时任务等</td><td>计划书的启动条件</td></tr><tr><td><strong>Job（作业）</strong></td><td>Workflow 中的一个独立任务单元，每个 Job 运行在独立的虚拟机上，多个 Job 默认并行执行</td><td>计划书中的一个章节</td></tr><tr><td><strong>Step（步骤）</strong></td><td>Job 内按顺序执行的最小操作单元，可以是一条 Shell 命令，也可以是一个 Action</td><td>章节中的每一个具体步骤</td></tr><tr><td><strong>Action（动作）</strong></td><td>可复用的封装好的操作，来自 GitHub 官方、第三方或自己编写，通过 <code>uses</code> 引用</td><td>现成的工具模板</td></tr><tr><td><strong>Runner（运行器）</strong></td><td>执行 Job 的服务器，GitHub 提供 Ubuntu、Windows、macOS 三种托管环境</td><td>执行计划的工作人员</td></tr></tbody></table></div>
+<h2 id="sec-2" class="doc-heading">二、创建第一个 Workflow</h2>
+<p><strong>1、目录结构</strong></p>
+<p>所有 Workflow 文件必须存放在仓库根目录的 <code>.github/workflows/</code> 文件夹下，文件名以 <code>.yml</code> 或 <code>.yaml</code> 结尾，文件名可以自定义：</p>
+<figure class="codeblock" data-lang="text"><div class="codeblock__bar"><span class="codeblock__lang">输出</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-text">your-repo/
+├── .github/
+│   └── workflows/
+│       ├── ci.yml          ← 持续集成流程（如运行测试）
+│       ├── deploy.yml      ← 部署流程
+│       └── scheduled.yml   ← 定时任务
+├── src/
+├── package.json
+└── README.md</code></pre></figure>
+<p>一个仓库可以有多个 Workflow 文件，它们相互独立，分别由各自定义的事件触发。</p>
+<p><strong>2、最简单的 Workflow</strong></p>
+<p>下面是一个最基础的示例：每次向仓库推送代码时，打印一行&quot;Hello, GitHub Actions！&quot;（YAML 已通过语法校验）：</p>
+<figure class="codeblock" data-lang="yaml"><div class="codeblock__bar"><span class="codeblock__lang">YAML</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-yaml"><span class="tok-comment"># .github/workflows/hello.yml</span>
+<span class="tok-param">name</span>: Hello World                  <span class="tok-comment"># Workflow 的名称，显示在 GitHub Actions 页面上</span>
+<span class="tok-param">on</span>: push                           <span class="tok-comment"># 触发条件：任意分支有代码推送时触发</span>
+<span class="tok-param">jobs</span>:                              <span class="tok-comment"># 定义所有 Job</span>
+  <span class="tok-param">say-hello</span>:                       <span class="tok-comment"># Job 的 ID（自定义名称，同一 Workflow 内唯一）</span>
+    <span class="tok-param">name</span>: 打印问候语                <span class="tok-comment"># Job 的显示名称（可选，不填则显示 Job ID）</span>
+    <span class="tok-param">runs-on</span>: ubuntu-latest        <span class="tok-comment"># 运行环境：GitHub 提供的 Ubuntu 虚拟机</span>
+    <span class="tok-param">steps</span>:                         <span class="tok-comment"># 该 Job 下的所有步骤，按顺序执行</span>
+      - <span class="tok-param">name</span>: 打印消息              <span class="tok-comment"># Step 的名称（可选，用于在日志中标识该步骤）</span>
+        <span class="tok-param">run</span>: echo <span class="tok-string">&quot;Hello, GitHub Actions！&quot;</span>   <span class="tok-comment"># 直接执行 Shell 命令</span></code></pre></figure>
+<div class="admonition admonition--note"><div class="admonition__icon"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg></div><div class="admonition__body"><p class="admonition__title">说明</p><p>YAML 文件对缩进非常敏感，必须使用<strong>空格</strong>缩进，不能使用 Tab 键。建议使用 VS Code 并安装 YAML 插件，可以实时检测格式错误。</p></div></div>
+<h2 id="sec-3" class="doc-heading">三、触发事件（on）</h2>
+<p><code>on</code> 字段定义哪些事件会触发这个 Workflow，可以是单个事件，也可以是多个事件的组合。</p>
+<p><strong>1、常用触发事件</strong></p>
+<div class="table-wrap"><table><caption>常用触发事件</caption><thead><tr><th>事件</th><th>触发时机</th><th>常见用途</th></tr></thead><tbody><tr><td><code>push</code></td><td>有代码被推送到仓库时</td><td>运行测试、代码检查</td></tr><tr><td><code>pull_request</code></td><td>创建或更新 Pull Request 时</td><td>PR 合并前的自动审查、测试</td></tr><tr><td><code>schedule</code></td><td>按 Cron 表达式定时触发</td><td>定时备份、定时数据抓取</td></tr><tr><td><code>workflow_dispatch</code></td><td>在 GitHub 网页上手动触发</td><td>按需部署、手动执行脚本</td></tr><tr><td><code>release</code></td><td>发布新版本（创建 Release）时</td><td>自动打包、发布到生产环境</td></tr><tr><td><code>workflow_call</code></td><td>被其他 Workflow 调用时</td><td>复用公共流程（如公共测试流程）</td></tr></tbody></table></div>
+<p><strong>2、指定分支或路径过滤</strong></p>
+<figure class="codeblock" data-lang="yaml"><div class="codeblock__bar"><span class="codeblock__lang">YAML</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-yaml"><span class="tok-param">on</span>:
+  <span class="tok-param">push</span>:
+    <span class="tok-param">branches</span>:
+      - main              <span class="tok-comment"># 只在推送到 main 分支时触发</span>
+      - develop           <span class="tok-comment"># 或者推送到 develop 分支时触发</span>
+      - <span class="tok-string">'release/**'</span>      <span class="tok-comment"># 或者推送到任何 release/ 开头的分支时触发</span>
+      <span class="tok-comment">#                   # ** 匹配任意层级字符</span>
+    <span class="tok-param">paths</span>:
+      - <span class="tok-string">'src/**'</span>          <span class="tok-comment"># 进一步过滤：只有 src/ 目录下的文件发生变化时才触发</span>
+      - <span class="tok-string">'package.json'</span>    <span class="tok-comment"># 或者 package.json 文件发生变化时触发</span>
+      <span class="tok-comment">#                   # 同一列表内多个模式是“或”；branches 与 paths 之间是“与”</span>
+  <span class="tok-param">pull_request</span>:
+    <span class="tok-param">branches</span>:
+      - main              <span class="tok-comment"># 只在目标分支为 main 的 PR 上触发</span>
+    <span class="tok-param">types</span>:
+      - opened            <span class="tok-comment"># PR 被创建时</span>
+      - synchronize       <span class="tok-comment"># PR 有新的提交推入时</span>
+      - reopened          <span class="tok-comment"># PR 被重新打开时</span></code></pre></figure>
+<p><strong>3、定时触发（schedule）</strong></p>
+<p>使用标准的 Cron 表达式定义执行时间，时区为 UTC（北京时间 = UTC+8，需换算）：</p>
+<figure class="codeblock" data-lang="yaml"><div class="codeblock__bar"><span class="codeblock__lang">YAML</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-yaml"><span class="tok-param">on</span>:
+  <span class="tok-param">schedule</span>:
+    <span class="tok-comment"># Cron 格式：分 时 日 月 星期</span>
+    - <span class="tok-param">cron</span>: <span class="tok-string">'0 2 * * *'</span>      <span class="tok-comment"># 每天 UTC 02:00（即北京时间 10:00）执行一次</span>
+    - <span class="tok-param">cron</span>: <span class="tok-string">'0 9 * * 1'</span>      <span class="tok-comment"># 每周一 UTC 09:00（即北京时间 17:00）执行一次</span>
+    - <span class="tok-param">cron</span>: <span class="tok-string">'*/30 * * * *'</span>   <span class="tok-comment"># 每 30 分钟执行一次</span>
+<span class="tok-comment"># 常用 Cron 表达式速查：</span>
+<span class="tok-comment"># '0 0 * * *'    每天午夜（UTC 00:00）</span>
+<span class="tok-comment"># '0 * * * *'    每小时整点</span>
+<span class="tok-comment"># '0 0 * * 0'    每周日午夜</span>
+<span class="tok-comment"># '0 0 1 * *'    每月 1 号午夜</span></code></pre></figure>
+<p><strong>4、手动触发（workflow_dispatch）</strong></p>
+<p><code>workflow_dispatch</code> 允许在 GitHub 网页的 Actions 标签页中手动点击按钮启动 Workflow，还可以定义输入参数：</p>
+<figure class="codeblock" data-lang="yaml"><div class="codeblock__bar"><span class="codeblock__lang">YAML</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-yaml"><span class="tok-param">on</span>:
+  <span class="tok-param">workflow_dispatch</span>:
+    <span class="tok-param">inputs</span>:
+      <span class="tok-param">environment</span>:             <span class="tok-comment"># 输入参数的名称</span>
+        <span class="tok-param">description</span>: <span class="tok-string">'部署目标环境'</span>
+        <span class="tok-param">required</span>: <span class="tok-keyword">true</span>
+        <span class="tok-param">default</span>: <span class="tok-string">'staging'</span>
+        <span class="tok-param">type</span>: choice           <span class="tok-comment"># 参数类型：choice（下拉选择）</span>
+        <span class="tok-param">options</span>:
+          - staging
+          - production
+      <span class="tok-param">run_tests</span>:
+        <span class="tok-param">description</span>: <span class="tok-string">'是否运行测试'</span>
+        <span class="tok-param">required</span>: <span class="tok-keyword">false</span>
+        <span class="tok-param">type</span>: boolean          <span class="tok-comment"># 参数类型：boolean（勾选框）</span>
+        <span class="tok-param">default</span>: <span class="tok-keyword">true</span>
+<span class="tok-param">jobs</span>:
+  <span class="tok-param">deploy</span>:
+    <span class="tok-param">runs-on</span>: ubuntu-latest
+    <span class="tok-param">steps</span>:
+      - <span class="tok-param">name</span>: 显示部署参数
+        <span class="tok-param">run</span>: |
+          echo <span class="tok-string">&quot;目标环境：<span class="tok-var">${{ inputs.environment }}</span>&quot;</span>
+          echo <span class="tok-string">&quot;运行测试：<span class="tok-var">${{ inputs.run_tests }}</span>&quot;</span></code></pre></figure>
+<h2 id="sec-4" class="doc-heading">四、Jobs 与 Steps 详解</h2>
+<p><strong>1、Job 的基本结构</strong></p>
+<figure class="codeblock" data-lang="yaml"><div class="codeblock__bar"><span class="codeblock__lang">YAML</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-yaml"><span class="tok-param">jobs</span>:
+  <span class="tok-param">build</span>:                        <span class="tok-comment"># Job ID，同一 Workflow 中必须唯一</span>
+    <span class="tok-param">name</span>: 构建项目              <span class="tok-comment"># Job 的显示名称（可选）</span>
+    <span class="tok-param">runs-on</span>: ubuntu-latest      <span class="tok-comment"># 运行环境（必填）</span>
+    <span class="tok-comment"># 可选：为整个 Job 设置环境变量，Job 内所有 Step 都可以访问</span>
+    <span class="tok-param">env</span>:
+      <span class="tok-param">NODE_ENV</span>: production
+      <span class="tok-param">APP_PORT</span>: <span class="tok-num">8080</span>
+    <span class="tok-comment"># 可选：设置超时时间（分钟），超时后 Job 自动取消</span>
+    <span class="tok-param">timeout-minutes</span>: <span class="tok-num">30</span>
+    <span class="tok-param">steps</span>:
+      <span class="tok-comment"># Step 写法一：使用 Action（用 uses 引用）</span>
+      - <span class="tok-param">name</span>: 拉取代码
+        <span class="tok-param">uses</span>: actions/checkout@v4
+      <span class="tok-comment"># Step 写法二：执行 Shell 命令（用 run 指定）</span>
+      - <span class="tok-param">name</span>: 输出 Node 版本
+        <span class="tok-param">run</span>: node --version
+      <span class="tok-comment"># Step 写法三：执行多行 Shell 命令（用 | 表示多行）</span>
+      - <span class="tok-param">name</span>: 安装依赖并构建
+        <span class="tok-param">run</span>: |
+          npm install
+          npm run build
+          echo <span class="tok-string">&quot;构建完成&quot;</span></code></pre></figure>
+<p><strong>2、运行环境（runs-on）</strong></p>
+<p>GitHub 提供以下免费的托管运行器：</p>
+<div class="table-wrap"><table><caption>常用 Runner</caption><thead><tr><th>标签</th><th>操作系统</th><th>说明</th></tr></thead><tbody><tr><td><code>ubuntu-latest</code></td><td>Ubuntu（最新 LTS）</td><td>最常用，速度快，免费额度消耗少，推荐优先使用</td></tr><tr><td><code>ubuntu-22.04</code></td><td>Ubuntu 22.04</td><td>指定固定版本，避免因 latest 升级引入不兼容</td></tr><tr><td><code>windows-latest</code></td><td>Windows Server（最新）</td><td>用于需要 Windows 环境的测试或构建</td></tr><tr><td><code>macos-latest</code></td><td>macOS（最新）</td><td>用于 iOS/macOS 应用构建，消耗免费额度最快（约为 Ubuntu 的 10 倍）</td></tr></tbody></table></div>
+<p><strong>3、Job 之间的依赖（needs）</strong></p>
+<p>默认情况下，多个 Job 并行运行。使用 <code>needs</code> 可以设置 Job 的执行顺序，形成串行依赖关系：</p>
+<figure class="codeblock" data-lang="yaml"><div class="codeblock__bar"><span class="codeblock__lang">YAML</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-yaml"><span class="tok-param">jobs</span>:
+  <span class="tok-param">test</span>:                        <span class="tok-comment"># 第一步：运行测试</span>
+    <span class="tok-param">runs-on</span>: ubuntu-latest
+    <span class="tok-param">steps</span>:
+      - <span class="tok-param">uses</span>: actions/checkout@v4
+      - <span class="tok-param">run</span>: npm test
+  <span class="tok-param">build</span>:                       <span class="tok-comment"># 第二步：构建项目</span>
+    <span class="tok-param">runs-on</span>: ubuntu-latest
+    <span class="tok-param">needs</span>: test                <span class="tok-comment"># 必须等 test Job 成功完成后才执行</span>
+    <span class="tok-param">steps</span>:
+      - <span class="tok-param">uses</span>: actions/checkout@v4
+      - <span class="tok-param">run</span>: npm run build
+  <span class="tok-param">deploy</span>:                      <span class="tok-comment"># 第三步：部署</span>
+    <span class="tok-param">runs-on</span>: ubuntu-latest
+    <span class="tok-param">needs</span>: [test, build]       <span class="tok-comment"># 必须等 test 和 build 都成功完成后才执行</span>
+    <span class="tok-param">steps</span>:
+      - <span class="tok-param">run</span>: echo <span class="tok-string">&quot;开始部署...&quot;</span>
+<span class="tok-comment"># 执行顺序：test → build → deploy（串行）</span>
+<span class="tok-comment"># 如果去掉 needs，则三个 Job 会同时并行执行</span></code></pre></figure>
+<p><strong>4、条件执行（if）</strong></p>
+<p>通过 <code>if</code> 可以控制 Job 或 Step 是否执行，常用于区分分支、判断上一步是否成功等：</p>
+<figure class="codeblock" data-lang="yaml"><div class="codeblock__bar"><span class="codeblock__lang">YAML</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-yaml"><span class="tok-param">jobs</span>:
+  <span class="tok-param">deploy</span>:
+    <span class="tok-param">runs-on</span>: ubuntu-latest
+    <span class="tok-comment"># if 写在 Job 级别：整个 Job 只在推送到 main 分支时才运行</span>
+    <span class="tok-param">if</span>: github.ref == <span class="tok-string">'refs/heads/main'</span>
+    <span class="tok-param">steps</span>:
+      - <span class="tok-param">uses</span>: actions/checkout@v4
+      - <span class="tok-param">name</span>: 部署到生产环境
+        <span class="tok-param">run</span>: ./deploy.sh
+      <span class="tok-comment"># if 也可以写在 Step 级别</span>
+      - <span class="tok-param">name</span>: 发送成功通知
+        <span class="tok-param">if</span>: success()          <span class="tok-comment"># 所有前置 Step 都成功时执行</span>
+        <span class="tok-param">run</span>: echo <span class="tok-string">&quot;部署成功，发送通知&quot;</span>
+      - <span class="tok-param">name</span>: 发送失败通知
+        <span class="tok-param">if</span>: failure()          <span class="tok-comment"># 任意 Step 失败时执行</span>
+        <span class="tok-param">run</span>: echo <span class="tok-string">&quot;部署失败，发送告警&quot;</span>
+      - <span class="tok-param">name</span>: 总是执行的清理步骤
+        <span class="tok-param">if</span>: always()           <span class="tok-comment"># 无论成功失败都执行（常用于清理）</span>
+        <span class="tok-param">run</span>: rm -rf ./tmp</code></pre></figure>
+<h2 id="sec-5" class="doc-heading">五、环境变量与 Secrets</h2>
+<p><strong>1、环境变量（env）</strong></p>
+<p>环境变量可以在 Workflow 的三个层级定义，作用范围依次缩小：</p>
+<figure class="codeblock" data-lang="yaml"><div class="codeblock__bar"><span class="codeblock__lang">YAML</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-yaml"><span class="tok-comment"># 层级一：Workflow 级别（所有 Job 和 Step 都可以访问）</span>
+<span class="tok-param">env</span>:
+  <span class="tok-param">APP_NAME</span>: my-app
+  <span class="tok-param">NODE_VERSION</span>: <span class="tok-string">'18'</span>
+<span class="tok-param">jobs</span>:
+  <span class="tok-param">build</span>:
+    <span class="tok-param">runs-on</span>: ubuntu-latest
+    <span class="tok-comment"># 层级二：Job 级别（当前 Job 内所有 Step 可以访问）</span>
+    <span class="tok-param">env</span>:
+      <span class="tok-param">BUILD_MODE</span>: production
+    <span class="tok-param">steps</span>:
+      - <span class="tok-param">name</span>: 显示环境变量
+        <span class="tok-comment"># 层级三：Step 级别（只有当前 Step 可以访问）</span>
+        <span class="tok-param">env</span>:
+          <span class="tok-param">STEP_VAR</span>: hello
+        <span class="tok-param">run</span>: |
+          echo <span class="tok-string">&quot;应用名称：$APP_NAME&quot;</span>         <span class="tok-comment"># 访问 Workflow 级别变量</span>
+          echo <span class="tok-string">&quot;构建模式：$BUILD_MODE&quot;</span>        <span class="tok-comment"># 访问 Job 级别变量</span>
+          echo <span class="tok-string">&quot;步骤变量：$STEP_VAR&quot;</span>          <span class="tok-comment"># 访问 Step 级别变量</span>
+          echo <span class="tok-string">&quot;Node 版本：$NODE_VERSION&quot;</span></code></pre></figure>
+<p><strong>2、GitHub 内置变量（github 上下文）</strong></p>
+<p>GitHub Actions 提供了一组内置的上下文变量，可以在任意位置通过 <code>${{ }}</code> 语法引用：</p>
+<figure class="codeblock" data-lang="yaml"><div class="codeblock__bar"><span class="codeblock__lang">YAML</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-yaml"><span class="tok-param">steps</span>:
+  - <span class="tok-param">name</span>: 打印常用内置变量
+    <span class="tok-param">run</span>: |
+      echo <span class="tok-string">&quot;仓库名称：<span class="tok-var">${{ github.repository }}</span>&quot;</span>     <span class="tok-comment"># 如：your-user/your-repo</span>
+      echo <span class="tok-string">&quot;触发事件：<span class="tok-var">${{ github.event_name }}</span>&quot;</span>      <span class="tok-comment"># 如：push、pull_request</span>
+      echo <span class="tok-string">&quot;当前分支：<span class="tok-var">${{ github.ref_name }}</span>&quot;</span>        <span class="tok-comment"># 如：main、develop</span>
+      echo <span class="tok-string">&quot;提交 SHA：<span class="tok-var">${{ github.sha }}</span>&quot;</span>             <span class="tok-comment"># 当前提交的完整哈希</span>
+      echo <span class="tok-string">&quot;提交者：<span class="tok-var">${{ github.actor }}</span>&quot;</span>              <span class="tok-comment"># 触发者的用户名</span>
+      echo <span class="tok-string">&quot;工作目录：<span class="tok-var">${{ github.workspace }}</span>&quot;</span>        <span class="tok-comment"># 代码检出后所在的目录</span>
+      echo <span class="tok-string">&quot;运行 ID：<span class="tok-var">${{ github.run_id }}</span>&quot;</span>           <span class="tok-comment"># 本次运行的唯一 ID</span>
+      echo <span class="tok-string">&quot;运行编号：<span class="tok-var">${{ github.run_number }}</span>&quot;</span>       <span class="tok-comment"># 第几次执行</span></code></pre></figure>
+<p><strong>3、Secrets（敏感信息管理）</strong></p>
+<p>密码、API 密钥、服务器地址等敏感信息<strong>不能直接写在 yml 文件中</strong>（因为代码是公开的），必须存储在 GitHub 仓库的 Secrets 中。</p>
+<p>设置步骤：进入仓库页面 → <strong>Settings</strong> → <strong>Secrets and variables</strong> → <strong>Actions</strong> → 点击 <strong>New repository secret</strong>，填写名称和值后保存。</p>
+<figure class="codeblock" data-lang="yaml"><div class="codeblock__bar"><span class="codeblock__lang">YAML</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-yaml"><span class="tok-param">steps</span>:
+  <span class="tok-comment"># 在 Step 中通过 <span class="tok-var">${{ secrets.密钥名称 }}</span> 引用已设置的 Secret</span>
+  <span class="tok-comment"># Secret 的值在日志中会自动被 *** 遮盖，不会泄露</span>
+  - <span class="tok-param">name</span>: 部署到服务器
+    <span class="tok-param">env</span>:
+      <span class="tok-param">SSH_KEY</span>: <span class="tok-var">${{ secrets.SSH_PRIVATE_KEY }}</span>     <span class="tok-comment"># 服务器 SSH 私钥</span>
+      <span class="tok-param">SERVER_IP</span>: <span class="tok-var">${{ secrets.DEPLOY_SERVER_IP }}</span>  <span class="tok-comment"># 服务器 IP 地址</span>
+    <span class="tok-param">run</span>: |
+      echo <span class="tok-string">&quot;$SSH_KEY&quot;</span> &gt; ~/.ssh/id_rsa
+      chmod <span class="tok-num">600</span> ~/.ssh/id_rsa
+      ssh user@$SERVER_IP <span class="tok-string">&quot;cd /app &amp;&amp; git pull &amp;&amp; pm2 restart all&quot;</span>
+  <span class="tok-comment"># GitHub 自动提供 GITHUB_TOKEN，用于操作本仓库，无需手动创建</span>
+  - <span class="tok-param">name</span>: 推送变更到仓库
+    <span class="tok-param">run</span>: |
+      git config user.name <span class="tok-string">&quot;github-actions[bot]&quot;</span>
+      git config user.email <span class="tok-string">&quot;github-actions[bot]@users.noreply.github.com&quot;</span>
+      git add .
+      git commit -m <span class="tok-string">&quot;自动更新 [skip ci]&quot;</span>
+      git push
+    <span class="tok-param">env</span>:
+      <span class="tok-param">GITHUB_TOKEN</span>: <span class="tok-var">${{ secrets.GITHUB_TOKEN }}</span></code></pre></figure>
+<h2 id="sec-6" class="doc-heading">六、常用 Actions 介绍</h2>
+<p>GitHub 官方及社区提供了大量开箱即用的 Action，通过 <code>uses: action名称@版本</code> 引用，可以避免重复编写常见操作。</p>
+<p><strong>1、actions/checkout（拉取代码）</strong></p>
+<p>几乎所有 Workflow 的第一步都是拉取仓库代码：</p>
+<figure class="codeblock" data-lang="yaml"><div class="codeblock__bar"><span class="codeblock__lang">YAML</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-yaml"><span class="tok-param">steps</span>:
+  <span class="tok-comment"># 最基础的用法：拉取当前分支的最新代码到工作目录</span>
+  - <span class="tok-param">uses</span>: actions/checkout@v4
+  <span class="tok-comment"># 高级用法：通过 with 传入参数进行定制</span>
+  - <span class="tok-param">uses</span>: actions/checkout@v4
+    <span class="tok-param">with</span>:
+      <span class="tok-param">ref</span>: develop             <span class="tok-comment"># 拉取指定分支（默认拉取触发事件所在的分支）</span>
+      <span class="tok-param">fetch-depth</span>: <span class="tok-num">0</span>           <span class="tok-comment"># 拉取完整的 git 历史（默认只拉取最新一次提交）</span>
+      <span class="tok-param">submodules</span>: <span class="tok-keyword">true</span>          <span class="tok-comment"># 同时初始化并更新 git 子模块</span></code></pre></figure>
+<p><strong>2、actions/setup-node（配置 Node.js 环境）</strong></p>
+<figure class="codeblock" data-lang="yaml"><div class="codeblock__bar"><span class="codeblock__lang">YAML</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-yaml"><span class="tok-param">steps</span>:
+  - <span class="tok-param">uses</span>: actions/checkout@v4
+  - <span class="tok-param">name</span>: 配置 Node.js 环境
+    <span class="tok-param">uses</span>: actions/setup-node@v4
+    <span class="tok-param">with</span>:
+      <span class="tok-param">node-version</span>: <span class="tok-string">'20'</span>       <span class="tok-comment"># 指定 Node.js 版本</span>
+  <span class="tok-comment"># 配置完成后，npm 和 node 命令即可直接使用</span>
+  - <span class="tok-param">run</span>: node --version
+  - <span class="tok-param">run</span>: npm install
+  - <span class="tok-param">run</span>: npm test</code></pre></figure>
+<p><strong>3、actions/setup-python（配置 Python 环境）</strong></p>
+<figure class="codeblock" data-lang="yaml"><div class="codeblock__bar"><span class="codeblock__lang">YAML</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-yaml"><span class="tok-param">steps</span>:
+  - <span class="tok-param">uses</span>: actions/checkout@v4
+  - <span class="tok-param">name</span>: 配置 Python 环境
+    <span class="tok-param">uses</span>: actions/setup-python@v5
+    <span class="tok-param">with</span>:
+      <span class="tok-param">python-version</span>: <span class="tok-string">'3.11'</span>   <span class="tok-comment"># 指定 Python 版本</span>
+  - <span class="tok-param">name</span>: 安装依赖
+    <span class="tok-param">run</span>: pip install -r requirements.txt
+  - <span class="tok-param">name</span>: 运行测试
+    <span class="tok-param">run</span>: pytest tests/</code></pre></figure>
+<p><strong>4、actions/cache（缓存依赖加速构建）</strong></p>
+<p>每次 Workflow 运行时都重新下载依赖会很慢。使用 cache Action 可以将依赖缓存起来，下次运行时直接使用缓存，大幅缩短构建时间：</p>
+<figure class="codeblock" data-lang="yaml"><div class="codeblock__bar"><span class="codeblock__lang">YAML</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-yaml"><span class="tok-param">steps</span>:
+  - <span class="tok-param">uses</span>: actions/checkout@v4
+  - <span class="tok-param">uses</span>: actions/setup-node@v4
+    <span class="tok-param">with</span>:
+      <span class="tok-param">node-version</span>: <span class="tok-string">'20'</span>
+  - <span class="tok-param">name</span>: 缓存 node_modules
+    <span class="tok-param">uses</span>: actions/cache@v4
+    <span class="tok-param">with</span>:
+      <span class="tok-param">path</span>: ~/.npm                      <span class="tok-comment"># 指定要缓存的目录</span>
+      <span class="tok-param">key</span>: <span class="tok-var">${{ runner.os }}</span>-node-<span class="tok-var">${{ hashFiles('**/package-lock.json') }}</span>
+      <span class="tok-comment"># key：缓存的唯一标识符</span>
+      <span class="tok-comment"># hashFiles('**/package-lock.json')：根据 lock 文件内容生成哈希值</span>
+      <span class="tok-comment"># lock 文件不变则 key 不变，直接命中缓存；有变化则重新安装依赖</span>
+      <span class="tok-param">restore-keys</span>: |
+        <span class="tok-var">${{ runner.os }}</span>-node-
+      <span class="tok-comment"># restore-keys：当 key 未命中时的降级匹配策略</span>
+  - <span class="tok-param">run</span>: npm ci                 <span class="tok-comment"># npm ci 比 npm install 更适合 CI 场景，更快更严格</span>
+  - <span class="tok-param">run</span>: npm test</code></pre></figure>
+<p><strong>5、actions/upload-artifact / download-artifact（Job 间传递文件）</strong></p>
+<p>不同 Job 运行在独立的虚拟机上，文件不能直接共享。通过 artifact（产物）可以将一个 Job 的输出文件传递给另一个 Job：</p>
+<figure class="codeblock" data-lang="yaml"><div class="codeblock__bar"><span class="codeblock__lang">YAML</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-yaml"><span class="tok-param">jobs</span>:
+  <span class="tok-param">build</span>:
+    <span class="tok-param">runs-on</span>: ubuntu-latest
+    <span class="tok-param">steps</span>:
+      - <span class="tok-param">uses</span>: actions/checkout@v4
+      - <span class="tok-param">run</span>: npm install &amp;&amp; npm run build    <span class="tok-comment"># 构建产物输出到 ./dist 目录</span>
+      - <span class="tok-param">name</span>: 上传构建产物
+        <span class="tok-param">uses</span>: actions/upload-artifact@v4
+        <span class="tok-param">with</span>:
+          <span class="tok-param">name</span>: dist-files                   <span class="tok-comment"># 产物的名称（下载时引用）</span>
+          <span class="tok-param">path</span>: ./dist                       <span class="tok-comment"># 要上传的目录或文件路径</span>
+          <span class="tok-param">retention-days</span>: <span class="tok-num">7</span>                  <span class="tok-comment"># 产物保留天数（最长 90 天）</span>
+  <span class="tok-param">deploy</span>:
+    <span class="tok-param">runs-on</span>: ubuntu-latest
+    <span class="tok-param">needs</span>: build                             <span class="tok-comment"># 等 build Job 完成后再执行</span>
+    <span class="tok-param">steps</span>:
+      - <span class="tok-param">name</span>: 下载构建产物
+        <span class="tok-param">uses</span>: actions/download-artifact@v4
+        <span class="tok-param">with</span>:
+          <span class="tok-param">name</span>: dist-files                   <span class="tok-comment"># 与上传时的名称一致</span>
+          <span class="tok-param">path</span>: ./dist
+      - <span class="tok-param">name</span>: 部署文件
+        <span class="tok-param">run</span>: rsync -avz ./dist/ user@server:/var/www/html/</code></pre></figure>
+<h2 id="sec-7" class="doc-heading">七、矩阵构建（Matrix）</h2>
+<p>矩阵构建允许你用一份 Job 配置同时在多个环境下并行运行，常用于跨版本、跨操作系统的兼容性测试：</p>
+<figure class="codeblock" data-lang="yaml"><div class="codeblock__bar"><span class="codeblock__lang">YAML</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-yaml"><span class="tok-param">jobs</span>:
+  <span class="tok-param">test</span>:
+    <span class="tok-param">name</span>: 测试 Node <span class="tok-var">${{ matrix.node-version }}</span> on <span class="tok-var">${{ matrix.os }}</span>
+    <span class="tok-param">runs-on</span>: <span class="tok-var">${{ matrix.os }}</span>
+    <span class="tok-param">strategy</span>:
+      <span class="tok-param">matrix</span>:
+        <span class="tok-param">os</span>: [ubuntu-latest, windows-latest, macos-latest]   <span class="tok-comment"># 3 个操作系统</span>
+        <span class="tok-param">node-version</span>: [<span class="tok-string">'18'</span>, <span class="tok-string">'20'</span>, <span class="tok-string">'22'</span>]                      <span class="tok-comment"># 3 个 Node 版本</span>
+        <span class="tok-comment"># 以上组合共产生 3 × 3 = 9 个并行 Job</span>
+        <span class="tok-param">fail-fast</span>: <span class="tok-keyword">false</span>
+        <span class="tok-comment"># 默认 true：一个 Job 失败后取消其余所有 Job</span>
+        <span class="tok-comment"># 设为 false：即使某个组合失败，其他组合继续运行，方便看到全部结果</span>
+    <span class="tok-param">steps</span>:
+      - <span class="tok-param">uses</span>: actions/checkout@v4
+      - <span class="tok-param">name</span>: 配置 Node.js <span class="tok-var">${{ matrix.node-version }}</span>
+        <span class="tok-param">uses</span>: actions/setup-node@v4
+        <span class="tok-param">with</span>:
+          <span class="tok-param">node-version</span>: <span class="tok-var">${{ matrix.node-version }}</span>   <span class="tok-comment"># 引用矩阵变量</span>
+      - <span class="tok-param">run</span>: npm ci
+      - <span class="tok-param">run</span>: npm test</code></pre></figure>
+<p>高级用法：通过 <code>exclude</code> 排除某些不需要的组合，通过 <code>include</code> 追加特殊配置：</p>
+<figure class="codeblock" data-lang="yaml"><div class="codeblock__bar"><span class="codeblock__lang">YAML</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-yaml"><span class="tok-param">strategy</span>:
+  <span class="tok-param">matrix</span>:
+    <span class="tok-param">os</span>: [ubuntu-latest, windows-latest]
+    <span class="tok-param">node-version</span>: [<span class="tok-string">'18'</span>, <span class="tok-string">'20'</span>]
+    <span class="tok-param">exclude</span>:
+      - <span class="tok-param">os</span>: windows-latest
+        <span class="tok-param">node-version</span>: <span class="tok-string">'18'</span>     <span class="tok-comment"># 排除 windows + Node 18 这个组合</span>
+    <span class="tok-param">include</span>:
+      - <span class="tok-param">os</span>: ubuntu-latest
+        <span class="tok-param">node-version</span>: <span class="tok-string">'20'</span>
+        <span class="tok-param">experimental</span>: <span class="tok-keyword">true</span>      <span class="tok-comment"># 为特定组合追加额外变量</span></code></pre></figure>
+<h2 id="sec-8" class="doc-heading">八、实战示例</h2>
+<p><strong>示例一：Node.js 项目 CI（自动测试）</strong></p>
+<p>每次推送代码或创建 PR 时，自动安装依赖、运行代码检查和测试：</p>
+<figure class="codeblock" data-lang="yaml"><div class="codeblock__bar"><span class="codeblock__lang">YAML</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-yaml"><span class="tok-comment"># .github/workflows/ci.yml</span>
+<span class="tok-param">name</span>: Node.js CI
+<span class="tok-param">on</span>:
+  <span class="tok-param">push</span>:
+    <span class="tok-param">branches</span>: [main, develop]
+  <span class="tok-param">pull_request</span>:
+    <span class="tok-param">branches</span>: [main]
+<span class="tok-param">jobs</span>:
+  <span class="tok-param">test</span>:
+    <span class="tok-param">name</span>: 代码检查与测试
+    <span class="tok-param">runs-on</span>: ubuntu-latest
+    <span class="tok-param">steps</span>:
+      - <span class="tok-param">name</span>: 拉取代码
+        <span class="tok-param">uses</span>: actions/checkout@v4
+      - <span class="tok-param">name</span>: 配置 Node.js 环境
+        <span class="tok-param">uses</span>: actions/setup-node@v4
+        <span class="tok-param">with</span>:
+          <span class="tok-param">node-version</span>: <span class="tok-string">'20'</span>
+          <span class="tok-param">cache</span>: <span class="tok-string">'npm'</span>        <span class="tok-comment"># setup-node 内置缓存支持，比单独用 cache Action 更简洁</span>
+      - <span class="tok-param">name</span>: 安装依赖
+        <span class="tok-param">run</span>: npm ci          <span class="tok-comment"># 严格按照 package-lock.json 安装，适合 CI</span>
+      - <span class="tok-param">name</span>: 运行代码检查（ESLint）
+        <span class="tok-param">run</span>: npm run lint
+      - <span class="tok-param">name</span>: 运行单元测试
+        <span class="tok-param">run</span>: npm test -- --coverage
+      - <span class="tok-param">name</span>: 上传覆盖率报告
+        <span class="tok-param">uses</span>: actions/upload-artifact@v4
+        <span class="tok-param">if</span>: always()         <span class="tok-comment"># 测试失败也上传报告，方便查看原因</span>
+        <span class="tok-param">with</span>:
+          <span class="tok-param">name</span>: coverage-report
+          <span class="tok-param">path</span>: ./coverage</code></pre></figure>
+<p><strong>示例二：Python 项目 CI</strong></p>
+<figure class="codeblock" data-lang="yaml"><div class="codeblock__bar"><span class="codeblock__lang">YAML</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-yaml"><span class="tok-comment"># .github/workflows/python-ci.yml</span>
+<span class="tok-param">name</span>: Python CI
+<span class="tok-param">on</span>:
+  <span class="tok-param">push</span>:
+    <span class="tok-param">branches</span>: [main]
+  <span class="tok-param">pull_request</span>:
+<span class="tok-param">jobs</span>:
+  <span class="tok-param">test</span>:
+    <span class="tok-param">runs-on</span>: ubuntu-latest
+    <span class="tok-param">steps</span>:
+      - <span class="tok-param">uses</span>: actions/checkout@v4
+      - <span class="tok-param">name</span>: 配置 Python 环境
+        <span class="tok-param">uses</span>: actions/setup-python@v5
+        <span class="tok-param">with</span>:
+          <span class="tok-param">python-version</span>: <span class="tok-string">'3.11'</span>
+          <span class="tok-param">cache</span>: <span class="tok-string">'pip'</span>
+      - <span class="tok-param">name</span>: 安装依赖
+        <span class="tok-param">run</span>: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+          pip install flake8 pytest
+      - <span class="tok-param">name</span>: 运行代码格式检查（flake8）
+        <span class="tok-param">run</span>: |
+          <span class="tok-comment"># 检查语法错误和未定义变量，发现问题直接报错退出</span>
+          flake8 . --count --select=E9,F63,F7,F82 --show-source --statistics
+          <span class="tok-comment"># 检查代码风格（最大行长 120），只统计不报错退出</span>
+          flake8 . --count --max-line-length=<span class="tok-num">120</span> --statistics
+      - <span class="tok-param">name</span>: 运行测试
+        <span class="tok-param">run</span>: pytest tests/ -v</code></pre></figure>
+<p><strong>示例三：构建并推送 Docker 镜像</strong></p>
+<figure class="codeblock" data-lang="yaml"><div class="codeblock__bar"><span class="codeblock__lang">YAML</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-yaml"><span class="tok-comment"># .github/workflows/docker.yml</span>
+<span class="tok-param">name</span>: 构建并推送 Docker 镜像
+<span class="tok-param">on</span>:
+  <span class="tok-param">push</span>:
+    <span class="tok-param">branches</span>: [main]
+    <span class="tok-param">tags</span>:
+      - <span class="tok-string">'v*'</span>                <span class="tok-comment"># 推送 v 开头的 tag 时触发，如 v1.0.0</span>
+<span class="tok-param">jobs</span>:
+  <span class="tok-param">docker</span>:
+    <span class="tok-param">runs-on</span>: ubuntu-latest
+    <span class="tok-param">steps</span>:
+      - <span class="tok-param">uses</span>: actions/checkout@v4
+      <span class="tok-comment"># 官方 Docker 元数据 Action 自动生成镜像标签</span>
+      <span class="tok-comment"># 如推送 tag v1.2.3 时，自动生成 1.2.3、1.2、1、latest 等多个标签</span>
+      - <span class="tok-param">name</span>: 提取 Docker 元数据（镜像标签等）
+        <span class="tok-param">id</span>: meta              <span class="tok-comment"># 为此 Step 设置 ID，供后续 Step 引用其输出</span>
+        <span class="tok-param">uses</span>: docker/metadata-action@v5
+        <span class="tok-param">with</span>:
+          <span class="tok-param">images</span>: your-dockerhub-username/your-image-name
+      - <span class="tok-param">name</span>: 登录 Docker Hub
+        <span class="tok-param">uses</span>: docker/login-action@v3
+        <span class="tok-param">with</span>:
+          <span class="tok-param">username</span>: <span class="tok-var">${{ secrets.DOCKERHUB_USERNAME }}</span>
+          <span class="tok-param">password</span>: <span class="tok-var">${{ secrets.DOCKERHUB_TOKEN }}</span>   <span class="tok-comment"># 用 Access Token 更安全</span>
+      - <span class="tok-param">name</span>: 构建并推送镜像
+        <span class="tok-param">uses</span>: docker/build-push-action@v5
+        <span class="tok-param">with</span>:
+          <span class="tok-param">context</span>: .                          <span class="tok-comment"># Dockerfile 所在目录</span>
+          <span class="tok-param">push</span>: <span class="tok-keyword">true</span>                          <span class="tok-comment"># 构建完成后推送到 Registry</span>
+          <span class="tok-param">tags</span>: <span class="tok-var">${{ steps.meta.outputs.tags }}</span>     <span class="tok-comment"># 引用 meta Step 生成的标签</span>
+          <span class="tok-param">labels</span>: <span class="tok-var">${{ steps.meta.outputs.labels }}</span></code></pre></figure>
+<p><strong>示例四：构建后自动部署到服务器</strong></p>
+<figure class="codeblock" data-lang="yaml"><div class="codeblock__bar"><span class="codeblock__lang">YAML</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-yaml"><span class="tok-comment"># .github/workflows/deploy.yml</span>
+<span class="tok-param">name</span>: 构建并部署
+<span class="tok-param">on</span>:
+  <span class="tok-param">push</span>:
+    <span class="tok-param">branches</span>: [main]          <span class="tok-comment"># 只有推送到 main 分支才触发部署</span>
+<span class="tok-param">jobs</span>:
+  <span class="tok-param">build-and-deploy</span>:
+    <span class="tok-param">runs-on</span>: ubuntu-latest
+    <span class="tok-param">steps</span>:
+      - <span class="tok-param">uses</span>: actions/checkout@v4
+      - <span class="tok-param">uses</span>: actions/setup-node@v4
+        <span class="tok-param">with</span>:
+          <span class="tok-param">node-version</span>: <span class="tok-string">'20'</span>
+          <span class="tok-param">cache</span>: <span class="tok-string">'npm'</span>
+      - <span class="tok-param">name</span>: 安装依赖并构建
+        <span class="tok-param">run</span>: |
+          npm ci
+          npm run build       <span class="tok-comment"># 构建产物输出到 ./dist 目录</span>
+      - <span class="tok-param">name</span>: 通过 SSH 部署到服务器
+        <span class="tok-param">uses</span>: appleboy/ssh-action@v1.<span class="tok-num">0.3</span>   <span class="tok-comment"># 第三方 SSH Action</span>
+        <span class="tok-param">with</span>:
+          <span class="tok-param">host</span>: <span class="tok-var">${{ secrets.SERVER_HOST }}</span>
+          <span class="tok-param">username</span>: <span class="tok-var">${{ secrets.SERVER_USER }}</span>
+          <span class="tok-param">key</span>: <span class="tok-var">${{ secrets.SSH_PRIVATE_KEY }}</span>
+          <span class="tok-param">port</span>: <span class="tok-num">22</span>
+          <span class="tok-param">script</span>: |
+            cd /var/www/my-app
+            git pull origin main
+            npm ci --production
+            pm2 restart my-app
+            echo <span class="tok-string">&quot;部署完成：$(date)&quot;</span></code></pre></figure>
+<p><strong>示例五：定时任务（自动备份数据库）</strong></p>
+<figure class="codeblock" data-lang="yaml"><div class="codeblock__bar"><span class="codeblock__lang">YAML</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-yaml"><span class="tok-comment"># .github/workflows/backup.yml</span>
+<span class="tok-param">name</span>: 定时备份数据库
+<span class="tok-param">on</span>:
+  <span class="tok-param">schedule</span>:
+    - <span class="tok-param">cron</span>: <span class="tok-string">'0 2 * * *'</span>          <span class="tok-comment"># 每天 UTC 02:00（北京时间 10:00）执行</span>
+  <span class="tok-param">workflow_dispatch</span>:             <span class="tok-comment"># 同时支持手动触发，方便临时备份</span>
+<span class="tok-param">jobs</span>:
+  <span class="tok-param">backup</span>:
+    <span class="tok-param">runs-on</span>: ubuntu-latest
+    <span class="tok-param">steps</span>:
+      - <span class="tok-param">name</span>: 通过 SSH 执行备份脚本
+        <span class="tok-param">uses</span>: appleboy/ssh-action@v1.<span class="tok-num">0.3</span>
+        <span class="tok-param">with</span>:
+          <span class="tok-param">host</span>: <span class="tok-var">${{ secrets.SERVER_HOST }}</span>
+          <span class="tok-param">username</span>: <span class="tok-var">${{ secrets.SERVER_USER }}</span>
+          <span class="tok-param">key</span>: <span class="tok-var">${{ secrets.SSH_PRIVATE_KEY }}</span>
+          <span class="tok-param">script</span>: |
+            TIMESTAMP=$(date +%Y%m%d_%H%M%S)
+            BACKUP_FILE=<span class="tok-string">&quot;/backup/db_$TIMESTAMP.sql&quot;</span>
+            <span class="tok-comment"># 执行数据库备份</span>
+            mysqldump -u root -p<span class="tok-var">${{ secrets.DB_PASSWORD }}</span> my_database &gt; $BACKUP_FILE
+            <span class="tok-comment"># 压缩备份文件</span>
+            gzip $BACKUP_FILE
+            <span class="tok-comment"># 删除 30 天前的旧备份文件，避免磁盘占满</span>
+            find /backup -name <span class="tok-string">&quot;*.sql.gz&quot;</span> -mtime +<span class="tok-num">30</span> -delete
+            echo <span class="tok-string">&quot;备份完成：${BACKUP_FILE}.gz&quot;</span></code></pre></figure>
+<h2 id="sec-9" class="doc-heading">九、调试技巧</h2>
+<p><strong>1、开启 Debug 日志</strong></p>
+<p>当 Workflow 运行失败但日志信息不够时，可以开启详细调试模式。方法：进入仓库 <strong>Settings → Secrets and variables → Actions</strong>，添加以下两个 Secret（值均设为 <code>true</code>）：</p>
+<ul><li><p><code>ACTIONS_RUNNER_DEBUG</code>：开启运行器详细日志</p></li><li><p><code>ACTIONS_STEP_DEBUG</code>：开启每个 Step 的详细调试日志</p></li></ul>
+<p><strong>2、打印上下文信息辅助排查</strong></p>
+<figure class="codeblock" data-lang="yaml"><div class="codeblock__bar"><span class="codeblock__lang">YAML</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-yaml"><span class="tok-param">steps</span>:
+  - <span class="tok-param">name</span>: 打印上下文信息（排查问题临时加入）
+    <span class="tok-param">run</span>: |
+      echo <span class="tok-string">&quot;=== github 上下文 ===&quot;</span>
+      echo <span class="tok-string">'<span class="tok-var">${{ toJson(github) }}</span>'</span>     <span class="tok-comment"># toJson() 把对象格式化为 JSON 字符串</span>
+      echo <span class="tok-string">&quot;=== env 上下文 ===&quot;</span>
+      echo <span class="tok-string">'<span class="tok-var">${{ toJson(env) }}</span>'</span>
+      echo <span class="tok-string">&quot;=== job 上下文 ===&quot;</span>
+      echo <span class="tok-string">'<span class="tok-var">${{ toJson(job) }}</span>'</span></code></pre></figure>
+<p><strong>3、本地测试 Workflow（使用 act）</strong></p>
+<p>每次推送代码才能测试 Workflow 效率很低。<code>act</code> 是一个开源工具，可以在本地模拟运行 GitHub Actions：</p>
+<figure class="codeblock" data-lang="bash"><div class="codeblock__bar"><span class="codeblock__lang">Shell</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-bash"><span class="tok-comment"># 安装 act（需要本地已安装 Docker）</span>
+<span class="tok-comment"># macOS</span>
+<span class="tok-keyword">brew</span> <span class="tok-keyword">install</span> act
+<span class="tok-comment"># Linux</span>
+curl https://raw.githubusercontent.com/nektos/act/master/<span class="tok-keyword">install</span>.sh | <span class="tok-keyword">sudo</span> bash
+
+<span class="tok-comment"># 在仓库根目录运行所有 Workflow</span>
+act
+
+<span class="tok-comment"># 只运行指定事件触发的 Workflow</span>
+act push
+
+<span class="tok-comment"># 只运行指定的 Job</span>
+act <span class="tok-param">-j</span> build</code></pre></figure>
+<div class="admonition admonition--note"><div class="admonition__icon"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg></div><div class="admonition__body"><p class="admonition__title">说明</p><p>本地测试时，<code>act</code> 会使用 Docker 容器模拟 GitHub 运行环境，但部分 Action（如 <code>actions/cache</code>）在本地模拟时效果可能与真实环境有差异，最终结果以 GitHub 上实际运行为准。</p></div></div>
+<h2 id="sec-10" class="doc-heading">十、常见问题与注意事项</h2>
+<p><strong>1、权限问题（Permission denied）</strong></p>
+<p>如果 Workflow 需要向仓库推送代码或操作 Issues，需要在配置文件中显式声明权限：</p>
+<figure class="codeblock" data-lang="yaml"><div class="codeblock__bar"><span class="codeblock__lang">YAML</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-yaml"><span class="tok-comment"># 在 Workflow 顶层或 Job 级别设置权限</span>
+<span class="tok-param">permissions</span>:
+  <span class="tok-param">contents</span>: write          <span class="tok-comment"># 允许读写仓库内容（代码、文件）</span>
+  <span class="tok-param">issues</span>: write            <span class="tok-comment"># 允许创建和修改 Issues</span>
+  <span class="tok-param">pull-requests</span>: write     <span class="tok-comment"># 允许操作 Pull Requests</span>
+<span class="tok-comment"># 最小权限原则：只开放实际需要的权限，其余默认为 read 或 none</span></code></pre></figure>
+<p><strong>2、避免 Workflow 循环触发</strong></p>
+<p>如果 Workflow 会自动向仓库推送代码，可能触发新的 push 事件，导致无限循环。解决方法：在自动提交的 commit message 中加入 <code>[skip ci]</code> 关键字，GitHub 会跳过该次提交的 Workflow 触发：</p>
+<figure class="codeblock" data-lang="bash"><div class="codeblock__bar"><span class="codeblock__lang">Shell</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-bash">git commit <span class="tok-param">-m</span> <span class="tok-string">&quot;自动格式化代码 [skip ci]&quot;</span></code></pre></figure>
+<p><strong>3、YAML 特殊字符转义</strong></p>
+<p>在 <code>run</code> 字段的 Shell 命令中使用 <code>${{ }}</code> 表达式时，如果表达式包含冒号（<code>:</code>）等 YAML 特殊字符，需要用引号包裹整个值，或改为先赋值给环境变量再使用：</p>
+<figure class="codeblock" data-lang="yaml"><div class="codeblock__bar"><span class="codeblock__lang">YAML</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-yaml"><span class="tok-param">steps</span>:
+  <span class="tok-comment"># 不推荐：<span class="tok-var">${{ }}</span> 表达式直接嵌入复杂命令，可能引发 YAML 解析错误</span>
+  <span class="tok-comment"># - run: echo <span class="tok-var">${{ github.event.pull_request.title }}</span></span>
+  <span class="tok-comment"># 推荐：先把值赋给环境变量，再在 Shell 中使用环境变量</span>
+  - <span class="tok-param">name</span>: 打印 PR 标题
+    <span class="tok-param">env</span>:
+      <span class="tok-param">PR_TITLE</span>: <span class="tok-var">${{ github.event.pull_request.title }}</span>
+    <span class="tok-param">run</span>: echo <span class="tok-string">&quot;PR 标题：$PR_TITLE&quot;</span></code></pre></figure>
+<p>更多完整文档请参考官方文档：<a href="https://docs.github.com/zh/actions" target="_blank" rel="noopener">https://docs.github.com/zh/actions</a></p>
+<div class="admonition admonition--tip"><div class="admonition__icon"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3Z"/></svg></div><div class="admonition__body"><p class="admonition__title">提示</p><p>Workflow 文件本质上就是一段 YAML。动手实践最快的方式：在自己的仓库里建一个 <code>.github/workflows/hello.yml</code>，把本章第二节的“最简单的 Workflow”原样粘进去并推送，30 秒后到 Actions 标签页就能看到第一次运行结果。</p></div></div></div><nav class="pager" aria-label="翻页"><a class="pager-link pager-link--prev" href="quiz.html"><span class="pager-dir">← 上一章</span><span class="pager-title">Git 测验</span></a><span class="pager-link pager-link--empty"></span></nav></article><footer class="site-footer"><div class="site-footer__inner"><div class="site-footer__brand"><span class="brand-mark brand-mark--sm"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 7 4 5-4 5M12 17h7"/></svg></span>Tutorials 教程库</div><p class="site-footer__note">内容整理自菜鸟教程 Git 系列教程，以 reStructuredText 编写，静态构建发布。</p><div class="site-footer__links"><a href="../index.html">教程库首页</a><a href="index.html">课程首页</a><a href="github-actions.html">实战应用</a></div></div></footer>
+</main>
+<aside class="toc" aria-label="本页目录"><div class="toc-inner"><p class="toc-title">本页目录</p><nav class="toc-nav"><a class="toc-link toc-link--h2" href="#sec-1">一、核心概念</a><a class="toc-link toc-link--h2" href="#sec-2">二、创建第一个 Workflow</a><a class="toc-link toc-link--h2" href="#sec-3">三、触发事件（on）</a><a class="toc-link toc-link--h2" href="#sec-4">四、Jobs 与 Steps 详解</a><a class="toc-link toc-link--h2" href="#sec-5">五、环境变量与 Secrets</a><a class="toc-link toc-link--h2" href="#sec-6">六、常用 Actions 介绍</a><a class="toc-link toc-link--h2" href="#sec-7">七、矩阵构建（Matrix）</a><a class="toc-link toc-link--h2" href="#sec-8">八、实战示例</a><a class="toc-link toc-link--h2" href="#sec-9">九、调试技巧</a><a class="toc-link toc-link--h2" href="#sec-10">十、常见问题与注意事项</a></nav></div></aside></div>
+<div class="search-modal" id="search-modal" hidden><div class="search-backdrop" data-close-search></div><div class="search-panel" role="dialog" aria-modal="true" aria-label="搜索教程"><div class="search-field"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.4-3.4"/></svg><input id="search-input" type="search" placeholder="搜索命令、概念或章节，例如 print" autocomplete="off" spellcheck="false" aria-label="搜索教程"><kbd>Esc</kbd></div><div class="search-results" id="search-results"><div class="search-empty"><p>输入关键词开始搜索</p><span>试试 “列表” 、 “生成器” 或 “Get-Process”</span></div></div><div class="search-foot"><span><kbd>↑</kbd><kbd>↓</kbd> 选择</span><span><kbd>↵</kbd> 打开</span><span><kbd>Esc</kbd> 关闭</span><span class="search-foot__brand">Tutorials 教程库</span></div></div></div>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

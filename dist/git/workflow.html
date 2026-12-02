@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Git 工作流程 · Git</title>
+<meta name="description" content="用“写作业交给老师”的类比理解工作区、暂存区、本地仓库与远程仓库四个部分，并走一遍完整的协作流程。">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<script>(function(){try{var t=localStorage.getItem("pst-theme");if(!t){t=window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
+</head>
+<body class="page-doc" data-page="workflow" data-base="../">
+<header class="site-header"><div class="header-inner"><button class="icon-btn menu-btn" type="button" aria-label="打开目录" data-menu-toggle><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><a class="brand" href="../index.html" aria-label="Tutorials 教程库 首页"><span class="brand-mark"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 7 4 5-4 5M12 17h7"/></svg></span><span class="brand-text">Tutorials<span class="brand-sub">教程库</span></span><span class="brand-badge">GT</span></a><nav class="header-nav"><a href="index.html">课程首页</a><a href="../index.html">全部教程</a><a href="github-actions.html">实战应用</a></nav><div class="header-actions"><button class="search-trigger" type="button" data-open-search><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.4-3.4"/></svg><span class="search-trigger__text">搜索教程</span><kbd class="search-trigger__kbd">Ctrl K</kbd></button><button class="icon-btn theme-btn" type="button" aria-label="切换主题" data-theme-toggle><svg class="icon-sun" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.4M12 19.6V22M2 12h2.4M19.6 12H22M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M19.1 4.9l-1.7 1.7M6.6 17.4l-1.7 1.7"/></svg><svg class="icon-moon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M20.5 14.4A8.6 8.6 0 0 1 9.6 3.5a8.6 8.6 0 1 0 10.9 10.9Z"/></svg></button></div></div><div class="scroll-progress" aria-hidden="true"><span class="scroll-progress__bar"></span></div></header><div class="drawer-backdrop" data-menu-close></div>
+<div class="layout">
+<aside class="sidebar" id="sidebar">
+<div class="sidebar-inner"><div class="side-course"><a class="side-back" href="../index.html">← 全部教程</a><a class="side-course__card" href="index.html"><span class="side-course__mark" style="background:linear-gradient(135deg,#f05033,#fca33d)">GT</span><span class="side-course__meta"><span class="side-course__name">Git</span><span class="side-course__desc">16 章 · 入门 → 进阶</span></span></a></div><div class="side-group"><p class="side-label">入门</p><ul class="side-list"><li><a class="side-link" href="tutorial.html"><span class="side-num">01</span><span class="side-text">Git 教程</span></a></li><li><a class="side-link" href="install-setup.html"><span class="side-num">02</span><span class="side-text">Git 安装配置</span></a></li></ul></div><div class="side-group"><p class="side-label">核心概念</p><ul class="side-list"><li><a class="side-link is-active" href="workflow.html"><span class="side-num">03</span><span class="side-text">Git 工作流程</span></a></li><li><a class="side-link" href="workspace.html"><span class="side-num">04</span><span class="side-text">Git 工作区、暂存区和版本库</span></a></li><li><a class="side-link" href="create-repository.html"><span class="side-num">05</span><span class="side-text">Git 创建仓库</span></a></li></ul></div><div class="side-group"><p class="side-label">常用操作</p><ul class="side-list"><li><a class="side-link" href="basic-operations.html"><span class="side-num">06</span><span class="side-text">Git 基本操作</span></a></li><li><a class="side-link" href="branch.html"><span class="side-num">07</span><span class="side-text">Git 分支管理</span></a></li><li><a class="side-link" href="commit-history.html"><span class="side-num">08</span><span class="side-text">Git 查看提交历史</span></a></li></ul></div><div class="side-group"><p class="side-label">进阶</p><ul class="side-list"><li><a class="side-link" href="tag.html"><span class="side-num">09</span><span class="side-text">Git 标签</span></a></li><li><a class="side-link" href="flow.html"><span class="side-num">10</span><span class="side-text">Git Flow</span></a></li><li><a class="side-link" href="advance.html"><span class="side-num">11</span><span class="side-text">Git 进阶操作</span></a></li></ul></div><div class="side-group"><p class="side-label">协作与工具</p><ul class="side-list"><li><a class="side-link" href="remote-repo.html"><span class="side-num">12</span><span class="side-text">Git 远程仓库（Github）</span></a></li><li><a class="side-link" href="server.html"><span class="side-num">13</span><span class="side-text">Git 服务器搭建</span></a></li><li><a class="side-link" href="sourcetree.html"><span class="side-num">14</span><span class="side-text">Sourcetree 使用教程</span></a></li></ul></div><div class="side-group"><p class="side-label">实战与测验</p><ul class="side-list"><li><a class="side-link" href="quiz.html"><span class="side-num">15</span><span class="side-text">Git 测验</span></a></li><li><a class="side-link" href="github-actions.html"><span class="side-num">16</span><span class="side-text">GitHub Actions</span></a></li></ul></div><div class="side-group"><p class="side-label">其他教程</p><ul class="side-list"><li><a class="side-link" href="../powershell/index.html"><span class="side-num">PS</span><span class="side-text">PowerShell</span></a></li><li><a class="side-link" href="../python/index.html"><span class="side-num">PY</span><span class="side-text">Python</span></a></li><li><a class="side-link" href="../cmake/index.html"><span class="side-num">CM</span><span class="side-text">CMake</span></a></li></ul></div></div></aside>
+<main class="main" id="main">
+<article class="doc"><nav class="breadcrumb" aria-label="面包屑"><a href="../index.html">教程库</a><span>/</span><a href="index.html">Git</a><span>/</span><span>核心概念</span></nav><h1 class="doc-title">Git 工作流程</h1><p class="doc-lead">用“写作业交给老师”的类比理解工作区、暂存区、本地仓库与远程仓库四个部分，并走一遍完整的协作流程。</p><div class="doc-meta"><span>第 03 章</span><span class="doc-meta__dot"></span><span>约 8 分钟</span><span class="doc-meta__dot"></span><span>共 16 章</span></div><div class="doc-body">
+<p>本章节介绍 Git 的工作流程。可以把 Git 的日常工作想象成一个<strong>写作业并交给老师</strong>的过程，整个流程分为四个主要部分：</p>
+<h2 id="sec-1" class="doc-heading">一、四个主要部分</h2>
+<h3 id="sec-2" class="doc-heading">工作区（Working Directory）——你的书桌</h3>
+<p>这是你<strong>实际修改文件</strong>的地方。你在这里写代码、删删改改。</p>
+<ul><li><p><strong>动作</strong>：你在这里编写了新功能或修复了 Bug。</p></li></ul>
+<h3 id="sec-3" class="doc-heading">暂存区（Staging Area）——你的待邮寄篮子</h3>
+<p>当你觉得作业写得差不多了，你会把它放进一个篮子里，准备打包。</p>
+<ul><li><p><strong>关键指令</strong>：<code>git add</code></p></li><li><p><strong>意义</strong>：告诉 Git，这些改动我确认要提交了，先帮我记着。</p></li></ul>
+<h3 id="sec-4" class="doc-heading">本地仓库（Local Repository）——你的个人保险箱</h3>
+<p>你把篮子里的东西打包好，贴上标签（提交信息），锁进自己的保险箱。</p>
+<ul><li><p><strong>关键指令</strong>：<code>git commit</code></p></li><li><p><strong>意义</strong>：改动正式成为了项目历史的一部分。即便你之后改乱了，也可以随时从这里找回。</p></li></ul>
+<h3 id="sec-5" class="doc-heading">远程仓库（Remote）——老师的收件箱</h3>
+<p>最后，你把保险箱里的代码通过网络发送给远程服务器（如 GitHub/GitLab），方便其他人查看或合作。</p>
+<ul><li><p><strong>关键指令</strong>：<code>git push</code></p></li><li><p><strong>意义</strong>：备份代码，并与团队共享进度。</p></li></ul>
+<h3 id="sec-6" class="doc-heading">知识点说明</h3>
+<ul><li><p><strong>git stash（贮藏）</strong>：作业写了一半，突然要改另一个急活，但又不想把没写完的作业提交。这时可以先用 <code>stash</code> 把代码藏进抽屉，等忙完再拿出来继续写（<code>pop</code>）。</p></li><li><p><strong>git pull（拉取）</strong>：看看老师（远程仓库）那里有没有别人交的新作业，直接同步到你的书桌上。</p></li><li><p><strong>git fetch &amp; merge</strong>：先看看远程有什么更新（<code>fetch</code>），确认没问题后再合并（<code>merge</code>）到自己的代码里。</p></li></ul>
+<p><strong>简单总结：</strong> 修改代码 → <strong>add</strong>（放进篮子）→ <strong>commit</strong>（存入箱子）→ <strong>push</strong>（寄给远方）。</p>
+<h2 id="sec-7" class="doc-heading">二、命令说明</h2>
+<p>以下是参与一个已有项目时，从克隆到合并的完整步骤。</p>
+<h3 id="sec-8" class="doc-heading">1、克隆仓库</h3>
+<p>如果你要参与一个已有的项目，首先需要将远程仓库克隆到本地：</p>
+<figure class="codeblock" data-lang="bash"><div class="codeblock__bar"><span class="codeblock__lang">Shell</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-bash">git clone https://github.com/username/repo.git
+cd repo</code></pre></figure>
+<h3 id="sec-9" class="doc-heading">2、创建新分支</h3>
+<p>为了避免直接在 main 或 master 分支上进行开发，通常会创建一个新的分支：</p>
+<figure class="codeblock" data-lang="bash"><div class="codeblock__bar"><span class="codeblock__lang">Shell</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-bash">git checkout <span class="tok-param">-b</span> new<span class="tok-param">-feature</span></code></pre></figure>
+<p>输出结果：</p>
+<figure class="codeblock" data-lang="text"><div class="codeblock__bar"><span class="codeblock__lang">输出</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-text">Switched to a new branch 'new-feature'</code></pre></figure>
+<h3 id="sec-10" class="doc-heading">3、工作目录</h3>
+<p>在工作目录中进行代码编辑、添加新文件或删除不需要的文件。</p>
+<h3 id="sec-11" class="doc-heading">4、暂存文件</h3>
+<p>将修改过的文件添加到暂存区，以便进行下一步的提交操作：</p>
+<figure class="codeblock" data-lang="bash"><div class="codeblock__bar"><span class="codeblock__lang">Shell</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-bash">git add filename
+<span class="tok-comment"># 或者添加所有修改的文件</span>
+git add .</code></pre></figure>
+<h3 id="sec-12" class="doc-heading">5、提交更改</h3>
+<p>将暂存区的更改提交到本地仓库，并添加提交信息：</p>
+<figure class="codeblock" data-lang="bash"><div class="codeblock__bar"><span class="codeblock__lang">Shell</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-bash">git commit <span class="tok-param">-m</span> <span class="tok-string">&quot;Add new feature&quot;</span></code></pre></figure>
+<h3 id="sec-13" class="doc-heading">6、拉取最新更改</h3>
+<p>在推送本地更改之前，最好从远程仓库拉取最新的更改，以避免冲突：</p>
+<figure class="codeblock" data-lang="bash"><div class="codeblock__bar"><span class="codeblock__lang">Shell</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-bash">git pull origin main
+<span class="tok-comment"># 或者如果在新的分支上工作</span>
+git pull origin new<span class="tok-param">-feature</span></code></pre></figure>
+<h3 id="sec-14" class="doc-heading">7、推送更改</h3>
+<p>将本地的提交推送到远程仓库：</p>
+<figure class="codeblock" data-lang="bash"><div class="codeblock__bar"><span class="codeblock__lang">Shell</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-bash">git push origin new<span class="tok-param">-feature</span></code></pre></figure>
+<h3 id="sec-15" class="doc-heading">8、创建 Pull Request（PR）</h3>
+<p>在 GitHub 或其他托管平台上创建 Pull Request，邀请团队成员进行代码审查。PR 合并后，你的更改就会合并到主分支。</p>
+<h3 id="sec-16" class="doc-heading">9、合并更改</h3>
+<p>在 PR 审核通过并合并后，可以将远程仓库的主分支合并到本地分支：</p>
+<figure class="codeblock" data-lang="bash"><div class="codeblock__bar"><span class="codeblock__lang">Shell</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-bash">git checkout main
+git pull origin main
+git merge new<span class="tok-param">-feature</span></code></pre></figure>
+<h3 id="sec-17" class="doc-heading">10、删除分支</h3>
+<p>如果不再需要新功能分支，可以将其删除：</p>
+<figure class="codeblock" data-lang="bash"><div class="codeblock__bar"><span class="codeblock__lang">Shell</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-bash">git branch <span class="tok-param">-d</span> new<span class="tok-param">-feature</span></code></pre></figure>
+<p>或者从远程仓库删除分支：</p>
+<figure class="codeblock" data-lang="bash"><div class="codeblock__bar"><span class="codeblock__lang">Shell</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-bash">git push origin <span class="tok-param">--delete</span> new<span class="tok-param">-feature</span></code></pre></figure>
+<h2 id="sec-18" class="doc-heading">三、完整流程验证</h2>
+<p>把上面的流程串起来跑一遍（在 Git 2.56 下实际运行验证）。从初始化到推送远程仓库：</p>
+<figure class="codeblock" data-lang="bash"><div class="codeblock__bar"><span class="codeblock__lang">Shell</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-bash">git init
+echo <span class="tok-string">&quot;first line&quot;</span> &gt; file.txt
+git add file.txt
+git commit <span class="tok-param">-m</span> <span class="tok-string">&quot;Init file.txt&quot;</span></code></pre></figure>
+<p>输出结果：</p>
+<figure class="codeblock" data-lang="text"><div class="codeblock__bar"><span class="codeblock__lang">输出</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-text">Initialized empty Git repository in ~/threewoods/.git/
+[master (root-commit) 3cdab9c] Init file.txt
+ 1 file changed, 1 insertion(+)
+ create mode 100644 file.txt</code></pre></figure>
+<p>接着修改文件，体会“工作区 → 暂存区 → 版本库”的搬运过程：</p>
+<figure class="codeblock" data-lang="bash"><div class="codeblock__bar"><span class="codeblock__lang">Shell</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-bash">echo <span class="tok-string">&quot;second line&quot;</span> &gt;&gt; file.txt   <span class="tok-comment"># 工作区：修改文件</span>
+git status                       <span class="tok-comment"># 看到修改还未暂存</span>
+git add file.txt                 <span class="tok-comment"># 暂存区：确认要提交</span>
+git commit <span class="tok-param">-m</span> <span class="tok-string">&quot;Update file.txt&quot;</span>  <span class="tok-comment"># 版本库：正式入库</span></code></pre></figure>
+<p>输出结果：</p>
+<figure class="codeblock" data-lang="text"><div class="codeblock__bar"><span class="codeblock__lang">输出</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-text">On branch master
+Changes not staged for commit:
+	(use &quot;git add &lt;file&gt;...&quot; to update what will be committed)
+	(use &quot;git restore &lt;file&gt;...&quot; to discard changes in working directory)
+	modified:   file.txt
+
+no changes added to commit (use &quot;git add&quot; and/or &quot;git commit -a&quot;)
+On branch master
+Changes to be committed:
+	(use &quot;git restore --staged &lt;file&gt;...&quot; to unstage)
+	modified:   file.txt
+
+[master 2c3acc9] Update file.txt
+ 1 file changed, 1 insertion(+)</code></pre></figure>
+<p>最后查看提交历史，两个版本已经完整记录在本地仓库：</p>
+<figure class="codeblock" data-lang="bash"><div class="codeblock__bar"><span class="codeblock__lang">Shell</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-bash">git log <span class="tok-param">--oneline</span></code></pre></figure>
+<p>输出结果：</p>
+<figure class="codeblock" data-lang="text"><div class="codeblock__bar"><span class="codeblock__lang">输出</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-text">2c3acc9 Update file.txt
+3cdab9c Init file.txt</code></pre></figure>
+<p>如果配置了远程仓库（详见“Git 远程仓库”一章），再执行 <code>git push -u origin master</code> 即可把这两个提交寄到“老师的收件箱”。</p>
+<div class="admonition admonition--tip"><div class="admonition__icon"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3Z"/></svg></div><div class="admonition__body"><p class="admonition__title">提示</p><p>新手常见的问题是“我已经 commit 了，为什么 GitHub 上看不到？”，原因就是少了最后一步 <code>git push</code>。记住：<code>commit</code> 只存进你自己的保险箱，<code>push</code> 才寄给远方。</p></div></div></div><nav class="pager" aria-label="翻页"><a class="pager-link pager-link--prev" href="install-setup.html"><span class="pager-dir">← 上一章</span><span class="pager-title">Git 安装配置</span></a><a class="pager-link pager-link--next" href="workspace.html"><span class="pager-dir">下一章 →</span><span class="pager-title">Git 工作区、暂存区和版本库</span></a></nav></article><footer class="site-footer"><div class="site-footer__inner"><div class="site-footer__brand"><span class="brand-mark brand-mark--sm"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 7 4 5-4 5M12 17h7"/></svg></span>Tutorials 教程库</div><p class="site-footer__note">内容整理自菜鸟教程 Git 系列教程，以 reStructuredText 编写，静态构建发布。</p><div class="site-footer__links"><a href="../index.html">教程库首页</a><a href="index.html">课程首页</a><a href="github-actions.html">实战应用</a></div></div></footer>
+</main>
+<aside class="toc" aria-label="本页目录"><div class="toc-inner"><p class="toc-title">本页目录</p><nav class="toc-nav"><a class="toc-link toc-link--h2" href="#sec-1">一、四个主要部分</a><a class="toc-link toc-link--h3" href="#sec-2">工作区（Working Directory）——你的书桌</a><a class="toc-link toc-link--h3" href="#sec-3">暂存区（Staging Area）——你的待邮寄篮子</a><a class="toc-link toc-link--h3" href="#sec-4">本地仓库（Local Repository）——你的个人保险箱</a><a class="toc-link toc-link--h3" href="#sec-5">远程仓库（Remote）——老师的收件箱</a><a class="toc-link toc-link--h3" href="#sec-6">知识点说明</a><a class="toc-link toc-link--h2" href="#sec-7">二、命令说明</a><a class="toc-link toc-link--h3" href="#sec-8">1、克隆仓库</a><a class="toc-link toc-link--h3" href="#sec-9">2、创建新分支</a><a class="toc-link toc-link--h3" href="#sec-10">3、工作目录</a><a class="toc-link toc-link--h3" href="#sec-11">4、暂存文件</a><a class="toc-link toc-link--h3" href="#sec-12">5、提交更改</a><a class="toc-link toc-link--h3" href="#sec-13">6、拉取最新更改</a><a class="toc-link toc-link--h3" href="#sec-14">7、推送更改</a><a class="toc-link toc-link--h3" href="#sec-15">8、创建 Pull Request（PR）</a><a class="toc-link toc-link--h3" href="#sec-16">9、合并更改</a><a class="toc-link toc-link--h3" href="#sec-17">10、删除分支</a><a class="toc-link toc-link--h2" href="#sec-18">三、完整流程验证</a></nav></div></aside></div>
+<div class="search-modal" id="search-modal" hidden><div class="search-backdrop" data-close-search></div><div class="search-panel" role="dialog" aria-modal="true" aria-label="搜索教程"><div class="search-field"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.4-3.4"/></svg><input id="search-input" type="search" placeholder="搜索命令、概念或章节，例如 print" autocomplete="off" spellcheck="false" aria-label="搜索教程"><kbd>Esc</kbd></div><div class="search-results" id="search-results"><div class="search-empty"><p>输入关键词开始搜索</p><span>试试 “列表” 、 “生成器” 或 “Get-Process”</span></div></div><div class="search-foot"><span><kbd>↑</kbd><kbd>↓</kbd> 选择</span><span><kbd>↵</kbd> 打开</span><span><kbd>Esc</kbd> 关闭</span><span class="search-foot__brand">Tutorials 教程库</span></div></div></div>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

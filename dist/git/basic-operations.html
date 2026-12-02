@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Git 基本操作 · Git</title>
+<meta name="description" content="掌握 git clone、push、add、commit、checkout、pull 六大常用命令，理解文件在未跟踪、已暂存、已修改、已提交状态间的流转。">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<script>(function(){try{var t=localStorage.getItem("pst-theme");if(!t){t=window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
+</head>
+<body class="page-doc" data-page="basic-operations" data-base="../">
+<header class="site-header"><div class="header-inner"><button class="icon-btn menu-btn" type="button" aria-label="打开目录" data-menu-toggle><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><a class="brand" href="../index.html" aria-label="Tutorials 教程库 首页"><span class="brand-mark"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 7 4 5-4 5M12 17h7"/></svg></span><span class="brand-text">Tutorials<span class="brand-sub">教程库</span></span><span class="brand-badge">GT</span></a><nav class="header-nav"><a href="index.html">课程首页</a><a href="../index.html">全部教程</a><a href="github-actions.html">实战应用</a></nav><div class="header-actions"><button class="search-trigger" type="button" data-open-search><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.4-3.4"/></svg><span class="search-trigger__text">搜索教程</span><kbd class="search-trigger__kbd">Ctrl K</kbd></button><button class="icon-btn theme-btn" type="button" aria-label="切换主题" data-theme-toggle><svg class="icon-sun" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.4M12 19.6V22M2 12h2.4M19.6 12H22M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M19.1 4.9l-1.7 1.7M6.6 17.4l-1.7 1.7"/></svg><svg class="icon-moon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M20.5 14.4A8.6 8.6 0 0 1 9.6 3.5a8.6 8.6 0 1 0 10.9 10.9Z"/></svg></button></div></div><div class="scroll-progress" aria-hidden="true"><span class="scroll-progress__bar"></span></div></header><div class="drawer-backdrop" data-menu-close></div>
+<div class="layout">
+<aside class="sidebar" id="sidebar">
+<div class="sidebar-inner"><div class="side-course"><a class="side-back" href="../index.html">← 全部教程</a><a class="side-course__card" href="index.html"><span class="side-course__mark" style="background:linear-gradient(135deg,#f05033,#fca33d)">GT</span><span class="side-course__meta"><span class="side-course__name">Git</span><span class="side-course__desc">16 章 · 入门 → 进阶</span></span></a></div><div class="side-group"><p class="side-label">入门</p><ul class="side-list"><li><a class="side-link" href="tutorial.html"><span class="side-num">01</span><span class="side-text">Git 教程</span></a></li><li><a class="side-link" href="install-setup.html"><span class="side-num">02</span><span class="side-text">Git 安装配置</span></a></li></ul></div><div class="side-group"><p class="side-label">核心概念</p><ul class="side-list"><li><a class="side-link" href="workflow.html"><span class="side-num">03</span><span class="side-text">Git 工作流程</span></a></li><li><a class="side-link" href="workspace.html"><span class="side-num">04</span><span class="side-text">Git 工作区、暂存区和版本库</span></a></li><li><a class="side-link" href="create-repository.html"><span class="side-num">05</span><span class="side-text">Git 创建仓库</span></a></li></ul></div><div class="side-group"><p class="side-label">常用操作</p><ul class="side-list"><li><a class="side-link is-active" href="basic-operations.html"><span class="side-num">06</span><span class="side-text">Git 基本操作</span></a></li><li><a class="side-link" href="branch.html"><span class="side-num">07</span><span class="side-text">Git 分支管理</span></a></li><li><a class="side-link" href="commit-history.html"><span class="side-num">08</span><span class="side-text">Git 查看提交历史</span></a></li></ul></div><div class="side-group"><p class="side-label">进阶</p><ul class="side-list"><li><a class="side-link" href="tag.html"><span class="side-num">09</span><span class="side-text">Git 标签</span></a></li><li><a class="side-link" href="flow.html"><span class="side-num">10</span><span class="side-text">Git Flow</span></a></li><li><a class="side-link" href="advance.html"><span class="side-num">11</span><span class="side-text">Git 进阶操作</span></a></li></ul></div><div class="side-group"><p class="side-label">协作与工具</p><ul class="side-list"><li><a class="side-link" href="remote-repo.html"><span class="side-num">12</span><span class="side-text">Git 远程仓库（Github）</span></a></li><li><a class="side-link" href="server.html"><span class="side-num">13</span><span class="side-text">Git 服务器搭建</span></a></li><li><a class="side-link" href="sourcetree.html"><span class="side-num">14</span><span class="side-text">Sourcetree 使用教程</span></a></li></ul></div><div class="side-group"><p class="side-label">实战与测验</p><ul class="side-list"><li><a class="side-link" href="quiz.html"><span class="side-num">15</span><span class="side-text">Git 测验</span></a></li><li><a class="side-link" href="github-actions.html"><span class="side-num">16</span><span class="side-text">GitHub Actions</span></a></li></ul></div><div class="side-group"><p class="side-label">其他教程</p><ul class="side-list"><li><a class="side-link" href="../powershell/index.html"><span class="side-num">PS</span><span class="side-text">PowerShell</span></a></li><li><a class="side-link" href="../python/index.html"><span class="side-num">PY</span><span class="side-text">Python</span></a></li><li><a class="side-link" href="../cmake/index.html"><span class="side-num">CM</span><span class="side-text">CMake</span></a></li></ul></div></div></aside>
+<main class="main" id="main">
+<article class="doc"><nav class="breadcrumb" aria-label="面包屑"><a href="../index.html">教程库</a><span>/</span><a href="index.html">Git</a><span>/</span><span>常用操作</span></nav><h1 class="doc-title">Git 基本操作</h1><p class="doc-lead">掌握 git clone、push、add、commit、checkout、pull 六大常用命令，理解文件在未跟踪、已暂存、已修改、已提交状态间的流转。</p><div class="doc-meta"><span>第 06 章</span><span class="doc-meta__dot"></span><span>约 19 分钟</span><span class="doc-meta__dot"></span><span>共 16 章</span></div><div class="doc-body">
+<p>Git 的工作就是创建和保存你项目的快照及与之后的快照进行对比。</p>
+<p>本章将对有关创建与提交你的项目快照的命令作介绍。</p>
+<p>Git 常用的是以下 6 个命令：<strong>git clone</strong>、<strong>git push</strong>、<strong>git add</strong>、<strong>git commit</strong>、<strong>git checkout</strong>、<strong>git pull</strong>，后面我们会详细介绍。</p>
+<p><strong>说明：</strong></p>
+<ul><li><p>workspace：工作区</p></li><li><p>staging area：暂存区/缓存区</p></li><li><p>local repository：版本库或本地仓库</p></li><li><p>remote repository：远程仓库</p></li></ul>
+<p>一个简单的操作步骤：</p>
+<figure class="codeblock" data-lang="bash"><div class="codeblock__bar"><span class="codeblock__lang">Shell</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-bash">git init
+git add .
+git commit</code></pre></figure>
+<ul><li><p>git init - 初始化仓库。</p></li><li><p>git add . - 添加文件到暂存区。</p></li><li><p>git commit - 将暂存区内容添加到仓库中。</p></li></ul>
+<h2 id="sec-1" class="doc-heading">一、命令总览</h2>
+<p>创建仓库的命令：</p>
+<div class="table-wrap"><table><caption>创建仓库命令</caption><thead><tr><th>命令</th><th>说明</th></tr></thead><tbody><tr><td><code>git init</code></td><td>初始化仓库</td></tr><tr><td><code>git clone</code></td><td>拷贝一份远程仓库，也就是下载一个项目</td></tr></tbody></table></div>
+<p>提交与修改的命令：</p>
+<div class="table-wrap"><table><caption>提交与修改命令</caption><thead><tr><th>命令</th><th>说明</th></tr></thead><tbody><tr><td><code>git add</code></td><td>添加文件到暂存区</td></tr><tr><td><code>git status</code></td><td>查看仓库当前的状态，显示有变更的文件</td></tr><tr><td><code>git diff</code></td><td>比较文件的不同，即暂存区和工作区的差异</td></tr><tr><td><code>git difftool</code></td><td>使用外部差异工具查看和比较文件的更改</td></tr><tr><td><code>git range-diff</code></td><td>比较两个提交范围之间的差异</td></tr><tr><td><code>git commit</code></td><td>提交暂存区到本地仓库</td></tr><tr><td><code>git reset</code></td><td>回退版本</td></tr><tr><td><code>git rm</code></td><td>将文件从暂存区和工作区中删除</td></tr><tr><td><code>git mv</code></td><td>移动或重命名工作区文件</td></tr><tr><td><code>git notes</code></td><td>添加注释</td></tr><tr><td><code>git checkout</code></td><td>分支切换</td></tr><tr><td><code>git switch</code>（Git 2.23 版本引入）</td><td>更清晰地切换分支</td></tr><tr><td><code>git restore</code>（Git 2.23 版本引入）</td><td>恢复或撤销文件的更改</td></tr><tr><td><code>git show</code></td><td>显示 Git 对象的详细信息</td></tr></tbody></table></div>
+<p>提交日志的命令：</p>
+<div class="table-wrap"><table><caption>提交日志命令</caption><thead><tr><th>命令</th><th>说明</th></tr></thead><tbody><tr><td><code>git log</code></td><td>查看历史提交记录</td></tr><tr><td><code>git blame &lt;file&gt;</code></td><td>以列表形式查看指定文件的历史修改记录</td></tr><tr><td><code>git shortlog</code></td><td>生成简洁的提交日志摘要</td></tr><tr><td><code>git describe</code></td><td>生成一个可读的字符串，基于标签系统描述当前的提交</td></tr></tbody></table></div>
+<p>远程操作的命令：</p>
+<div class="table-wrap"><table><caption>远程操作命令</caption><thead><tr><th>命令</th><th>说明</th></tr></thead><tbody><tr><td><code>git remote</code></td><td>远程仓库操作</td></tr><tr><td><code>git fetch</code></td><td>从远程获取代码库</td></tr><tr><td><code>git pull</code></td><td>下载远程代码并合并</td></tr><tr><td><code>git push</code></td><td>上传远程代码并合并</td></tr><tr><td><code>git submodule</code></td><td>管理包含其他 Git 仓库的项目</td></tr></tbody></table></div>
+<h2 id="sec-2" class="doc-heading">二、Git 文件状态</h2>
+<p>Git 的文件状态流转发生在工作目录（Working Directory）、暂存区（Staging Area）、本地仓库（Local Repository）三个区域之间。了解这些概念及其交互方式是掌握 Git 的关键。</p>
+<p>在工作目录中的文件可能有以下几种状态：</p>
+<ul><li><p><strong>未跟踪（Untracked）</strong>：新创建的文件，未被 Git 记录。</p></li><li><p><strong>已修改（Modified）</strong>：已被 Git 跟踪的文件发生了更改，但这些更改还没有被提交到 Git 记录中。</p></li><li><p><strong>已暂存（Staged）</strong>：使用 <code>git add</code> 把修改登记到暂存区，等待提交。</p></li><li><p><strong>已提交（Committed）</strong>：使用 <code>git commit</code> 提交后，这些更改被记录下来，工作区回到干净状态。</p></li></ul>
+<h3 id="sec-3" class="doc-heading">状态转换流程</h3>
+<p>下面用一个全新的仓库演示一次完整的状态流转（已实际运行验证）。</p>
+<p><strong>未跟踪（Untracked）</strong>：新创建的文件最初是未跟踪的。它们存在于工作目录中，但没有被 Git 跟踪：</p>
+<figure class="codeblock" data-lang="bash"><div class="codeblock__bar"><span class="codeblock__lang">Shell</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-bash">touch newfile.txt       <span class="tok-comment"># 创建一个新文件</span>
+git status              <span class="tok-comment"># 查看状态，显示 newfile.txt 未跟踪</span>
+git status <span class="tok-param">-s</span>           <span class="tok-comment"># 简短输出</span></code></pre></figure>
+<p>输出结果：</p>
+<figure class="codeblock" data-lang="text"><div class="codeblock__bar"><span class="codeblock__lang">输出</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-text">On branch master
+
+No commits yet
+
+Untracked files:
+  (use &quot;git add &lt;file&gt;...&quot; to include in what will be committed)
+	newfile.txt
+
+nothing added to commit but untracked files present (use &quot;git add&quot; to track)
+
+?? newfile.txt</code></pre></figure>
+<p><strong>已暂存（Staged）</strong>：通过 <code>git add</code> 命令将未跟踪的文件添加到暂存区后，文件变为已跟踪状态：</p>
+<figure class="codeblock" data-lang="bash"><div class="codeblock__bar"><span class="codeblock__lang">Shell</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-bash">git add newfile.txt     <span class="tok-comment"># 添加文件到暂存区</span>
+git status
+git status <span class="tok-param">-s</span></code></pre></figure>
+<p>输出结果：</p>
+<figure class="codeblock" data-lang="text"><div class="codeblock__bar"><span class="codeblock__lang">输出</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-text">On branch master
+
+No commits yet
+
+Changes to be committed:
+  (use &quot;git rm --cached &lt;file&gt;...&quot; to unstage)
+	new file:   newfile.txt
+
+A  newfile.txt</code></pre></figure>
+<p><strong>已修改（Modified）</strong>：对已跟踪的文件进行更改后，这些更改会显示为已修改状态，但这些更改还未添加到暂存区：</p>
+<figure class="codeblock" data-lang="bash"><div class="codeblock__bar"><span class="codeblock__lang">Shell</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-bash">echo <span class="tok-string">&quot;Hello, World!&quot;</span> &gt; newfile.txt   <span class="tok-comment"># 修改文件</span>
+git status
+git status <span class="tok-param">-s</span>
+git diff                             <span class="tok-comment"># 查看工作区与暂存区的差异</span></code></pre></figure>
+<p>输出结果：</p>
+<figure class="codeblock" data-lang="text"><div class="codeblock__bar"><span class="codeblock__lang">输出</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-text">On branch master
+
+No commits yet
+
+Changes to be committed:
+  (use &quot;git rm --cached &lt;file&gt;...&quot; to unstage)
+	new file:   newfile.txt
+
+Changes not staged for commit:
+  (use &quot;git add &lt;file&gt;...&quot; to update what will be committed)
+  (use &quot;git restore &lt;file&gt;...&quot; to discard changes in working directory)
+	modified:   newfile.txt
+
+AM newfile.txt
+
+diff --git a/newfile.txt b/newfile.txt
+index e69de29..8ab686e 100644
+--- a/newfile.txt
++++ b/newfile.txt
+@@ -0,0 +1 @@
++Hello, World!</code></pre></figure>
+<p><strong>已暂存（Staged）</strong>：使用 <code>git add</code> 命令将修改过的文件再次添加到暂存区后，文件进入已暂存状态，等待提交：</p>
+<figure class="codeblock" data-lang="bash"><div class="codeblock__bar"><span class="codeblock__lang">Shell</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-bash">git add newfile.txt     <span class="tok-comment"># 添加文件到暂存区</span>
+git status <span class="tok-param">-s</span></code></pre></figure>
+<p>输出结果：</p>
+<figure class="codeblock" data-lang="text"><div class="codeblock__bar"><span class="codeblock__lang">输出</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-text">A  newfile.txt</code></pre></figure>
+<p><strong>已提交（Committed）</strong>：使用 <code>git commit</code> 命令将暂存区的更改提交到本地仓库后，这些更改被记录下来，文件状态返回为已跟踪的干净状态：</p>
+<figure class="codeblock" data-lang="bash"><div class="codeblock__bar"><span class="codeblock__lang">Shell</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-bash">git commit <span class="tok-param">-m</span> <span class="tok-string">&quot;Added newfile.txt&quot;</span>
+git status</code></pre></figure>
+<p>输出结果：</p>
+<figure class="codeblock" data-lang="text"><div class="codeblock__bar"><span class="codeblock__lang">输出</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-text">[master (root-commit) 7da7ee8] Added newfile.txt
+ 1 file changed, 1 insertion(+)
+ create mode 100644 newfile.txt
+
+On branch master
+nothing to commit, working tree clean</code></pre></figure>
+<h2 id="sec-4" class="doc-heading">三、更多提交与修改操作</h2>
+<h3 id="sec-5" class="doc-heading">git commit -am：一步完成 add + commit</h3>
+<p>对<strong>已被跟踪</strong>的文件做修改后，可以省略 <code>git add</code>：</p>
+<figure class="codeblock" data-lang="bash"><div class="codeblock__bar"><span class="codeblock__lang">Shell</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-bash">echo <span class="tok-string">&quot;Line three.&quot;</span> &gt;&gt; newfile.txt
+git commit <span class="tok-param">-am</span> <span class="tok-string">&quot;Add line three&quot;</span></code></pre></figure>
+<p>输出结果：</p>
+<figure class="codeblock" data-lang="text"><div class="codeblock__bar"><span class="codeblock__lang">输出</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-text">[master 438e858] Add line three
+ 1 file changed, 1 insertion(+)</code></pre></figure>
+<div class="admonition admonition--warning"><div class="admonition__icon"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M10.3 4.3 2.6 18a2 2 0 0 0 1.7 3h15.4a2 2 0 0 0 1.7-3L13.7 4.3a2 2 0 0 0-3.4 0Z"/><path d="M12 10v4M12 17h.01"/></svg></div><div class="admonition__body"><p class="admonition__title">注意</p><p><code>git commit -am</code> 只对<strong>已跟踪</strong>的文件生效。新建的文件还是未跟踪状态时，必须先显式 <code>git add</code>。</p></div></div>
+<h3 id="sec-6" class="doc-heading">git diff 的三种视角</h3>
+<figure class="codeblock" data-lang="bash"><div class="codeblock__bar"><span class="codeblock__lang">Shell</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-bash">git diff                  <span class="tok-comment"># 工作区 vs 暂存区</span>
+git diff <span class="tok-param">--cached</span>         <span class="tok-comment"># 暂存区 vs 最新提交（HEAD）</span>
+git diff <span class="tok-param">--stat</span>           <span class="tok-comment"># 只看改动统计</span></code></pre></figure>
+<p>工作区与暂存区差异示例（修改未暂存时）：</p>
+<figure class="codeblock" data-lang="text"><div class="codeblock__bar"><span class="codeblock__lang">输出</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-text">diff --git a/newfile.txt b/newfile.txt
+index 8ab686e..921ef32 100644
+--- a/newfile.txt
++++ b/newfile.txt
+@@ -1 +1,2 @@
+Hello, World!
++Git is fun.</code></pre></figure>
+<p>暂存之后，<code>git diff</code> 不再显示内容，改用 <code>--cached</code> 查看：</p>
+<figure class="codeblock" data-lang="text"><div class="codeblock__bar"><span class="codeblock__lang">输出</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-text">diff --git a/newfile.txt b/newfile.txt
+index 8ab686e..921ef32 100644
+--- a/newfile.txt
++++ b/newfile.txt
+@@ -1 +1,2 @@
+Hello, World!
++Git is fun.</code></pre></figure>
+<h3 id="sec-7" class="doc-heading">git reset：取消暂存</h3>
+<p>把文件从暂存区退回工作区（已实际运行验证）：</p>
+<figure class="codeblock" data-lang="bash"><div class="codeblock__bar"><span class="codeblock__lang">Shell</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-bash">git reset HEAD newfile.txt</code></pre></figure>
+<p>输出结果：</p>
+<figure class="codeblock" data-lang="text"><div class="codeblock__bar"><span class="codeblock__lang">输出</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-text">Unstaged changes after reset:
+M	newfile.txt</code></pre></figure>
+<p>之后 <code>git status -s</code> 显示 <code>M newfile.txt</code>，改动仍保留在工作区。</p>
+<h3 id="sec-8" class="doc-heading">git rm 与 git rm --cached</h3>
+<p><code>git rm</code> 会同时删除工作区与暂存区的文件，<code>--cached</code> 只从暂存区（索引）删除，工作区保留：</p>
+<figure class="codeblock" data-lang="bash"><div class="codeblock__bar"><span class="codeblock__lang">Shell</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-bash">git rm <span class="tok-param">--cached</span> b.txt    <span class="tok-comment"># 只从暂存区删除</span>
+git status</code></pre></figure>
+<p>输出结果：</p>
+<figure class="codeblock" data-lang="text"><div class="codeblock__bar"><span class="codeblock__lang">输出</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-text">rm 'b.txt'
+On branch master
+Changes to be committed:
+  (use &quot;git restore --staged &lt;file&gt;...&quot; to unstage)
+	deleted:    b.txt
+
+Untracked files:
+  (use &quot;git add &lt;file&gt;...&quot; to include in what will be committed)
+	b.txt</code></pre></figure>
+<p>而普通 <code>git rm</code> 会在工作区把文件也一并删掉，状态显示为 <code>D  b.txt</code>，提交后工作区里就没有这个文件了。</p>
+<h3 id="sec-9" class="doc-heading">git mv：移动或重命名</h3>
+<figure class="codeblock" data-lang="bash"><div class="codeblock__bar"><span class="codeblock__lang">Shell</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-bash">git mv README README2
+git status <span class="tok-param">-s</span></code></pre></figure>
+<p>输出结果：</p>
+<figure class="codeblock" data-lang="text"><div class="codeblock__bar"><span class="codeblock__lang">输出</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-text">R  README -&gt; README2</code></pre></figure>
+<p>提交后 <code>git log --oneline</code> 会记录一次重命名提交，Git 靠内容相似度识别改名，而不是简单地删除再新建。</p>
+<h3 id="sec-10" class="doc-heading">git switch 与 git restore</h3>
+<p>Git 2.23 引入了职责更单一的 <code>git switch</code>（切换分支）和 <code>git restore</code>（恢复文件），避免 <code>git checkout</code> 一个命令身兼数职（已实际运行验证）：</p>
+<figure class="codeblock" data-lang="bash"><div class="codeblock__bar"><span class="codeblock__lang">Shell</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-bash">git switch <span class="tok-param">-c</span> feature<span class="tok-param">-x</span>   <span class="tok-comment"># 创建并切换到新分支</span>
+git switch master          <span class="tok-comment"># 切回主分支</span>
+git restore renamed.txt    <span class="tok-comment"># 丢弃工作区对文件的未暂存修改</span></code></pre></figure>
+<p><code>git restore</code> 执行后文件内容恢复为暂存区版本，被误改的内容找得回来：</p>
+<figure class="codeblock" data-lang="text"><div class="codeblock__bar"><span class="codeblock__lang">输出</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-text">Hello, World!
+Git is fun.
+Line three.</code></pre></figure>
+<h3 id="sec-11" class="doc-heading">git commit --amend：修补最近一次提交</h3>
+<p>提交完才发现漏了文件，或提交说明写错，不必再补一个“修正”提交——<code>--amend</code> 会用新内容替换最近一次提交（官方文档：<a href="https://git-scm.com/docs/git-commit" target="_blank" rel="noopener">git-commit</a>）：</p>
+<figure class="codeblock" data-lang="bash"><div class="codeblock__bar"><span class="codeblock__lang">Shell</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-bash">git add forgotten.txt
+git commit <span class="tok-param">--amend</span> <span class="tok-param">--no-edit</span>    <span class="tok-comment"># 保留原提交说明，把新暂存的内容并入上一次提交</span></code></pre></figure>
+<p>输出结果（提交哈希变了，说明这是一次重写）：</p>
+<figure class="codeblock" data-lang="text"><div class="codeblock__bar"><span class="codeblock__lang">输出</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-text">[master 74dfb91] add a
+ Date: Thu Dec 3 00:18:15 2026 +0800
+ 2 files changed, 2 insertions(+)
+ create mode 100644 a.txt
+ create mode 100644 b.txt</code></pre></figure>
+<p>只想改提交说明，直接给新消息：</p>
+<figure class="codeblock" data-lang="bash"><div class="codeblock__bar"><span class="codeblock__lang">Shell</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-bash">git commit <span class="tok-param">--amend</span> <span class="tok-param">-m</span> <span class="tok-string">&quot;add a and b&quot;</span></code></pre></figure>
+<div class="admonition admonition--warning"><div class="admonition__icon"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M10.3 4.3 2.6 18a2 2 0 0 0 1.7 3h15.4a2 2 0 0 0 1.7-3L13.7 4.3a2 2 0 0 0-3.4 0Z"/><path d="M12 10v4M12 17h.01"/></svg></div><div class="admonition__body"><p class="admonition__title">注意</p><p><code>--amend</code> 生成的是全新的提交对象，哈希会变。已经推送到共享分支的提交不要再 amend，否则别人的历史会和你的分叉；确实要改，先确认没有其他人基于旧提交工作，再用 <code>--force-with-lease</code> 强推（见“Git 远程仓库”一章）。误操作后可以用 <code>git reflog</code> 找回 amend 前的提交。</p></div></div>
+<h3 id="sec-12" class="doc-heading">忽略文件与清理：.gitignore 与 git clean</h3>
+<p>编译产物、日志、编辑器配置不该进仓库。在仓库根目录新建 <code>.gitignore</code>，每行一条规则（官方文档：<a href="https://git-scm.com/docs/gitignore" target="_blank" rel="noopener">gitignore</a>）：</p>
+<figure class="codeblock" data-lang="text"><div class="codeblock__bar"><span class="codeblock__lang">输出</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-text">*.log
+build/
+!keep.log
+**/tmp/</code></pre></figure>
+<p>规则要点：</p>
+<ul><li><p>后写的规则覆盖前面的；<code>!</code> 开头表示例外，<code>/</code> 结尾只匹配目录，<code>**</code> 可以跨目录。</p></li><li><p><code>.gitignore</code> 只对未跟踪文件生效。已经提交过的文件要先 <code>git rm --cached &lt;file&gt;</code>，之后才会被忽略。</p></li><li><p>不确定某条规则来自哪一行，用 <code>git check-ignore -v</code> 查（已实际运行验证）：</p></li></ul>
+<figure class="codeblock" data-lang="bash"><div class="codeblock__bar"><span class="codeblock__lang">Shell</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-bash">git check<span class="tok-param">-ignore</span> <span class="tok-param">-v</span> debug.log build/out.bin keep.log</code></pre></figure>
+<p>输出结果：</p>
+<figure class="codeblock" data-lang="text"><div class="codeblock__bar"><span class="codeblock__lang">输出</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-text">.gitignore:1:*.log	debug.log
+.gitignore:2:build/	build/out.bin
+.gitignore:3:!keep.log	keep.log</code></pre></figure>
+<p><code>keep.log</code> 命中的是 <code>!keep.log</code> 这条例外规则，所以它仍是未跟踪文件，不会被忽略。</p>
+<p><code>git clean</code> 删除未跟踪文件，是少数没有“撤销”的命令之一，务必先预览再执行：</p>
+<figure class="codeblock" data-lang="bash"><div class="codeblock__bar"><span class="codeblock__lang">Shell</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-bash">git clean <span class="tok-param">-n</span>        <span class="tok-comment"># 预览：将删除哪些未跟踪文件</span>
+git clean <span class="tok-param">-nd</span>       <span class="tok-comment"># 连未跟踪目录一起预览</span>
+git clean <span class="tok-param">-fd</span>       <span class="tok-comment"># 真正删除未跟踪文件和目录</span>
+git clean <span class="tok-param">-fdx</span>      <span class="tok-comment"># 连同 .gitignore 忽略的文件一起删除</span>
+git clean <span class="tok-param">-fX</span>       <span class="tok-comment"># 只删除被忽略的文件，保留未跟踪的源码</span></code></pre></figure>
+<p><code>-n</code> 只列出、不执行：</p>
+<figure class="codeblock" data-lang="text"><div class="codeblock__bar"><span class="codeblock__lang">输出</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-text">Would remove keep.log</code></pre></figure>
+<p><code>-x</code> 会连 <code>debug.log</code>、<code>build/</code> 一起清掉，<code>-X</code> 则相反，只清忽略项、保留手写的新文件。执行前确认没有未备份的草稿。</p>
+<h3 id="sec-13" class="doc-heading">git grep：只搜仓库里的文件</h3>
+<p><code>grep -r</code> 会把 <code>.git</code>、构建产物也翻一遍；<code>git grep</code> 只搜索已跟踪文件，速度更快、结果更干净（官方文档：<a href="https://git-scm.com/docs/git-grep" target="_blank" rel="noopener">git-grep</a>）：</p>
+<figure class="codeblock" data-lang="bash"><div class="codeblock__bar"><span class="codeblock__lang">Shell</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-bash">git grep <span class="tok-string">&quot;demo&quot;</span>                  <span class="tok-comment"># 在当前工作区搜索</span>
+git grep <span class="tok-param">-n</span> <span class="tok-string">&quot;demo&quot;</span>               <span class="tok-comment"># 带行号</span>
+git grep <span class="tok-param">-i</span> <span class="tok-param">-w</span> <span class="tok-string">&quot;demo&quot;</span>            <span class="tok-comment"># 忽略大小写、全词匹配</span>
+git grep <span class="tok-string">&quot;demo&quot;</span> -- <span class="tok-string">'*.php'</span>       <span class="tok-comment"># 限定路径</span>
+git grep <span class="tok-param">--cached</span> <span class="tok-string">&quot;demo&quot;</span>         <span class="tok-comment"># 搜索暂存区（即将提交的内容）</span>
+git grep <span class="tok-string">&quot;demo&quot;</span> v1.0 --          <span class="tok-comment"># 搜索某个标签/提交里的内容</span></code></pre></figure>
+<p>输出结果形如 <code>文件:行号:内容</code>：</p>
+<figure class="codeblock" data-lang="text"><div class="codeblock__bar"><span class="codeblock__lang">输出</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-text">demo.php:3:echo 'demo';</code></pre></figure>
+<p>常用选项：<code>-l</code> 只列文件名，<code>-c</code> 统计每个文件的匹配行数，<code>-A/-B/-C</code> 显示上下文行，<code>--heading</code> 按文件分组显示。要连未跟踪文件一起搜，仍用系统的 <code>grep -r</code>，但要自己排除 <code>.git</code>。</p>
+<h2 id="sec-14" class="doc-heading">四、相关概念辨析</h2>
+<div class="table-wrap"><table><caption>容易混淆的命令对比</caption><thead><tr><th>命令</th><th>含义与区别</th></tr></thead><tbody><tr><td><code>git commit</code></td><td>把本地修改过的文件提交到本地仓库</td></tr><tr><td><code>git push</code></td><td>把本地仓库中的最新提交发送给远程仓库</td></tr><tr><td><code>git pull</code></td><td>从远程获取最新版本到本地，并自动 merge，相当于 fetch + merge</td></tr><tr><td><code>git fetch</code></td><td>从远程获取最新版本到本地，不会自动 merge</td></tr><tr><td><code>git merge</code></td><td>把指定提交（或分支）合并到当前分支，用来合并两个分支</td></tr><tr><td><code>git checkout</code></td><td>既能切换分支、又能检出提交、又能丢弃修改，语义多</td></tr><tr><td><code>git switch</code> / <code>git restore</code></td><td>Git 2.23 后分别接管“切换分支”“恢复文件”两个单一职责</td></tr></tbody></table></div>
+<div class="admonition admonition--tip"><div class="admonition__icon"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3Z"/></svg></div><div class="admonition__body"><p class="admonition__title">提示</p><p><code>git status</code> 是最便宜的命令，随时可以执行，没有任何副作用。养成“做一步、看一眼 status”的习惯，很多事故都能在发生前被拦住。</p></div></div></div><nav class="pager" aria-label="翻页"><a class="pager-link pager-link--prev" href="create-repository.html"><span class="pager-dir">← 上一章</span><span class="pager-title">Git 创建仓库</span></a><a class="pager-link pager-link--next" href="branch.html"><span class="pager-dir">下一章 →</span><span class="pager-title">Git 分支管理</span></a></nav></article><footer class="site-footer"><div class="site-footer__inner"><div class="site-footer__brand"><span class="brand-mark brand-mark--sm"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 7 4 5-4 5M12 17h7"/></svg></span>Tutorials 教程库</div><p class="site-footer__note">内容整理自菜鸟教程 Git 系列教程，以 reStructuredText 编写，静态构建发布。</p><div class="site-footer__links"><a href="../index.html">教程库首页</a><a href="index.html">课程首页</a><a href="github-actions.html">实战应用</a></div></div></footer>
+</main>
+<aside class="toc" aria-label="本页目录"><div class="toc-inner"><p class="toc-title">本页目录</p><nav class="toc-nav"><a class="toc-link toc-link--h2" href="#sec-1">一、命令总览</a><a class="toc-link toc-link--h2" href="#sec-2">二、Git 文件状态</a><a class="toc-link toc-link--h3" href="#sec-3">状态转换流程</a><a class="toc-link toc-link--h2" href="#sec-4">三、更多提交与修改操作</a><a class="toc-link toc-link--h3" href="#sec-5">git commit -am：一步完成 add + commit</a><a class="toc-link toc-link--h3" href="#sec-6">git diff 的三种视角</a><a class="toc-link toc-link--h3" href="#sec-7">git reset：取消暂存</a><a class="toc-link toc-link--h3" href="#sec-8">git rm 与 git rm --cached</a><a class="toc-link toc-link--h3" href="#sec-9">git mv：移动或重命名</a><a class="toc-link toc-link--h3" href="#sec-10">git switch 与 git restore</a><a class="toc-link toc-link--h3" href="#sec-11">git commit --amend：修补最近一次提交</a><a class="toc-link toc-link--h3" href="#sec-12">忽略文件与清理：.gitignore 与 git clean</a><a class="toc-link toc-link--h3" href="#sec-13">git grep：只搜仓库里的文件</a><a class="toc-link toc-link--h2" href="#sec-14">四、相关概念辨析</a></nav></div></aside></div>
+<div class="search-modal" id="search-modal" hidden><div class="search-backdrop" data-close-search></div><div class="search-panel" role="dialog" aria-modal="true" aria-label="搜索教程"><div class="search-field"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.4-3.4"/></svg><input id="search-input" type="search" placeholder="搜索命令、概念或章节，例如 print" autocomplete="off" spellcheck="false" aria-label="搜索教程"><kbd>Esc</kbd></div><div class="search-results" id="search-results"><div class="search-empty"><p>输入关键词开始搜索</p><span>试试 “列表” 、 “生成器” 或 “Get-Process”</span></div></div><div class="search-foot"><span><kbd>↑</kbd><kbd>↓</kbd> 选择</span><span><kbd>↵</kbd> 打开</span><span><kbd>Esc</kbd> 关闭</span><span class="search-foot__brand">Tutorials 教程库</span></div></div></div>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

@@ -79,6 +79,12 @@ VS Code、CLion、Qt Creator 都原生读取 CMakePresets.json，IDE 里能直�
    "4", "3.23", "vendor 字段、条件表达式增强"
    "5", "3.24", "``${pathListSep}`` 宏、``testOutputTruncation``"
    "6", "3.25", "``packagePresets``、``workflowPresets``（多步骤流水线）"
+   "7", "3.27", "configurePresets 增强"
+   "8", "3.28", "根对象 ``$schema`` 字段"
+   "9", "3.30", "configurePresets 增强"
+   "10", "3.31", "``$comment`` 文档注释字段"
+   "11", "4.3", "test 预设调整（如 ``jobs`` 空串）"
+   "12", "4.4", "``--presets-file`` 加载任意路径的预设文件、``${fileDir}`` 宏"
 
 .. note::
 
@@ -177,7 +183,59 @@ VS Code、CLion、Qt Creator 都原生读取 CMakePresets.json，IDE 里能直�
 
    cmake --preset dev && cmake --build --preset dev-build && ctest --preset dev-test
 
-六、完整可构建示例
+六、工作流预设：一条命令串全流程
+--------------------------------
+
+3.25 的 ``workflowPresets`` 把配置 → 构建 → 测试 → 打包串成一条命令，步骤共享同一个配置预设：
+
+.. code-block:: json
+
+   {
+     "version": 6,
+     "configurePresets": [
+       { "name": "ci", "hidden": true, "generator": "Ninja",
+         "binaryDir": "${sourceDir}/build/${presetName}" },
+       { "name": "ci-debug", "inherits": "ci" },
+       { "name": "ci-release", "inherits": "ci" }
+     ],
+     "buildPresets": [
+       { "name": "ci-debug", "configurePreset": "ci-debug" },
+       { "name": "ci-release", "configurePreset": "ci-release" }
+     ],
+     "testPresets": [
+       { "name": "ci-debug", "configurePreset": "ci-debug",
+         "output": { "outputOnFailure": true } },
+       { "name": "ci-release", "configurePreset": "ci-release" }
+     ],
+     "workflowPresets": [
+       { "name": "debug-flow", "steps": [
+           { "type": "configure", "name": "ci-debug" },
+           { "type": "build", "name": "ci-debug" },
+           { "type": "test", "name": "ci-debug" } ] },
+       { "name": "release-flow", "steps": [
+           { "type": "configure", "name": "ci-release" },
+           { "type": "build", "name": "ci-release" },
+           { "type": "test", "name": "ci-release" } ] }
+     ]
+   }
+
+.. code-block:: bash
+
+   cmake --workflow --preset debug-flow      # 一次跑完配置、构建、测试
+
+输出结果类似如下：
+
+.. code-block:: text
+
+   Executing workflow step 1 of 3: configure preset "ci-debug"
+   ...
+   Executing workflow step 2 of 3: build preset "ci-debug"
+   ...
+   Executing workflow step 3 of 3: test preset "ci-debug"
+   ...
+   100% tests passed, 0 tests failed out of 1
+
+七、完整可构建示例
 ------------------
 
 一个带预设的项目：
@@ -231,7 +289,7 @@ VS Code、CLion、Qt Creator 都原生读取 CMakePresets.json，IDE 里能直�
 
    ``cmakeMinimumRequired`` 字段（3.19+）声明使用这份预设所需的最低 CMake，不满足时 CMake 会直接拒绝。
 
-七、练习任务
+八、练习任务
 ------------
 
 任务 1：为现有项目添加 debug/release 两个预设（用 hidden 基类收敛公共配置）
@@ -239,3 +297,5 @@ VS Code、CLion、Qt Creator 都原生读取 CMakePresets.json，IDE 里能直�
 任务 2：在 ``CMakeUserPresets.json`` 里写一个带本机路径的预设并验证 ``--list-presets`` 能看到它
 
 任务 3：给 testPreset 加 ``"output": { "verbosity": "verbose" }``，观察 ctest 输出变化
+
+任务 4：把项目的配置/构建/测试串成一个 ``workflowPresets``，CI 里只剩 ``cmake --workflow --preset ci-flow``

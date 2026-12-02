@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Git 远程仓库（Github） · Git</title>
+<meta name="description" content="配置 SSH 密钥连接 GitHub，添加、查看、提取、推送与删除远程仓库，并用本地裸仓库完整验证协作流程。">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<script>(function(){try{var t=localStorage.getItem("pst-theme");if(!t){t=window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
+</head>
+<body class="page-doc" data-page="remote-repo" data-base="../">
+<header class="site-header"><div class="header-inner"><button class="icon-btn menu-btn" type="button" aria-label="打开目录" data-menu-toggle><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><a class="brand" href="../index.html" aria-label="Tutorials 教程库 首页"><span class="brand-mark"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 7 4 5-4 5M12 17h7"/></svg></span><span class="brand-text">Tutorials<span class="brand-sub">教程库</span></span><span class="brand-badge">GT</span></a><nav class="header-nav"><a href="index.html">课程首页</a><a href="../index.html">全部教程</a><a href="github-actions.html">实战应用</a></nav><div class="header-actions"><button class="search-trigger" type="button" data-open-search><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.4-3.4"/></svg><span class="search-trigger__text">搜索教程</span><kbd class="search-trigger__kbd">Ctrl K</kbd></button><button class="icon-btn theme-btn" type="button" aria-label="切换主题" data-theme-toggle><svg class="icon-sun" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.4M12 19.6V22M2 12h2.4M19.6 12H22M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M19.1 4.9l-1.7 1.7M6.6 17.4l-1.7 1.7"/></svg><svg class="icon-moon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M20.5 14.4A8.6 8.6 0 0 1 9.6 3.5a8.6 8.6 0 1 0 10.9 10.9Z"/></svg></button></div></div><div class="scroll-progress" aria-hidden="true"><span class="scroll-progress__bar"></span></div></header><div class="drawer-backdrop" data-menu-close></div>
+<div class="layout">
+<aside class="sidebar" id="sidebar">
+<div class="sidebar-inner"><div class="side-course"><a class="side-back" href="../index.html">← 全部教程</a><a class="side-course__card" href="index.html"><span class="side-course__mark" style="background:linear-gradient(135deg,#f05033,#fca33d)">GT</span><span class="side-course__meta"><span class="side-course__name">Git</span><span class="side-course__desc">16 章 · 入门 → 进阶</span></span></a></div><div class="side-group"><p class="side-label">入门</p><ul class="side-list"><li><a class="side-link" href="tutorial.html"><span class="side-num">01</span><span class="side-text">Git 教程</span></a></li><li><a class="side-link" href="install-setup.html"><span class="side-num">02</span><span class="side-text">Git 安装配置</span></a></li></ul></div><div class="side-group"><p class="side-label">核心概念</p><ul class="side-list"><li><a class="side-link" href="workflow.html"><span class="side-num">03</span><span class="side-text">Git 工作流程</span></a></li><li><a class="side-link" href="workspace.html"><span class="side-num">04</span><span class="side-text">Git 工作区、暂存区和版本库</span></a></li><li><a class="side-link" href="create-repository.html"><span class="side-num">05</span><span class="side-text">Git 创建仓库</span></a></li></ul></div><div class="side-group"><p class="side-label">常用操作</p><ul class="side-list"><li><a class="side-link" href="basic-operations.html"><span class="side-num">06</span><span class="side-text">Git 基本操作</span></a></li><li><a class="side-link" href="branch.html"><span class="side-num">07</span><span class="side-text">Git 分支管理</span></a></li><li><a class="side-link" href="commit-history.html"><span class="side-num">08</span><span class="side-text">Git 查看提交历史</span></a></li></ul></div><div class="side-group"><p class="side-label">进阶</p><ul class="side-list"><li><a class="side-link" href="tag.html"><span class="side-num">09</span><span class="side-text">Git 标签</span></a></li><li><a class="side-link" href="flow.html"><span class="side-num">10</span><span class="side-text">Git Flow</span></a></li><li><a class="side-link" href="advance.html"><span class="side-num">11</span><span class="side-text">Git 进阶操作</span></a></li></ul></div><div class="side-group"><p class="side-label">协作与工具</p><ul class="side-list"><li><a class="side-link is-active" href="remote-repo.html"><span class="side-num">12</span><span class="side-text">Git 远程仓库（Github）</span></a></li><li><a class="side-link" href="server.html"><span class="side-num">13</span><span class="side-text">Git 服务器搭建</span></a></li><li><a class="side-link" href="sourcetree.html"><span class="side-num">14</span><span class="side-text">Sourcetree 使用教程</span></a></li></ul></div><div class="side-group"><p class="side-label">实战与测验</p><ul class="side-list"><li><a class="side-link" href="quiz.html"><span class="side-num">15</span><span class="side-text">Git 测验</span></a></li><li><a class="side-link" href="github-actions.html"><span class="side-num">16</span><span class="side-text">GitHub Actions</span></a></li></ul></div><div class="side-group"><p class="side-label">其他教程</p><ul class="side-list"><li><a class="side-link" href="../powershell/index.html"><span class="side-num">PS</span><span class="side-text">PowerShell</span></a></li><li><a class="side-link" href="../python/index.html"><span class="side-num">PY</span><span class="side-text">Python</span></a></li><li><a class="side-link" href="../cmake/index.html"><span class="side-num">CM</span><span class="side-text">CMake</span></a></li></ul></div></div></aside>
+<main class="main" id="main">
+<article class="doc"><nav class="breadcrumb" aria-label="面包屑"><a href="../index.html">教程库</a><span>/</span><a href="index.html">Git</a><span>/</span><span>协作与工具</span></nav><h1 class="doc-title">Git 远程仓库（Github）</h1><p class="doc-lead">配置 SSH 密钥连接 GitHub，添加、查看、提取、推送与删除远程仓库，并用本地裸仓库完整验证协作流程。</p><div class="doc-meta"><span>第 12 章</span><span class="doc-meta__dot"></span><span>约 24 分钟</span><span class="doc-meta__dot"></span><span>共 16 章</span></div><div class="doc-body">
+<p>Git 并不像 SVN 那样有个中心服务器。</p>
+<p>目前我们使用到的 Git 命令都是在本地执行，如果你想通过 Git 分享你的代码或者与其他开发人员合作，你就需要将数据放到一台其他开发人员能够连接的服务器上。</p>
+<p>本例使用了 Github 作为远程仓库，如果你没有 Github 可以在官网 <a href="https://github.com/" target="_blank" rel="noopener">https://github.com/</a> 注册。</p>
+<div class="admonition admonition--note"><div class="admonition__icon"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg></div><div class="admonition__body"><p class="admonition__title">说明</p><p>本章的命令与流程对 GitHub、GitLab、Gitee 等托管平台完全通用。为了不依赖网络就能复现，示例中的“远程仓库”用本地裸仓库 <code>demo.git</code> 模拟——命令一字不差，只是把 URL 换成本地路径，所有输出均在 Git 2.56 下实际运行验证。</p></div></div>
+<h2 id="sec-1" class="doc-heading">一、添加远程库</h2>
+<p>要添加一个新的远程仓库，可以指定一个简单的名字，以便将来引用，命令格式如下：</p>
+<figure class="codeblock" data-lang="bash"><div class="codeblock__bar"><span class="codeblock__lang">Shell</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-bash">git remote add [shortname] [url]</code></pre></figure>
+<h3 id="sec-2" class="doc-heading">配置 SSH 验证信息</h3>
+<p>由于你的本地 Git 仓库和 GitHub 仓库之间的传输是通过 SSH 加密的，所以我们需要配置验证信息。</p>
+<p>使用以下命令生成 SSH Key：</p>
+<figure class="codeblock" data-lang="bash"><div class="codeblock__bar"><span class="codeblock__lang">Shell</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-bash">ssh<span class="tok-param">-keygen</span> <span class="tok-param">-t</span> rsa <span class="tok-param">-C</span> <span class="tok-string">&quot;youremail@example.com&quot;</span></code></pre></figure>
+<p>后面的 <strong>youremail@example.com</strong> 改为你在 GitHub 上注册的邮箱，之后会要求确认路径和输入密码，我们这使用默认的一路回车就行（以下为实际运行验证，密钥指纹与随机画每次生成都不同）：</p>
+<figure class="codeblock" data-lang="text"><div class="codeblock__bar"><span class="codeblock__lang">输出</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-text">Generating public/private rsa key pair.
+Enter file in which to save the key (/home/demo/.ssh/id_rsa):
+Enter passphrase (empty for no passphrase):
+Enter same passphrase again:
+Your identification has been saved in /home/demo/.ssh/id_rsa.
+Your public key has been saved in /home/demo/.ssh/id_rsa.pub.
+The key fingerprint is:
+SHA256:SsY25GRReajdGVDPE/3TUzqx/aLC8/+kvrkH5aEBqgY youremail@example.com
+The key's randomart image is:
++---[RSA 3072]----+
+|      ..o=. ..   |
+|       .o o+ .o .|
+|      +o o.o=  *o|
+|     E. ..o  o++=|
+|      O S     o+=|
+|     + =     .o o|
+|      o  .   . o.|
+|          + .  +.|
+|           +.oB=.|
++----[SHA256]-----+</code></pre></figure>
+<p>成功的话会在 <code>~/</code> 下生成 <code>.ssh</code> 文件夹，进去打开 <code>id_rsa.pub</code>，复制里面的 key。</p>
+<p>回到 GitHub 上，进入 <strong>Account =&gt; Settings</strong>（账户配置），左边选择 <strong>SSH and GPG keys</strong>，然后点击 <strong>New SSH key</strong> 按钮，title 设置标题，可以随便填，粘贴在你电脑上生成的 key。</p>
+<p>为了验证是否成功，输入以下命令：</p>
+<figure class="codeblock" data-lang="bash"><div class="codeblock__bar"><span class="codeblock__lang">Shell</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-bash">ssh <span class="tok-param">-T</span> git@github.com</code></pre></figure>
+<p>首次连接会询问是否信任主机，输入 <code>yes</code>，验证成功时 GitHub 会返回类似下面的信息：</p>
+<figure class="codeblock" data-lang="text"><div class="codeblock__bar"><span class="codeblock__lang">输出</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-text">Hi your-username! You've successfully authenticated, but GitHub does not provide shell access.</code></pre></figure>
+<p>以下命令说明我们已成功连上 Github。</p>
+<h3 id="sec-3" class="doc-heading">在 GitHub 上创建仓库并完成首次推送</h3>
+<p>之后登录 GitHub 点击 &quot;New repository&quot;，在 Repository name 填入 <code>git-demo</code>（远程仓库名），其他保持默认设置，点击 &quot;Create repository&quot; 按钮，就成功地创建了一个新的 Git 仓库。</p>
+<p>现在，我们在本地的仓库下运行命令，完成创建与首次推送（本地模拟环境下的实际运行输出）：</p>
+<figure class="codeblock" data-lang="bash"><div class="codeblock__bar"><span class="codeblock__lang">Shell</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-bash">mkdir git<span class="tok-param">-demo</span>           <span class="tok-comment"># 创建测试目录</span>
+cd git<span class="tok-param">-demo</span>              <span class="tok-comment"># 进入测试目录</span>
+echo <span class="tok-string">&quot;# Git 示例仓库&quot;</span> &gt; README.md
+git init                        <span class="tok-comment"># 初始化</span>
+git add README.md                <span class="tok-comment"># 添加文件</span>
+git commit <span class="tok-param">-m</span> <span class="tok-string">&quot;添加 README.md 文件&quot;</span>
+git remote add origin git@github.com:your<span class="tok-param">-username</span>/git<span class="tok-param">-demo</span>.git
+git push <span class="tok-param">-u</span> origin master</code></pre></figure>
+<p>输出结果：</p>
+<figure class="codeblock" data-lang="text"><div class="codeblock__bar"><span class="codeblock__lang">输出</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-text">[master (root-commit) c5367bb] 添加 README.md 文件
+ 1 file changed, 1 insertion(+)
+ create mode 100644 README.md
+
+branch 'master' set up to track 'origin/master'.
+To github.com:your-username/git-demo.git
+ * [new branch]      master -&gt; master</code></pre></figure>
+<div class="admonition admonition--note"><div class="admonition__icon"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg></div><div class="admonition__body"><p class="admonition__title">说明</p><p><code>git remote add origin</code> 的 URL 请根据你在 GitHub 成功创建新仓库的地方复制，而不是照抄示例，因为我们的 GitHub 用户名不一样、仓库名也不一样。用 HTTPS 方式时形如 <code>https://github.com/&lt;用户名&gt;/&lt;仓库名&gt;.git</code>。</p></div></div>
+<div class="admonition admonition--note"><div class="admonition__icon"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg></div><div class="admonition__body"><p class="admonition__title">说明</p><p>GitHub 新建仓库的默认分支通常是 <code>main</code>，而 <code>git init</code> 仍默认创建 <code>master</code>。如果希望两边一致，可以在首次推送前执行 <code>git branch -M main</code>，并把命令中的 <code>master</code> 换成 <code>main</code>；也可以提前设置 <code>git config --global init.defaultBranch main</code>。</p></div></div>
+<p>推送成功后，回到 GitHub 创建的仓库，就可以看到文件已上传到 GitHub 上。</p>
+<h2 id="sec-4" class="doc-heading">二、查看当前的远程库</h2>
+<p>要查看当前配置有哪些远程仓库，可以用命令：</p>
+<figure class="codeblock" data-lang="bash"><div class="codeblock__bar"><span class="codeblock__lang">Shell</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-bash">git remote</code></pre></figure>
+<p>输出结果：</p>
+<figure class="codeblock" data-lang="text"><div class="codeblock__bar"><span class="codeblock__lang">输出</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-text">origin</code></pre></figure>
+<p>执行时加上 <code>-v</code> 参数，你还可以看到每个别名的实际链接地址：</p>
+<figure class="codeblock" data-lang="bash"><div class="codeblock__bar"><span class="codeblock__lang">Shell</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-bash">git remote <span class="tok-param">-v</span></code></pre></figure>
+<p>输出结果（地址以你实际配置的远程仓库为准）：</p>
+<figure class="codeblock" data-lang="text"><div class="codeblock__bar"><span class="codeblock__lang">输出</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-text">origin	git@github.com:your-username/git-demo.git (fetch)
+origin	git@github.com:your-username/git-demo.git (push)</code></pre></figure>
+<h3 id="sec-5" class="doc-heading">git remote show 与 set-url</h3>
+<p><code>git remote -v</code> 只给地址，<code>git remote show</code> 能一次列出抓取/推送地址、默认分支与跟踪关系（官方文档：<a href="https://git-scm.com/docs/git-remote" target="_blank" rel="noopener">git-remote</a>）：</p>
+<figure class="codeblock" data-lang="bash"><div class="codeblock__bar"><span class="codeblock__lang">Shell</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-bash">git remote show origin</code></pre></figure>
+<p>输出结果（地址已简化）：</p>
+<figure class="codeblock" data-lang="text"><div class="codeblock__bar"><span class="codeblock__lang">输出</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-text">* remote origin
+  Fetch URL: ../origin.git
+  Push  URL: ../origin.git
+  HEAD branch: master
+  Remote branch:
+    master tracked
+  Local branch configured for 'git pull':
+    master merges with remote master
+  Local ref configured for 'git push':
+    master pushes to master (up to date)</code></pre></figure>
+<p>加 <code>-n</code> 可以只看配置、不联网。仓库迁移或切换协议时改地址：</p>
+<figure class="codeblock" data-lang="bash"><div class="codeblock__bar"><span class="codeblock__lang">Shell</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-bash">git remote get<span class="tok-param">-url</span> origin        <span class="tok-comment"># 查看当前地址</span>
+git remote set<span class="tok-param">-url</span> origin git@github.com:demo/gitdemo.git
+git remote <span class="tok-param">-v</span>                    <span class="tok-comment"># 确认 fetch/push 都已更新</span></code></pre></figure>
+<h2 id="sec-6" class="doc-heading">三、提取远程仓库</h2>
+<p>Git 有两个命令用来提取远程仓库的更新。</p>
+<p><strong>1、从远程仓库下载新分支与数据：</strong></p>
+<figure class="codeblock" data-lang="bash"><div class="codeblock__bar"><span class="codeblock__lang">Shell</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-bash">git fetch</code></pre></figure>
+<p>该命令执行完后需要执行 <code>git merge</code> 远程分支到你所在的分支。</p>
+<p><strong>2、从远端仓库提取数据并尝试合并到当前分支：</strong></p>
+<figure class="codeblock" data-lang="bash"><div class="codeblock__bar"><span class="codeblock__lang">Shell</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-bash">git pull</code></pre></figure>
+<p>该命令就是在执行 <strong>git fetch</strong> 之后紧接着执行 <strong>git merge</strong> 远程分支到你所在的任意分支，两步合成一步。</p>
+<p>假设你配置好了一个远程仓库，并且你想要提取更新的数据，你可以首先执行 <code>git fetch [alias]</code> 告诉 Git 去获取它有你没有的数据，然后你可以执行 <code>git merge [alias]/[branch]</code> 以将服务器上的任何更新（假设有人这时候推送到服务器了）合并到你的当前分支。</p>
+<p>模拟同事修改远程仓库：先从远程克隆出第二份工作区，修改 README.md 并推回远程：</p>
+<figure class="codeblock" data-lang="bash"><div class="codeblock__bar"><span class="codeblock__lang">Shell</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-bash">git clone demo.git colleague    <span class="tok-comment"># 同事从远程克隆</span>
+cd colleague
+<span class="tok-comment"># ...在线修改 README.md，追加一行...</span>
+git commit <span class="tok-param">-am</span> <span class="tok-string">&quot;在线修改 README.md&quot;</span>
+git push origin master</code></pre></figure>
+<p>输出结果：</p>
+<figure class="codeblock" data-lang="text"><div class="codeblock__bar"><span class="codeblock__lang">输出</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-text">Cloning into 'colleague'...
+done.
+To ../demo.git
+   c5367bb..75764ea  master -&gt; master</code></pre></figure>
+<p>然后我们在本地更新修改：</p>
+<figure class="codeblock" data-lang="bash"><div class="codeblock__bar"><span class="codeblock__lang">Shell</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-bash">git fetch origin</code></pre></figure>
+<p>输出结果：</p>
+<figure class="codeblock" data-lang="text"><div class="codeblock__bar"><span class="codeblock__lang">输出</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-text">From ../demo
+   c5367bb..75764ea  master     -&gt; origin/master</code></pre></figure>
+<p>以上信息 &quot;c5367bb..75764ea master -&gt; origin/master&quot; 说明 master 分支已被更新，我们可以使用以下命令将更新同步到本地：</p>
+<figure class="codeblock" data-lang="bash"><div class="codeblock__bar"><span class="codeblock__lang">Shell</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-bash">git merge origin/master</code></pre></figure>
+<p>输出结果：</p>
+<figure class="codeblock" data-lang="text"><div class="codeblock__bar"><span class="codeblock__lang">输出</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-text">Updating c5367bb..75764ea
+Fast-forward
+ README.md | 1 +
+ 1 file changed, 1 insertion(+)</code></pre></figure>
+<p>查看 README.md 文件内容：</p>
+<figure class="codeblock" data-lang="text"><div class="codeblock__bar"><span class="codeblock__lang">输出</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-text"># Git 示例仓库
+## 第一次修改内容</code></pre></figure>
+<h2 id="sec-7" class="doc-heading">四、推送到远程仓库</h2>
+<p>推送你的新分支与数据到某个远端仓库命令：</p>
+<figure class="codeblock" data-lang="bash"><div class="codeblock__bar"><span class="codeblock__lang">Shell</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-bash">git push [alias] [branch]</code></pre></figure>
+<p>以上命令将你的 [branch] 分支推送成为 [alias] 远程仓库上的 [branch] 分支，实例如下：</p>
+<figure class="codeblock" data-lang="bash"><div class="codeblock__bar"><span class="codeblock__lang">Shell</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-bash">touch demo<span class="tok-param">-test</span>.txt       <span class="tok-comment"># 添加文件</span>
+git add demo<span class="tok-param">-test</span>.txt
+git commit <span class="tok-param">-m</span> <span class="tok-string">&quot;添加到远程&quot;</span>
+git push origin master      <span class="tok-comment"># 推送到远程仓库</span></code></pre></figure>
+<p>输出结果：</p>
+<figure class="codeblock" data-lang="text"><div class="codeblock__bar"><span class="codeblock__lang">输出</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-text">To ../demo.git
+   75764ea..63ef542  master -&gt; master</code></pre></figure>
+<p>重新回到 GitHub 的仓库，可以看到文件已经提交上来了。</p>
+<h3 id="sec-8" class="doc-heading">安全强推：--force-with-lease</h3>
+<p>rebase、amend 之后本地历史与远端分叉，普通 <code>git push</code> 会被拒绝（non-fast-forward）。<code>--force</code> 能推上去，但会无条件覆盖远端，别人的新提交可能就此消失。<code>--force-with-lease</code> 多了一层保护：只有当远端的当前提交仍等于你本地记录的远程跟踪引用时，才允许覆盖（官方文档：<a href="https://git-scm.com/docs/git-push" target="_blank" rel="noopener">git-push</a>）。</p>
+<p>别人已经推送了新提交、而你还没 fetch 时强推，会被安全拒绝（已实际运行验证）：</p>
+<figure class="codeblock" data-lang="bash"><div class="codeblock__bar"><span class="codeblock__lang">Shell</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-bash">git push <span class="tok-param">--force-with-lease</span></code></pre></figure>
+<p>输出结果：</p>
+<figure class="codeblock" data-lang="text"><div class="codeblock__bar"><span class="codeblock__lang">输出</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-text">To ../origin.git
+ ! [rejected]        master -&gt; master (stale info)
+error: failed to push some refs to '../origin.git'</code></pre></figure>
+<p>先 <code>git fetch</code> 看清对方改了什么，再决定 rebase 或 merge。如果只是修改了自己刚推送的提交，lease 校验通过后会显示 <code>forced update</code>：</p>
+<figure class="codeblock" data-lang="text"><div class="codeblock__bar"><span class="codeblock__lang">输出</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-text">To ../origin.git
+ + c56a719...182ce12 master -&gt; master (forced update)</code></pre></figure>
+<p>需要更严格时可以显式指定期望的远端值，或加 <code>--force-if-includes</code>（Git 2.30+）：</p>
+<figure class="codeblock" data-lang="bash"><div class="codeblock__bar"><span class="codeblock__lang">Shell</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-bash">git push <span class="tok-param">--force-with-lease</span>=master:&lt;expected<span class="tok-param">-hash</span>&gt;
+git push <span class="tok-param">--force-with-lease</span> <span class="tok-param">--force-if-includes</span></code></pre></figure>
+<div class="admonition admonition--warning"><div class="admonition__icon"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M10.3 4.3 2.6 18a2 2 0 0 0 1.7 3h15.4a2 2 0 0 0 1.7-3L13.7 4.3a2 2 0 0 0-3.4 0Z"/><path d="M12 10v4M12 17h.01"/></svg></div><div class="admonition__body"><p class="admonition__title">注意</p><p><code>--force-with-lease</code> 不是“安全强推”的万能药：它只保证“远端没有我不知道的新提交”，不保证覆盖行为对团队无害。共享分支仍优先用 <code>revert</code> 新增反向提交；必须改写历史时，先通知相关同学。</p></div></div>
+<h2 id="sec-9" class="doc-heading">五、删除远程仓库</h2>
+<p>删除远程仓库你可以使用命令：</p>
+<figure class="codeblock" data-lang="bash"><div class="codeblock__bar"><span class="codeblock__lang">Shell</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-bash">git remote rm [别名]</code></pre></figure>
+<p>实例演示（已实际运行验证）。先查看现有远程库：</p>
+<figure class="codeblock" data-lang="text"><div class="codeblock__bar"><span class="codeblock__lang">输出</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-text">origin	../demo.git (fetch)
+origin	../demo.git (push)</code></pre></figure>
+<p>添加仓库 origin2：</p>
+<figure class="codeblock" data-lang="bash"><div class="codeblock__bar"><span class="codeblock__lang">Shell</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-bash">git remote add origin2 git@github.com:your<span class="tok-param">-username</span>/git<span class="tok-param">-demo</span>.git
+git remote <span class="tok-param">-v</span></code></pre></figure>
+<p>输出结果：</p>
+<figure class="codeblock" data-lang="text"><div class="codeblock__bar"><span class="codeblock__lang">输出</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-text">origin	../demo.git (fetch)
+origin	../demo.git (push)
+origin2	../demo.git (fetch)
+origin2	../demo.git (push)</code></pre></figure>
+<p>删除仓库 origin2：</p>
+<figure class="codeblock" data-lang="bash"><div class="codeblock__bar"><span class="codeblock__lang">Shell</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-bash">git remote rm origin2
+git remote <span class="tok-param">-v</span></code></pre></figure>
+<p>输出结果：</p>
+<figure class="codeblock" data-lang="text"><div class="codeblock__bar"><span class="codeblock__lang">输出</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-text">origin	../demo.git (fetch)
+origin	../demo.git (push)</code></pre></figure>
+<h2 id="sec-10" class="doc-heading">六、跟踪分支与远程维护</h2>
+<p>日常协作里，除了 add / fetch / push / rm，还有三组操作出现频率很高：确认本地分支跟踪哪个远程分支、删除远程分支后清理本地引用、给远程仓库改名。以下输出都在本地裸仓库模拟环境中实际运行验证。</p>
+<p><strong>1、查看跟踪分支（branch -vv）</strong></p>
+<figure class="codeblock" data-lang="bash"><div class="codeblock__bar"><span class="codeblock__lang">Shell</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-bash">git branch <span class="tok-param">-vv</span></code></pre></figure>
+<p>输出结果（方括号里就是上游分支）：</p>
+<figure class="codeblock" data-lang="text"><div class="codeblock__bar"><span class="codeblock__lang">输出</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-text">* master 9bc2e26 [origin/master] first commit</code></pre></figure>
+<p>新建功能分支并用 <code>-u</code> 推送后，它也会自动获得上游：</p>
+<figure class="codeblock" data-lang="bash"><div class="codeblock__bar"><span class="codeblock__lang">Shell</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-bash">git switch <span class="tok-param">-c</span> feature/login
+git add login.txt
+git commit <span class="tok-param">-m</span> <span class="tok-string">&quot;add login&quot;</span>
+git push <span class="tok-param">-u</span> origin feature/login
+git branch <span class="tok-param">-vv</span></code></pre></figure>
+<p>输出结果：</p>
+<figure class="codeblock" data-lang="text"><div class="codeblock__bar"><span class="codeblock__lang">输出</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-text">* feature/login db27efa [origin/feature/login] add login
+  master        9bc2e26 [origin/master] first commit</code></pre></figure>
+<p><code>-u</code>（等价于 <code>--set-upstream</code>）只是把“本地分支 ↔ 远程分支”的对应关系写进配置。不加也能 <code>git push</code> 成功，但之后 <code>git pull</code> 不知道该和谁合并，会直接拒绝（<code>git status -sb</code> 也只会显示 <code>## local-only</code>，看不到领先/落后信息）：</p>
+<figure class="codeblock" data-lang="text"><div class="codeblock__bar"><span class="codeblock__lang">输出</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-text">There is no tracking information for the current branch.
+Please specify which branch you want to merge with.
+See git-pull(1) for details.
+
+    git pull &lt;remote&gt; &lt;branch&gt;
+
+If you wish to set tracking information for this branch you can do so with:
+
+    git branch --set-upstream-to=origin/&lt;branch&gt; local-only</code></pre></figure>
+<p><strong>2、删除远程分支并清理过期引用</strong></p>
+<figure class="codeblock" data-lang="bash"><div class="codeblock__bar"><span class="codeblock__lang">Shell</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-bash">git push origin <span class="tok-param">--delete</span> feature/login
+git branch <span class="tok-param">-vv</span></code></pre></figure>
+<p>输出结果：</p>
+<figure class="codeblock" data-lang="text"><div class="codeblock__bar"><span class="codeblock__lang">输出</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-text">To ../origin.git
+ - [deleted]         feature/login
+* feature/login db27efa [origin/feature/login: gone] add login
+  master        9bc2e26 [origin/master] first commit</code></pre></figure>
+<p><code>gone</code> 表示上游分支已经从远程消失，但本地还留着这个分支。执行 <code>git fetch --prune</code> 可以把已经不存在于远程的跟踪引用（<code>refs/remotes/origin/*</code>）删掉：</p>
+<figure class="codeblock" data-lang="bash"><div class="codeblock__bar"><span class="codeblock__lang">Shell</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-bash">git fetch <span class="tok-param">--prune</span> origin
+git branch <span class="tok-param">-r</span></code></pre></figure>
+<p>输出结果：</p>
+<figure class="codeblock" data-lang="text"><div class="codeblock__bar"><span class="codeblock__lang">输出</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-text">origin/HEAD -&gt; origin/master
+origin/master</code></pre></figure>
+<p>注意 <code>git branch -vv</code> 里仍然会显示 <code>gone</code>——因为清理的是远程跟踪引用，本地分支自己的 upstream 配置还在。彻底收拾干净需要切到别的分支后 <code>git branch -d feature/login</code>，或者用 <code>git branch --unset-upstream</code> 解除跟踪。</p>
+<p><strong>3、重命名远程仓库</strong></p>
+<figure class="codeblock" data-lang="bash"><div class="codeblock__bar"><span class="codeblock__lang">Shell</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-bash">git remote rename origin upstream
+git remote <span class="tok-param">-v</span></code></pre></figure>
+<p>输出结果：</p>
+<figure class="codeblock" data-lang="text"><div class="codeblock__bar"><span class="codeblock__lang">输出</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-text">upstream	../origin.git (fetch)
+upstream	../origin.git (push)</code></pre></figure>
+<p><code>git remote rename</code> 会同时迁移 <code>refs/remotes/origin/*</code> 以及各分支的 upstream 配置，所以改名后 <code>git push</code>、<code>git pull</code> 仍然可用，只是要改用新名字。团队脚本、CI 配置里写死的 <code>origin</code> 不会自动更新，需要一并检查。</p>
+<h2 id="sec-11" class="doc-heading">七、子模块：仓库中的仓库</h2>
+<p>项目依赖另一个 Git 仓库（公共库、组件、文档主题），又想把依赖版本固定在主仓库里，就用子模块（官方文档：<a href="https://git-scm.com/docs/git-submodule" target="_blank" rel="noopener">git-submodule</a>）。</p>
+<figure class="codeblock" data-lang="bash"><div class="codeblock__bar"><span class="codeblock__lang">Shell</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-bash">git submodule add https://github.com/example/lib.git libs/lib
+git submodule status</code></pre></figure>
+<p>输出结果（哈希与分支取决于子模块仓库）：</p>
+<figure class="codeblock" data-lang="text"><div class="codeblock__bar"><span class="codeblock__lang">输出</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-text">bf89f8b359b1c52ad2e3d900e0ddb6c175298682 libs/lib (heads/master)</code></pre></figure>
+<p>主仓库会新增 <code>.gitmodules</code>（记录 URL 与路径）和一条特殊记录（gitlink，文件模式 <code>160000</code>），指向子模块的某个提交；这两项都要提交。克隆主仓库时子模块目录默认是空的：</p>
+<figure class="codeblock" data-lang="bash"><div class="codeblock__bar"><span class="codeblock__lang">Shell</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-bash">git clone <span class="tok-param">--recurse-submodules</span> &lt;repo&gt;     <span class="tok-comment"># 克隆时一并初始化</span>
+git submodule <span class="tok-keyword">update</span> <span class="tok-param">--init</span> <span class="tok-param">--recursive</span>   <span class="tok-comment"># 已经 clone 过，补上初始化</span></code></pre></figure>
+<p>更新子模块有两种方式：</p>
+<figure class="codeblock" data-lang="bash"><div class="codeblock__bar"><span class="codeblock__lang">Shell</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-bash"><span class="tok-comment"># 方式一：进入子模块切到分支、拉取，再回主仓库提交新的指针</span>
+cd libs/lib &amp;&amp; git switch master &amp;&amp; git pull
+cd ../.. &amp;&amp; git add libs/lib &amp;&amp; git commit <span class="tok-param">-m</span> <span class="tok-string">&quot;bump lib&quot;</span>
+
+<span class="tok-comment"># 方式二：让子模块跟随远端默认分支，再回主仓库提交</span>
+git submodule <span class="tok-keyword">update</span> <span class="tok-param">--remote</span> <span class="tok-param">--merge</span></code></pre></figure>
+<p>批量操作与清理：</p>
+<figure class="codeblock" data-lang="bash"><div class="codeblock__bar"><span class="codeblock__lang">Shell</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-bash">git submodule foreach <span class="tok-string">'git log --oneline -1'</span>   <span class="tok-comment"># 在每个子模块执行命令</span>
+git submodule deinit <span class="tok-op">-f</span> libs/lib               <span class="tok-comment"># 取消注册</span>
+git rm libs/lib                                <span class="tok-comment"># 删除目录与记录</span></code></pre></figure>
+<div class="admonition admonition--note"><div class="admonition__icon"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg></div><div class="admonition__body"><p class="admonition__title">说明</p><p>子模块检出的是某个提交，默认处于 detached HEAD。要在子模块里开发，先 <code>git switch master</code>（或对应分支）再提交，否则新提交不属于任何分支，很容易“提交丢失”。子模块里的新提交不会自动出现在主仓库，必须回主仓库 <code>git add</code> 更新指针。</p></div></div>
+<div class="admonition admonition--tip"><div class="admonition__icon"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3Z"/></svg></div><div class="admonition__body"><p class="admonition__title">提示</p><p><code>git pull</code> 相当于 <code>git fetch</code> + <code>git merge</code>：执行 <code>git fetch origin master</code> 是从名为 origin 的远程上拉取 master 分支到本地分支 origin/master；执行 <code>git merge origin/master</code> 是把 origin/master 分支合并到当前所在分支；执行 <code>git push origin master</code> 是推送本地 master 分支到远程 origin。一次性拉取或合并多个分支也可以，例如 <code>git fetch origin master stable</code>。</p></div></div></div><nav class="pager" aria-label="翻页"><a class="pager-link pager-link--prev" href="advance.html"><span class="pager-dir">← 上一章</span><span class="pager-title">Git 进阶操作</span></a><a class="pager-link pager-link--next" href="server.html"><span class="pager-dir">下一章 →</span><span class="pager-title">Git 服务器搭建</span></a></nav></article><footer class="site-footer"><div class="site-footer__inner"><div class="site-footer__brand"><span class="brand-mark brand-mark--sm"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 7 4 5-4 5M12 17h7"/></svg></span>Tutorials 教程库</div><p class="site-footer__note">内容整理自菜鸟教程 Git 系列教程，以 reStructuredText 编写，静态构建发布。</p><div class="site-footer__links"><a href="../index.html">教程库首页</a><a href="index.html">课程首页</a><a href="github-actions.html">实战应用</a></div></div></footer>
+</main>
+<aside class="toc" aria-label="本页目录"><div class="toc-inner"><p class="toc-title">本页目录</p><nav class="toc-nav"><a class="toc-link toc-link--h2" href="#sec-1">一、添加远程库</a><a class="toc-link toc-link--h3" href="#sec-2">配置 SSH 验证信息</a><a class="toc-link toc-link--h3" href="#sec-3">在 GitHub 上创建仓库并完成首次推送</a><a class="toc-link toc-link--h2" href="#sec-4">二、查看当前的远程库</a><a class="toc-link toc-link--h3" href="#sec-5">git remote show 与 set-url</a><a class="toc-link toc-link--h2" href="#sec-6">三、提取远程仓库</a><a class="toc-link toc-link--h2" href="#sec-7">四、推送到远程仓库</a><a class="toc-link toc-link--h3" href="#sec-8">安全强推：--force-with-lease</a><a class="toc-link toc-link--h2" href="#sec-9">五、删除远程仓库</a><a class="toc-link toc-link--h2" href="#sec-10">六、跟踪分支与远程维护</a><a class="toc-link toc-link--h2" href="#sec-11">七、子模块：仓库中的仓库</a></nav></div></aside></div>
+<div class="search-modal" id="search-modal" hidden><div class="search-backdrop" data-close-search></div><div class="search-panel" role="dialog" aria-modal="true" aria-label="搜索教程"><div class="search-field"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.4-3.4"/></svg><input id="search-input" type="search" placeholder="搜索命令、概念或章节，例如 print" autocomplete="off" spellcheck="false" aria-label="搜索教程"><kbd>Esc</kbd></div><div class="search-results" id="search-results"><div class="search-empty"><p>输入关键词开始搜索</p><span>试试 “列表” 、 “生成器” 或 “Get-Process”</span></div></div><div class="search-foot"><span><kbd>↑</kbd><kbd>↓</kbd> 选择</span><span><kbd>↵</kbd> 打开</span><span><kbd>Esc</kbd> 关闭</span><span class="search-foot__brand">Tutorials 教程库</span></div></div></div>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

@@ -184,7 +184,22 @@ CMake 为每种构建类型准备了默认编译参数，按编译器区分：
        return 0;
    }
 
-七、练习任务
+七、运行库与全局开关
+--------------------
+
+几个开发中高频出现的全局开关，按需放进工程或命令行：
+
+.. csv-table::
+   :header: "变量", "作用"
+
+   "CMAKE_MSVC_RUNTIME_LIBRARY", "MSVC 运行库选择（3.15+，CMP0091），默认 ``MultiThreaded$<$<CONFIG:Debug>:Debug>DLL`` 动态链接；静态发布改 ``MultiThreaded`` 系列"
+   "CMAKE_EXPORT_COMPILE_COMMANDS", "生成 compile_commands.json 供 clangd 等索引"
+   "CMAKE_COMPILE_WARNING_AS_ERROR", "3.24+ 警告升级为错误（目标属性 ``COMPILE_WARNING_AS_ERROR`` 同义）"
+   "CMAKE_COLOR_DIAGNOSTICS", "诊断信息彩色输出"
+
+其中静态分析、ccache、Unity Build、预编译头与 LTO 的完整集成见 “开发工具链集成” 一章。
+
+八、练习任务
 ------------
 
 任务 1：给项目加默认构建类型，并验证三种取值

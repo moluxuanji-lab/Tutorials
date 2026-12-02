@@ -224,3 +224,7 @@ CMake 测试与打包
 .. code-block:: bash
 
    cpack -G ZIP -B build/_pack
+
+.. note::
+
+   测试属性、标签筛选、夹具、JUnit 报告等进阶用法见 “测试进阶” 一章；组件化打包与 DEB/RPM/NSIS 元数据见 “打包进阶” 一章。

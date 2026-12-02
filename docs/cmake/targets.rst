@@ -155,7 +155,33 @@ Modern CMake 的核心思想是 **以目标为中心**：定义目标、为目�
    "EXCLUDE_FROM_ALL", "是否排除在默认构建之外"
    "VS_DEBUGGER_WORKING_DIRECTORY", "Visual Studio 调试时的工作目录"
 
-六、练习任务
+六、target_sources 与属性进阶
+-----------------------------
+
+源文件不必一次性写进 ``add_executable``，``target_sources`` 随用随加，且支持 ``PUBLIC``/``PRIVATE`` 传递（3.13+）：
+
+.. code-block:: cmake
+
+   add_library(math STATIC)
+   target_sources(math PRIVATE src/math.cpp)
+   # 子目录里继续补充
+   target_sources(math PRIVATE src/extra.cpp)
+
+   # PUBLIC 传递：消费 math 的目标也能看到这些源（用于头文件集合）
+
+.. csv-table:: 值得认识的进阶属性
+   :header: "属性", "作用"
+
+   "UNITY_BUILD", "合并源文件编译提速（详见开发工具链一章）"
+   "PRECOMPILE_HEADERS", "预编译头，缩短标准库解析时间"
+   "INTERPROCEDURAL_OPTIMIZATION", "链接期优化 LTO，先 check_ipo_supported 探测"
+   "WINDOWS_EXPORT_ALL_SYMBOLS", "Windows 动态库自动导出全部符号，免写 .def"
+   "MSVC_RUNTIME_LIBRARY", "MSVC 运行库（静态/动态调试/发布）"
+   "CXX_CLANG_TIDY", "编译时附带 clang-tidy 静态分析"
+
+这些属性大多有对应的 ``CMAKE_<同名>`` 全局变量做默认值。属性可以 ``get_target_property`` 读取，配合生成器表达式 ``$<TARGET_PROPERTY:tgt,prop>`` 还能在构建期求值（见生成器表达式一章）。
+
+七、练习任务
 ------------
 
 任务 1：把一个静态库改成别名调用

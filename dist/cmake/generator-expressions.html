@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CMake 生成器表达式进阶 · CMake</title>
+<meta name="description" content="布尔条件、目标产物查询、字符串列表路径转换与转义写法，把生成器表达式用到真实工程里。">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<script>(function(){try{var t=localStorage.getItem("pst-theme");if(!t){t=window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
+</head>
+<body class="page-doc" data-page="generator-expressions" data-base="../">
+<header class="site-header"><div class="header-inner"><button class="icon-btn menu-btn" type="button" aria-label="打开目录" data-menu-toggle><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><a class="brand" href="../index.html" aria-label="Tutorials 教程库 首页"><span class="brand-mark"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 7 4 5-4 5M12 17h7"/></svg></span><span class="brand-text">Tutorials<span class="brand-sub">教程库</span></span><span class="brand-badge">CM</span></a><nav class="header-nav"><a href="index.html">课程首页</a><a href="../index.html">全部教程</a><a href="policies.html">实战应用</a></nav><div class="header-actions"><button class="search-trigger" type="button" data-open-search><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.4-3.4"/></svg><span class="search-trigger__text">搜索教程</span><kbd class="search-trigger__kbd">Ctrl K</kbd></button><button class="icon-btn theme-btn" type="button" aria-label="切换主题" data-theme-toggle><svg class="icon-sun" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.4M12 19.6V22M2 12h2.4M19.6 12H22M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M19.1 4.9l-1.7 1.7M6.6 17.4l-1.7 1.7"/></svg><svg class="icon-moon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M20.5 14.4A8.6 8.6 0 0 1 9.6 3.5a8.6 8.6 0 1 0 10.9 10.9Z"/></svg></button></div></div><div class="scroll-progress" aria-hidden="true"><span class="scroll-progress__bar"></span></div></header><div class="drawer-backdrop" data-menu-close></div>
+<div class="layout">
+<aside class="sidebar" id="sidebar">
+<div class="sidebar-inner"><div class="side-course"><a class="side-back" href="../index.html">← 全部教程</a><a class="side-course__card" href="index.html"><span class="side-course__mark" style="background:linear-gradient(135deg,#064f8c,#23d18b)">CM</span><span class="side-course__meta"><span class="side-course__name">CMake</span><span class="side-course__desc">29 章 · 入门 → 进阶</span></span></a></div><div class="side-group"><p class="side-label">入门</p><ul class="side-list"><li><a class="side-link" href="tutorial.html"><span class="side-num">01</span><span class="side-text">CMake 教程</span></a></li><li><a class="side-link" href="install-setup.html"><span class="side-num">02</span><span class="side-text">CMake 安装与配置</span></a></li><li><a class="side-link" href="basic.html"><span class="side-num">03</span><span class="side-text">CMake 基础</span></a></li><li><a class="side-link" href="build-flow.html"><span class="side-num">04</span><span class="side-text">CMake 构建流程</span></a></li><li><a class="side-link" href="build-demo.html"><span class="side-num">05</span><span class="side-text">CMake 构建实例</span></a></li></ul></div><div class="side-group"><p class="side-label">核心概念</p><ul class="side-list"><li><a class="side-link" href="syntax.html"><span class="side-num">06</span><span class="side-text">CMake 语法基础</span></a></li><li><a class="side-link" href="variables.html"><span class="side-num">07</span><span class="side-text">CMake 变量与缓存</span></a></li><li><a class="side-link" href="targets.html"><span class="side-num">08</span><span class="side-text">CMake 目标与依赖</span></a></li><li><a class="side-link" href="build-config.html"><span class="side-num">09</span><span class="side-text">CMake 编译与构建配置</span></a></li><li><a class="side-link is-active" href="generator-expressions.html"><span class="side-num">10</span><span class="side-text">CMake 生成器表达式进阶</span></a></li><li><a class="side-link" href="text-processing.html"><span class="side-num">11</span><span class="side-text">CMake 文本与文件工具箱</span></a></li><li><a class="side-link" href="functions-advanced.html"><span class="side-num">12</span><span class="side-text">CMake 函数进阶与运行控制</span></a></li><li><a class="side-link" href="find-packages.html"><span class="side-num">13</span><span class="side-text">CMake 查找库与包</span></a></li></ul></div><div class="side-group"><p class="side-label">工程化</p><ul class="side-list"><li><a class="side-link" href="install-export.html"><span class="side-num">14</span><span class="side-text">CMake 安装与导出</span></a></li><li><a class="side-link" href="custom-commands.html"><span class="side-num">15</span><span class="side-text">CMake 自定义命令与目标</span></a></li><li><a class="side-link" href="modules.html"><span class="side-num">16</span><span class="side-text">CMake 自定义模块与脚本</span></a></li><li><a class="side-link" href="presets.html"><span class="side-num">17</span><span class="side-text">CMake 预设与工作流</span></a></li><li><a class="side-link" href="testing.html"><span class="side-num">18</span><span class="side-text">CMake 测试与打包</span></a></li><li><a class="side-link" href="ctest-advanced.html"><span class="side-num">19</span><span class="side-text">CMake 测试进阶</span></a></li><li><a class="side-link" href="feature-detection.html"><span class="side-num">20</span><span class="side-text">CMake 特性探测</span></a></li><li><a class="side-link" href="diagnostics.html"><span class="side-num">21</span><span class="side-text">CMake 诊断与调试</span></a></li><li><a class="side-link" href="external-deps.html"><span class="side-num">22</span><span class="side-text">CMake 外部依赖进阶</span></a></li><li><a class="side-link" href="practice.html"><span class="side-num">23</span><span class="side-text">CMake 实战练习</span></a></li></ul></div><div class="side-group"><p class="side-label">进阶</p><ul class="side-list"><li><a class="side-link" href="cross-compile.html"><span class="side-num">24</span><span class="side-text">CMake 跨平台与交叉编译</span></a></li><li><a class="side-link" href="qt-project.html"><span class="side-num">25</span><span class="side-text">CMake 构建 Qt 项目</span></a></li><li><a class="side-link" href="dev-tooling.html"><span class="side-num">26</span><span class="side-text">CMake 开发工具链集成</span></a></li><li><a class="side-link" href="cpack-advanced.html"><span class="side-num">27</span><span class="side-text">CMake 打包进阶</span></a></li><li><a class="side-link" href="writing-packages.html"><span class="side-num">28</span><span class="side-text">CMake 编写自己的包</span></a></li><li><a class="side-link" href="policies.html"><span class="side-num">29</span><span class="side-text">CMake 策略与版本升级</span></a></li></ul></div><div class="side-group"><p class="side-label">其他教程</p><ul class="side-list"><li><a class="side-link" href="../powershell/index.html"><span class="side-num">PS</span><span class="side-text">PowerShell</span></a></li><li><a class="side-link" href="../python/index.html"><span class="side-num">PY</span><span class="side-text">Python</span></a></li><li><a class="side-link" href="../git/index.html"><span class="side-num">GT</span><span class="side-text">Git</span></a></li></ul></div></div></aside>
+<main class="main" id="main">
+<article class="doc"><nav class="breadcrumb" aria-label="面包屑"><a href="../index.html">教程库</a><span>/</span><a href="index.html">CMake</a><span>/</span><span>核心概念</span></nav><h1 class="doc-title">CMake 生成器表达式进阶</h1><p class="doc-lead">布尔条件、目标产物查询、字符串列表路径转换与转义写法，把生成器表达式用到真实工程里。</p><div class="doc-meta"><span>第 10 章</span><span class="doc-meta__dot"></span><span>约 19 分钟</span><span class="doc-meta__dot"></span><span>共 29 章</span></div><div class="doc-body">
+<p>上一章（编译与构建配置）已经用 <code>$&lt;CONFIG:Debug&gt;</code> 这类表达式按构建类型切换参数。这一章把生成器表达式按官方手册 <code>cmake-generator-expressions(7)</code> 的脉络补全：布尔组合、目标产物查询、字符串与路径转换、转义写法，以及最容易踩的两个坑。</p>
+<h2 id="sec-1" class="doc-heading">一、布尔与条件组合</h2>
+<p>生成器表达式支持完整的布尔逻辑，嵌套时由内向外求值：</p>
+<figure class="codeblock" data-lang="cmake"><div class="codeblock__bar"><span class="codeblock__lang">CMake</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-cmake"><span class="tok-comment"># AND / OR / NOT 组合多个条件</span>
+<span class="tok-cmdlet">target_compile_options</span>(demo <span class="tok-keyword">PRIVATE</span>
+    <span class="tok-op">$&lt;$&lt;AND:$&lt;CXX_COMPILER_ID:GNU&gt;</span>,<span class="tok-op">$&lt;CONFIG:Debug&gt;</span>&gt;:-O0;-g3&gt;
+    <span class="tok-op">$&lt;$&lt;OR:$&lt;CXX_COMPILER_ID:MSVC&gt;</span>,<span class="tok-op">$&lt;CXX_COMPILER_ID:Clang&gt;</span>&gt;:/Zi&gt;
+)
+
+<span class="tok-comment"># IF(条件, 真值, 假值) 三元形式</span>
+<span class="tok-cmdlet">target_compile_definitions</span>(demo <span class="tok-keyword">PRIVATE</span>
+    MODE=<span class="tok-op">$&lt;IF:$&lt;CONFIG:Debug&gt;</span>,debug,release&gt;
+)
+
+<span class="tok-comment"># BOOL：字符串转布尔；NOT 取反</span>
+<span class="tok-op">$&lt;BOOL:${ENABLE_LOGGING}&gt;</span>          <span class="tok-comment"># 空串/0/OFF 为假，其余为真</span>
+<span class="tok-op">$&lt;NOT:$&lt;CONFIG:Debug&gt;</span>&gt;             <span class="tok-comment"># 非 Debug 时为 1</span></code></pre></figure>
+<p>条件类表达式速查：</p>
+<div class="table-wrap"><table><thead><tr><th>表达式</th><th>含义</th></tr></thead><tbody><tr><td>$&lt;CONFIG:Debug&gt;</td><td>当前配置是 Debug（可多值 <code>$&lt;CONFIG:Debug,RelWithDebInfo&gt;</code>）</td></tr><tr><td>$&lt;PLATFORM_ID:Windows&gt;</td><td>目标平台匹配</td></tr><tr><td>$&lt;CXX_COMPILER_ID:GNU,Clang&gt;</td><td>编译器匹配（多值）</td></tr><tr><td>$&lt;CXX_COMPILER_VERSION:&gt;=13</td><td>编译器版本比较</td></tr><tr><td>$&lt;COMPILE_LANGUAGE:CXX&gt;</td><td>当前编译的语言</td></tr><tr><td>$&lt;IN_LIST:item,list&gt;</td><td>元素是否在列表中</td></tr><tr><td>$&lt;STREQUAL:a,b&gt;</td><td>字符串相等</td></tr><tr><td>$&lt;VERSION_GREATER_EQUAL:a,b&gt;</td><td>版本号比较（另有 LESS / EQUAL 系列）</td></tr><tr><td>$&lt;TARGET_EXISTS:tgt&gt;</td><td>目标是否已定义（防止 <code>$&lt;TARGET_FILE:&gt;</code> 空目标报错）</td></tr></tbody></table></div>
+<h2 id="sec-2" class="doc-heading">二、目标产物与属性查询</h2>
+<p>产物查询是自定义命令、部署脚本里最常用的一族，<strong>永远不要手写产物路径</strong>：</p>
+<figure class="codeblock" data-lang="cmake"><div class="codeblock__bar"><span class="codeblock__lang">CMake</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-cmake"><span class="tok-cmdlet">add_library</span>(math <span class="tok-keyword">STATIC</span> src/math.cpp)
+<span class="tok-cmdlet">add_executable</span>(app src/main.cpp)
+<span class="tok-cmdlet">target_link_libraries</span>(app <span class="tok-keyword">PRIVATE</span> math)
+
+<span class="tok-cmdlet">add_custom_command</span>(<span class="tok-keyword">TARGET</span> app <span class="tok-keyword">POST_BUILD</span>
+    <span class="tok-keyword">COMMAND</span> <span class="tok-var">${CMAKE_COMMAND}</span> -E echo &quot;产物:   $&lt;TARGET_FILE:app&gt;&quot;
+    <span class="tok-keyword">COMMAND</span> <span class="tok-var">${CMAKE_COMMAND}</span> -E echo &quot;文件名: $&lt;TARGET_FILE_NAME:app&gt;&quot;
+    <span class="tok-keyword">COMMAND</span> <span class="tok-var">${CMAKE_COMMAND}</span> -E echo &quot;目录:   $&lt;TARGET_FILE_DIR:app&gt;&quot;
+    <span class="tok-comment"># 链接形态的库：Windows 下是 .lib 导入库，Linux 下是 .so</span>
+    <span class="tok-keyword">COMMAND</span> <span class="tok-var">${CMAKE_COMMAND}</span> -E echo &quot;链接库: $&lt;TARGET_LINKER_FILE:math&gt;&quot;
+    <span class="tok-keyword">VERBATIM</span>
+)</code></pre></figure>
+<div class="table-wrap"><table><thead><tr><th>表达式</th><th>含义</th></tr></thead><tbody><tr><td>$&lt;TARGET_FILE:tgt&gt;</td><td>主产物完整路径（exe / so / a）</td></tr><tr><td>$&lt;TARGET_FILE_NAME:tgt&gt; / $&lt;TARGET_FILE_BASE_NAME:tgt&gt;</td><td>文件名 / 去扩展名</td></tr><tr><td>$&lt;TARGET_FILE_DIR:tgt&gt;</td><td>产物所在目录</td></tr><tr><td>$&lt;TARGET_LINKER_FILE:tgt&gt;</td><td>链接时要用的文件（Windows 静态库的 .lib、动态库的导入库）</td></tr><tr><td>$&lt;TARGET_SONAME_FILE:tgt&gt;</td><td>共享库的 SONAME 文件（Linux）</td></tr><tr><td>$&lt;TARGET_PDB_FILE:tgt&gt;</td><td>MSVC 调试符号文件</td></tr><tr><td>$&lt;TARGET_BUNDLE_DIR:tgt&gt;</td><td>macOS bundle 目录</td></tr><tr><td>$&lt;TARGET_PROPERTY:tgt,prop&gt;</td><td>读取其他目标的属性（含 INTERFACE 传递）</td></tr><tr><td>$&lt;TARGET_OBJECTS:tgt&gt;</td><td>对象库产出的 .o 列表</td></tr></tbody></table></div>
+<p><code>$&lt;TARGET_PROPERTY:math,OUTPUT_NAME&gt;</code> 的强大之处在于沿依赖链求值——4.1 起（CMP0189）读 <code>LINK_LIBRARIES</code> 相关属性时会逐层展开传递关系。</p>
+<h2 id="sec-3" class="doc-heading">三、字符串、列表与路径转换</h2>
+<p>这族表达式在 <code>OUTPUT</code>/<code>CONTENT</code>/安装重命名等位置做文本加工：</p>
+<figure class="codeblock" data-lang="cmake"><div class="codeblock__bar"><span class="codeblock__lang">CMake</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-cmake"><span class="tok-comment"># 列表拼接与过滤</span>
+<span class="tok-cmdlet">file</span>(GENERATE <span class="tok-keyword">OUTPUT</span> <span class="tok-var">${CMAKE_BINARY_DIR}</span>/list.txt CONTENT
+    &quot;join: $&lt;JOIN:a;b;c, +&gt;\nfilter: $&lt;FILTER:one;1;two;2,INCLUDE,^[0-9]+$&gt;\n&quot;)
+
+<span class="tok-comment"># 大小写与字符串操作</span>
+<span class="tok-cmdlet">file</span>(GENERATE <span class="tok-keyword">OUTPUT</span> <span class="tok-var">${CMAKE_BINARY_DIR}</span>/str.txt CONTENT
+    &quot;lower: $&lt;LOWER_CASE:HeLLo&gt;\nupper: $&lt;UPPER_CASE:hello&gt;\n&quot;)
+
+<span class="tok-comment"># 路径转换：相对路径 / 原生分隔符</span>
+<span class="tok-cmdlet">file</span>(GENERATE <span class="tok-keyword">OUTPUT</span> <span class="tok-var">${CMAKE_BINARY_DIR}</span>/path.txt CONTENT
+    &quot;rel: $&lt;PATH:RELATIVE_PATH:<span class="tok-var">${CMAKE_BINARY_DIR}</span>,<span class="tok-var">${CMAKE_SOURCE_DIR}</span>&gt;\n&quot;
+    &quot;native: $&lt;PATH:NATIVE_PATH:<span class="tok-var">${CMAKE_SOURCE_DIR}</span>&gt;\n&quot;)</code></pre></figure>
+<p>常用转换速查：</p>
+<div class="table-wrap"><table><thead><tr><th>表达式</th><th>作用</th></tr></thead><tbody><tr><td>$&lt;JOIN:list,sep&gt;</td><td>用分隔符拼接列表</td></tr><tr><td>$&lt;FILTER:list,INCLUDE|EXCLUDE,regex&gt;</td><td>按正则筛列表</td></tr><tr><td>$&lt;LIST:list,LENGTH|GET|FIND|REMOVE_DUPLICATES...&gt;</td><td>列表操作（3.30 起统一入口）</td></tr><tr><td>$&lt;LOWER_CASE:s&gt; / $&lt;UPPER_CASE:s&gt;</td><td>大小写转换</td></tr><tr><td>$&lt;MAKE_C_IDENTIFIER:s&gt;</td><td>转成合法 C 标识符（空格非法字符变下划线）</td></tr><tr><td>$&lt;PATH:op,path[,...]&gt;</td><td>路径分解/比较/转换（CMAKE_PATH、NATIVE_PATH、RELATIVE_PATH、GET_FILENAME 等）</td></tr><tr><td>$&lt;GENEX_EVAL:expr&gt; / $&lt;TARGET_GENEX_EVAL:tgt,expr&gt;</td><td>对字符串里的生成器表达式二次求值</td></tr></tbody></table></div>
+<h2 id="sec-4" class="doc-heading">四、转义与字面量</h2>
+<p>生成器表达式内部要输出 <code>&lt;&gt;</code>, <code>,</code> <code>;</code> 这些有语法含义的字符时，用专用转义：</p>
+<figure class="codeblock" data-lang="cmake"><div class="codeblock__bar"><span class="codeblock__lang">CMake</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-cmake"><span class="tok-cmdlet">add_custom_target</span>(show_escape
+    <span class="tok-keyword">COMMAND</span> <span class="tok-var">${CMAKE_COMMAND}</span> -E echo
+        &quot;$&lt;ANGLE-R&gt;TARGET_FILE:demo$&lt;ANGLE-R&gt;, 分隔$&lt;COMMA&gt;分号$&lt;SEMICOLON&gt;end&quot;
+    <span class="tok-keyword">VERBATIM</span>
+)</code></pre></figure>
+<div class="table-wrap"><table><thead><tr><th>表达式</th><th>展开为</th></tr></thead><tbody><tr><td>$&lt;ANGLE-R&gt;</td><td><code>&gt;</code></td></tr><tr><td>$&lt;COMMA&gt;</td><td><code>,</code></td></tr><tr><td>$&lt;SEMICOLON&gt;</td><td><code>;</code></td></tr><tr><td>$&lt;DOLLAR&gt;</td><td><code>$</code></td></tr></tbody></table></div>
+<h2 id="sec-5" class="doc-heading">五、两个高频坑</h2>
+<p><strong>坑一：配置期读不到构建期的值。</strong> <code>message()</code> 在配置阶段执行，此时 <code>$&lt;TARGET_FILE:...&gt;</code> 还没求值，拿到的是字面量或空串。要观察生成器表达式的结果，用 <code>file(GENERATE)</code> 写进文件，或挂到 <code>POST_BUILD</code> 命令上：</p>
+<figure class="codeblock" data-lang="cmake"><div class="codeblock__bar"><span class="codeblock__lang">CMake</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-cmake"><span class="tok-comment"># 错误：message(STATUS &quot;产物: $&lt;TARGET_FILE:demo&gt;&quot;)   # 原样打印 $&lt;...&gt;</span>
+<span class="tok-comment"># 正确：</span>
+<span class="tok-cmdlet">file</span>(GENERATE <span class="tok-keyword">OUTPUT</span> <span class="tok-var">${CMAKE_BINARY_DIR}</span>/where.txt CONTENT
+    &quot;$&lt;TARGET_FILE:demo&gt;\n&quot;)</code></pre></figure>
+<p><strong>坑二：空求值悄悄吃掉参数。</strong> 条件不满足时表达式展开为空，比如 <code>$&lt;$&lt;CONFIG:Release&gt;:-O0;-g3&gt;</code> 在 Debug 下整个消失——这正是它的设计用途，但也会让 &quot;我明明写了参数怎么没生效&quot; 变得难查。怀疑此项时先 <code>cmake --build build -v</code> 看真实命令行。</p>
+<p><strong>坑三：含生成器表达式的变量必须带引号展开。</strong> <code>$&lt;JOIN:a;b;c&gt;</code> 这类表达式里的分号会留在变量文本里，未加引号的 <code>${var}</code> 按分号拆成多个参数，命令收到的就不再是原来的样子。含 <code>;</code> 的内容一律写成 <code>&quot;${var}&quot;</code>。</p>
+<figure class="codeblock" data-lang="cmake"><div class="codeblock__bar"><span class="codeblock__lang">CMake</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-cmake"><span class="tok-cmdlet">set</span>(_report &quot;join: $&lt;JOIN:a;b;c, -&gt;\n&quot;)
+<span class="tok-cmdlet">file</span>(GENERATE <span class="tok-keyword">OUTPUT</span> report.txt CONTENT &quot;<span class="tok-var">${_report}</span>&quot;)   <span class="tok-comment"># 必须带引号</span></code></pre></figure>
+<p><strong>坑四：字符串值宏的引号要转义。</strong> <code>BUILD_MODE=&quot;$&lt;CONFIG&gt;&quot;</code> 经构建工具直接传参后引号会被吃掉，宏展开为空；要写成 <code>BUILD_MODE=\&quot;$&lt;CONFIG&gt;\&quot;</code>，让编译器把 <code>&quot;Debug&quot;</code> 当作 C 字符串字面量。</p>
+<h2 id="sec-6" class="doc-heading">六、完整可构建示例</h2>
+<figure class="codeblock" data-lang="cmake"><div class="codeblock__bar"><span class="codeblock__lang">CMake</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-cmake"><span class="tok-comment"># CMakeLists.txt</span>
+<span class="tok-cmdlet">cmake_minimum_required</span>(<span class="tok-keyword">VERSION</span> <span class="tok-num">3.20</span>)
+<span class="tok-cmdlet">project</span>(genex-demo <span class="tok-keyword">LANGUAGES</span> <span class="tok-keyword">CXX</span>)
+
+<span class="tok-cmdlet">add_library</span>(math <span class="tok-keyword">STATIC</span> src/math.cpp)
+<span class="tok-cmdlet">target_include_directories</span>(math <span class="tok-keyword">PUBLIC</span> include)
+<span class="tok-cmdlet">set_target_properties</span>(math <span class="tok-keyword">PROPERTIES</span> <span class="tok-keyword">OUTPUT_NAME</span> mathcore)
+
+<span class="tok-cmdlet">add_executable</span>(genex-demo src/main.cpp)
+<span class="tok-cmdlet">target_link_libraries</span>(genex-demo <span class="tok-keyword">PRIVATE</span> math)
+
+<span class="tok-comment"># 按配置与编译器组合注入定义；字符串值宏的引号要转义（见坑四）</span>
+<span class="tok-cmdlet">target_compile_definitions</span>(genex-demo <span class="tok-keyword">PRIVATE</span>
+    <span class="tok-param">BUILD_MODE</span>=\&quot;<span class="tok-op">$&lt;CONFIG&gt;</span>\&quot;
+    <span class="tok-op">$&lt;$&lt;CONFIG:Debug&gt;</span>:<span class="tok-param">DEBUG_BUILD</span>=<span class="tok-num">1</span>&gt;
+    <span class="tok-op">$&lt;$&lt;AND:$&lt;CXX_COMPILER_ID:GNU&gt;</span>,<span class="tok-op">$&lt;VERSION_GREATER_EQUAL:$&lt;CXX_COMPILER_VERSION&gt;</span>,<span class="tok-num">9</span>&gt;&gt;:<span class="tok-param">GNU_TOOLCHAIN</span>=<span class="tok-num">1</span>&gt;
+)
+
+<span class="tok-comment"># 配置期拼报告内容（含 \n 转义），构建期由 file(GENERATE) 写盘</span>
+<span class="tok-cmdlet">set</span>(_report &quot;exe: $&lt;TARGET_FILE:genex-demo&gt;\n&quot;)
+<span class="tok-cmdlet">string</span>(APPEND _report &quot;name: $&lt;TARGET_FILE_NAME:genex-demo&gt;\n&quot;)
+<span class="tok-cmdlet">string</span>(APPEND _report &quot;dir: $&lt;TARGET_FILE_DIR:genex-demo&gt;\n&quot;)
+<span class="tok-cmdlet">string</span>(APPEND _report &quot;math lib: $&lt;TARGET_LINKER_FILE:math&gt;\n&quot;)
+<span class="tok-cmdlet">string</span>(APPEND _report &quot;math output name: $&lt;TARGET_PROPERTY:math,OUTPUT_NAME&gt;\n&quot;)
+<span class="tok-cmdlet">string</span>(APPEND _report &quot;join: $&lt;JOIN:alpha;beta;gamma, -&gt;\n&quot;)
+<span class="tok-cmdlet">string</span>(APPEND _report &quot;filter: $&lt;FILTER:step1;skip;step2,INCLUDE,^step&gt;\n&quot;)
+<span class="tok-cmdlet">string</span>(APPEND _report &quot;mode: $&lt;IF:$&lt;CONFIG:Debug&gt;,调试版,发布版&gt;\n&quot;)
+<span class="tok-cmdlet">string</span>(APPEND _report &quot;rel: $&lt;PATH:RELATIVE_PATH,$&lt;TARGET_FILE_DIR:genex-demo&gt;,<span class="tok-var">${CMAKE_CURRENT_SOURCE_DIR}</span>&gt;\n&quot;)
+<span class="tok-cmdlet">string</span>(APPEND _report &quot;ident: $&lt;MAKE_C_IDENTIFIER:math lib v1&gt;\n&quot;)
+<span class="tok-cmdlet">file</span>(GENERATE <span class="tok-keyword">OUTPUT</span> <span class="tok-var">${CMAKE_CURRENT_BINARY_DIR}</span>/genex-report.txt CONTENT &quot;<span class="tok-var">${_report}</span>&quot;)
+
+<span class="tok-cmdlet">add_custom_target</span>(show_escape
+    <span class="tok-keyword">COMMAND</span> <span class="tok-var">${CMAKE_COMMAND}</span> -E echo &quot;转义演示: $&lt;ANGLE-R&gt;TARGET_FILE:demo$&lt;ANGLE-R&gt;$&lt;COMMA&gt;分号$&lt;SEMICOLON&gt;ok&quot;
+    <span class="tok-keyword">VERBATIM</span>
+)</code></pre></figure>
+<figure class="codeblock" data-lang="cpp"><div class="codeblock__bar"><span class="codeblock__lang">C++</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-cpp"><span class="tok-comment">// include/math/math.h</span>
+<span class="tok-param">#pragma</span> once
+<span class="tok-keyword">int</span> <span class="tok-cmdlet">add</span>(<span class="tok-keyword">int</span> a, <span class="tok-keyword">int</span> b);</code></pre></figure>
+<figure class="codeblock" data-lang="cpp"><div class="codeblock__bar"><span class="codeblock__lang">C++</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-cpp"><span class="tok-comment">// src/math.cpp</span>
+<span class="tok-param">#include </span><span class="tok-string">&quot;math/math.h&quot;</span>
+<span class="tok-keyword">int</span> <span class="tok-cmdlet">add</span>(<span class="tok-keyword">int</span> a, <span class="tok-keyword">int</span> b) { <span class="tok-keyword">return</span> a + b; }</code></pre></figure>
+<figure class="codeblock" data-lang="cpp"><div class="codeblock__bar"><span class="codeblock__lang">C++</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-cpp"><span class="tok-comment">// src/main.cpp</span>
+<span class="tok-param">#include </span><span class="tok-string">&quot;math/math.h&quot;</span>
+<span class="tok-param">#include </span><span class="tok-type">&lt;iostream&gt;</span>
+
+<span class="tok-keyword">int</span> <span class="tok-cmdlet">main</span>() {
+    <span class="tok-type">std</span>::<span class="tok-type">cout</span> &lt;&lt; <span class="tok-string">&quot;add(1, 2) = &quot;</span> &lt;&lt; <span class="tok-cmdlet">add</span>(<span class="tok-num">1</span>, <span class="tok-num">2</span>) &lt;&lt; <span class="tok-type">std</span>::<span class="tok-type">endl</span>;
+    <span class="tok-type">std</span>::<span class="tok-type">cout</span> &lt;&lt; <span class="tok-string">&quot;BUILD_MODE = &quot;</span> &lt;&lt; <span class="tok-param">BUILD_MODE</span> &lt;&lt; <span class="tok-type">std</span>::<span class="tok-type">endl</span>;
+<span class="tok-param">#ifdef</span> <span class="tok-param">DEBUG_BUILD</span>
+    <span class="tok-type">std</span>::<span class="tok-type">cout</span> &lt;&lt; <span class="tok-string">&quot;DEBUG_BUILD = 1&quot;</span> &lt;&lt; <span class="tok-type">std</span>::<span class="tok-type">endl</span>;
+<span class="tok-param">#endif</span>
+<span class="tok-param">#ifdef</span> <span class="tok-param">GNU_TOOLCHAIN</span>
+    <span class="tok-type">std</span>::<span class="tok-type">cout</span> &lt;&lt; <span class="tok-string">&quot;GNU_TOOLCHAIN = 1&quot;</span> &lt;&lt; <span class="tok-type">std</span>::<span class="tok-type">endl</span>;
+<span class="tok-param">#endif</span>
+    <span class="tok-keyword">return</span> <span class="tok-num">0</span>;
+}</code></pre></figure>
+<p>配置并构建，看两处产物：</p>
+<figure class="codeblock" data-lang="bash"><div class="codeblock__bar"><span class="codeblock__lang">Shell</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-bash">cmake <span class="tok-param">-S</span> . <span class="tok-param">-B</span> build <span class="tok-param">-DCMAKE_BUILD_TYPE</span>=Debug
+cmake <span class="tok-param">--build</span> build
+cmake <span class="tok-param">--build</span> build <span class="tok-param">--target</span> show_escape
+cat build/genex<span class="tok-param">-report</span>.txt</code></pre></figure>
+<p><code>genex-report.txt</code> 输出结果类似如下（路径因机器而异）：</p>
+<figure class="codeblock" data-lang="text"><div class="codeblock__bar"><span class="codeblock__lang">输出</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-text">exe: .../build/genex-demo.exe
+name: genex-demo.exe
+dir: .../build</code></pre></figure>
+<p>math lib: .../build/libmathcore.a math output name: mathcore join: alpha-beta-gamma filter: step1;step2 mode: 调试版 rel: build ident: math_lib_v1</p>
+<p>程序输出结果：</p>
+<figure class="codeblock" data-lang="text"><div class="codeblock__bar"><span class="codeblock__lang">输出</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-text">add(1, 2) = 3
+BUILD_MODE = Debug
+DEBUG_BUILD = 1
+GNU_TOOLCHAIN = 1</code></pre></figure>
+<div class="admonition admonition--note"><div class="admonition__icon"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg></div><div class="admonition__body"><p class="admonition__title">说明</p><p><code>$&lt;TARGET_PROPERTY:math,OUTPUT_NAME&gt;</code> 直接读出属性值 <code>mathcore</code>；而 <code>$&lt;TARGET_LINKER_FILE:math&gt;</code> 拿到带平台前缀后缀的完整文件名 <code>libmathcore.a</code>。跨平台脚本一律用后者，不要手工拼 <code>lib</code> + <code>.a</code>。</p></div></div>
+<h2 id="sec-7" class="doc-heading">七、练习任务</h2>
+<p>任务 1：给 Release 构建注入 <code>NDEBUG=1</code>，给 MinSizeRel 注入 <code>SMALL=1</code>，并用两个宏在程序里打印区分</p>
+<figure class="codeblock" data-lang="cmake"><div class="codeblock__bar"><span class="codeblock__lang">CMake</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-cmake"><span class="tok-cmdlet">target_compile_definitions</span>(genex-demo <span class="tok-keyword">PRIVATE</span>
+    <span class="tok-op">$&lt;$&lt;CONFIG:Release&gt;</span>:NDEBUG=<span class="tok-num">1</span>&gt;
+    <span class="tok-op">$&lt;$&lt;CONFIG:MinSizeRel&gt;</span>:SMALL=<span class="tok-num">1</span>&gt;
+)</code></pre></figure>
+<p>任务 2：用 <code>$&lt;FILTER&gt;</code> 与 <code>$&lt;JOIN&gt;</code> 把源文件列表变成一行逗号分隔的字符串写进报告</p>
+<figure class="codeblock" data-lang="cmake"><div class="codeblock__bar"><span class="codeblock__lang">CMake</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-cmake"><span class="tok-cmdlet">file</span>(GENERATE <span class="tok-keyword">OUTPUT</span> <span class="tok-var">${CMAKE_CURRENT_BINARY_DIR}</span>/sources.txt CONTENT
+    &quot;$&lt;JOIN:$&lt;FILTER:<span class="tok-var">${SOURCES}</span>,INCLUDE,\.cpp$&gt;, ,&gt;\n&quot;)</code></pre></figure>
+<p>任务 3：把 <code>$&lt;TARGET_FILE_DIR:genex-demo&gt;</code> 与 <code>$&lt;PATH:NATIVE_PATH:...&gt;</code> 组合，用 <code>cmake -E echo</code> 打印 Windows 原生分隔符的产物目录</p></div><nav class="pager" aria-label="翻页"><a class="pager-link pager-link--prev" href="build-config.html"><span class="pager-dir">← 上一章</span><span class="pager-title">CMake 编译与构建配置</span></a><a class="pager-link pager-link--next" href="text-processing.html"><span class="pager-dir">下一章 →</span><span class="pager-title">CMake 文本与文件工具箱</span></a></nav></article><footer class="site-footer"><div class="site-footer__inner"><div class="site-footer__brand"><span class="brand-mark brand-mark--sm"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 7 4 5-4 5M12 17h7"/></svg></span>Tutorials 教程库</div><p class="site-footer__note">内容整理自菜鸟教程 CMake 系列教程，以 reStructuredText 编写，静态构建发布。</p><div class="site-footer__links"><a href="../index.html">教程库首页</a><a href="index.html">课程首页</a><a href="policies.html">实战应用</a></div></div></footer>
+</main>
+<aside class="toc" aria-label="本页目录"><div class="toc-inner"><p class="toc-title">本页目录</p><nav class="toc-nav"><a class="toc-link toc-link--h2" href="#sec-1">一、布尔与条件组合</a><a class="toc-link toc-link--h2" href="#sec-2">二、目标产物与属性查询</a><a class="toc-link toc-link--h2" href="#sec-3">三、字符串、列表与路径转换</a><a class="toc-link toc-link--h2" href="#sec-4">四、转义与字面量</a><a class="toc-link toc-link--h2" href="#sec-5">五、两个高频坑</a><a class="toc-link toc-link--h2" href="#sec-6">六、完整可构建示例</a><a class="toc-link toc-link--h2" href="#sec-7">七、练习任务</a></nav></div></aside></div>
+<div class="search-modal" id="search-modal" hidden><div class="search-backdrop" data-close-search></div><div class="search-panel" role="dialog" aria-modal="true" aria-label="搜索教程"><div class="search-field"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.4-3.4"/></svg><input id="search-input" type="search" placeholder="搜索命令、概念或章节，例如 print" autocomplete="off" spellcheck="false" aria-label="搜索教程"><kbd>Esc</kbd></div><div class="search-results" id="search-results"><div class="search-empty"><p>输入关键词开始搜索</p><span>试试 “列表” 、 “生成器” 或 “Get-Process”</span></div></div><div class="search-foot"><span><kbd>↑</kbd><kbd>↓</kbd> 选择</span><span><kbd>↵</kbd> 打开</span><span><kbd>Esc</kbd> 关闭</span><span class="search-foot__brand">Tutorials 教程库</span></div></div></div>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

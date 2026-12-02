@@ -74,6 +74,13 @@ CMake 的变量体系分三层：**普通变量**、**缓存变量** 和 **环�
 
    set(BUILD_TESTS OFF CACHE BOOL "是否构建测试" FORCE)   # 强制覆盖
 
+3.2 起还有更直白的显式缓存语法（4.2 加了 ``CACHE{...}`` 访问器）：
+
+.. code-block:: cmake
+
+   set(CACHE{BUILD_TESTS} ON)     # 直接写缓存条目，不经过普通变量层
+   unset(CACHE{BUILD_TESTS})
+
 .. warning::
 
    修改缓存默认值后，旧构建目录里仍保留着旧值。测试新默认值时请换一个全新构建目录，或删除 ``CMakeCache.txt``。
@@ -147,6 +154,15 @@ CMake 的变量体系分三层：**普通变量**、**缓存变量** 和 **环�
    "BUILD_SHARED_LIBS", "add_library 不指定类型时的默认类型（ON 为动态库）"
 
 平台判断类：``WIN32``（Windows，含 64 位）、``UNIX``（Linux/macOS）、``APPLE``（macOS）、``MSVC``（MSVC 编译器）、``MINGW``（MinGW 编译器）。
+
+模块与函数场景的两个定位变量（模块章节会用）：
+
+.. csv-table::
+   :header: "变量", "含义"
+
+   "CMAKE_CURRENT_LIST_DIR", "当前 ``.cmake`` 文件或 CMakeLists.txt 所在目录（include 场景比 CURRENT_SOURCE_DIR 准）"
+   "CMAKE_CURRENT_FUNCTION_LIST_DIR", "函数定义所在 ``.cmake`` 文件的目录（3.17+）"
+   "PROJECT_IS_TOP_LEVEL", "当前目录是不是项目顶层（3.21+），避免子项目重复装测试"
 
 六、练习任务
 ------------

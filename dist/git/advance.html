@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Git 进阶操作 · Git</title>
+<meta name="description" content="使用交互式暂存精细控制提交内容，用 stash 临时保存进度，用 rebase 保持线性历史，用 cherry-pick 移植单个提交。">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<script>(function(){try{var t=localStorage.getItem("pst-theme");if(!t){t=window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
+</head>
+<body class="page-doc" data-page="advance" data-base="../">
+<header class="site-header"><div class="header-inner"><button class="icon-btn menu-btn" type="button" aria-label="打开目录" data-menu-toggle><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><a class="brand" href="../index.html" aria-label="Tutorials 教程库 首页"><span class="brand-mark"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 7 4 5-4 5M12 17h7"/></svg></span><span class="brand-text">Tutorials<span class="brand-sub">教程库</span></span><span class="brand-badge">GT</span></a><nav class="header-nav"><a href="index.html">课程首页</a><a href="../index.html">全部教程</a><a href="github-actions.html">实战应用</a></nav><div class="header-actions"><button class="search-trigger" type="button" data-open-search><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.4-3.4"/></svg><span class="search-trigger__text">搜索教程</span><kbd class="search-trigger__kbd">Ctrl K</kbd></button><button class="icon-btn theme-btn" type="button" aria-label="切换主题" data-theme-toggle><svg class="icon-sun" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.4M12 19.6V22M2 12h2.4M19.6 12H22M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M19.1 4.9l-1.7 1.7M6.6 17.4l-1.7 1.7"/></svg><svg class="icon-moon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M20.5 14.4A8.6 8.6 0 0 1 9.6 3.5a8.6 8.6 0 1 0 10.9 10.9Z"/></svg></button></div></div><div class="scroll-progress" aria-hidden="true"><span class="scroll-progress__bar"></span></div></header><div class="drawer-backdrop" data-menu-close></div>
+<div class="layout">
+<aside class="sidebar" id="sidebar">
+<div class="sidebar-inner"><div class="side-course"><a class="side-back" href="../index.html">← 全部教程</a><a class="side-course__card" href="index.html"><span class="side-course__mark" style="background:linear-gradient(135deg,#f05033,#fca33d)">GT</span><span class="side-course__meta"><span class="side-course__name">Git</span><span class="side-course__desc">16 章 · 入门 → 进阶</span></span></a></div><div class="side-group"><p class="side-label">入门</p><ul class="side-list"><li><a class="side-link" href="tutorial.html"><span class="side-num">01</span><span class="side-text">Git 教程</span></a></li><li><a class="side-link" href="install-setup.html"><span class="side-num">02</span><span class="side-text">Git 安装配置</span></a></li></ul></div><div class="side-group"><p class="side-label">核心概念</p><ul class="side-list"><li><a class="side-link" href="workflow.html"><span class="side-num">03</span><span class="side-text">Git 工作流程</span></a></li><li><a class="side-link" href="workspace.html"><span class="side-num">04</span><span class="side-text">Git 工作区、暂存区和版本库</span></a></li><li><a class="side-link" href="create-repository.html"><span class="side-num">05</span><span class="side-text">Git 创建仓库</span></a></li></ul></div><div class="side-group"><p class="side-label">常用操作</p><ul class="side-list"><li><a class="side-link" href="basic-operations.html"><span class="side-num">06</span><span class="side-text">Git 基本操作</span></a></li><li><a class="side-link" href="branch.html"><span class="side-num">07</span><span class="side-text">Git 分支管理</span></a></li><li><a class="side-link" href="commit-history.html"><span class="side-num">08</span><span class="side-text">Git 查看提交历史</span></a></li></ul></div><div class="side-group"><p class="side-label">进阶</p><ul class="side-list"><li><a class="side-link" href="tag.html"><span class="side-num">09</span><span class="side-text">Git 标签</span></a></li><li><a class="side-link" href="flow.html"><span class="side-num">10</span><span class="side-text">Git Flow</span></a></li><li><a class="side-link is-active" href="advance.html"><span class="side-num">11</span><span class="side-text">Git 进阶操作</span></a></li></ul></div><div class="side-group"><p class="side-label">协作与工具</p><ul class="side-list"><li><a class="side-link" href="remote-repo.html"><span class="side-num">12</span><span class="side-text">Git 远程仓库（Github）</span></a></li><li><a class="side-link" href="server.html"><span class="side-num">13</span><span class="side-text">Git 服务器搭建</span></a></li><li><a class="side-link" href="sourcetree.html"><span class="side-num">14</span><span class="side-text">Sourcetree 使用教程</span></a></li></ul></div><div class="side-group"><p class="side-label">实战与测验</p><ul class="side-list"><li><a class="side-link" href="quiz.html"><span class="side-num">15</span><span class="side-text">Git 测验</span></a></li><li><a class="side-link" href="github-actions.html"><span class="side-num">16</span><span class="side-text">GitHub Actions</span></a></li></ul></div><div class="side-group"><p class="side-label">其他教程</p><ul class="side-list"><li><a class="side-link" href="../powershell/index.html"><span class="side-num">PS</span><span class="side-text">PowerShell</span></a></li><li><a class="side-link" href="../python/index.html"><span class="side-num">PY</span><span class="side-text">Python</span></a></li><li><a class="side-link" href="../cmake/index.html"><span class="side-num">CM</span><span class="side-text">CMake</span></a></li></ul></div></div></aside>
+<main class="main" id="main">
+<article class="doc"><nav class="breadcrumb" aria-label="面包屑"><a href="../index.html">教程库</a><span>/</span><a href="index.html">Git</a><span>/</span><span>进阶</span></nav><h1 class="doc-title">Git 进阶操作</h1><p class="doc-lead">使用交互式暂存精细控制提交内容，用 stash 临时保存进度，用 rebase 保持线性历史，用 cherry-pick 移植单个提交。</p><div class="doc-meta"><span>第 11 章</span><span class="doc-meta__dot"></span><span>约 26 分钟</span><span class="doc-meta__dot"></span><span>共 16 章</span></div><div class="doc-body">
+<p>在掌握了 Git 的基础操作之后，进阶操作可以帮助你更高效地管理和优化你的代码库。</p>
+<p>以下是一些常见的进阶操作及其详细说明：</p>
+<ul><li><p><strong>交互式暂存</strong>：逐块选择要暂存的更改，精细控制提交内容。</p></li><li><p><strong>Git Stash</strong>：临时保存工作进度，方便切换任务。</p></li><li><p><strong>Git Rebase</strong>：将一个分支上的更改移到另一个分支之上，保持提交历史线性。</p></li><li><p><strong>Git Cherry-Pick</strong>：选择特定提交并应用到当前分支。</p></li></ul>
+<h2 id="sec-1" class="doc-heading">一、交互式暂存（Interactive Staging）</h2>
+<p><code>git add</code> 命令可以选择性地将文件或文件的一部分添加到暂存区，这在处理复杂更改时非常有用。</p>
+<p>**使用 <code>git add -p</code>**：逐块选择要暂存的更改：</p>
+<figure class="codeblock" data-lang="bash"><div class="codeblock__bar"><span class="codeblock__lang">Shell</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-bash">git add <span class="tok-param">-p</span></code></pre></figure>
+<p>执行此命令后，Git 会逐块显示文件的更改，你可以选择是否暂存每个块。常用选项包括：</p>
+<ul><li><p><code>y</code>：暂存当前块</p></li><li><p><code>n</code>：跳过当前块</p></li><li><p><code>s</code>：拆分当前块</p></li><li><p><code>e</code>：手动编辑当前块</p></li><li><p><code>q</code>：退出暂存</p></li></ul>
+<h3 id="sec-2" class="doc-heading">实例：只暂存第一处修改</h3>
+<p>假设 report.txt 中有两处相距较远的修改，我们只想提交第一处（以下为实际运行验证的完整过程）：</p>
+<figure class="codeblock" data-lang="text"><div class="codeblock__bar"><span class="codeblock__lang">输出</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-text">diff --git a/report.txt b/report.txt
+index 500fd6b..93743a2 100644
+--- a/report.txt
++++ b/report.txt
+@@ -1,4 +1,4 @@
+-第一段：标题
++第一段：标题（已修改）
+
+ 第二段：正文一
+ 第二段：正文二
+(1/2) Stage this hunk [y,n,q,a,d,k,K,j,J,g,/,e,p,P,?]? @@ -6,4 +6,4 @@
+ 第二段：正文四
+ 第二段：正文五
+
+-第三段：结尾
++第三段：结尾（已修改）
+(2/2) Stage this hunk [y,n,q,a,d,K,J,g,/,e,p,P,?]?</code></pre></figure>
+<p>对第 1 块输入 <code>y</code>、对第 2 块输入 <code>n</code>，之后 <code>git status -s</code> 显示：</p>
+<figure class="codeblock" data-lang="text"><div class="codeblock__bar"><span class="codeblock__lang">输出</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-text">MM report.txt</code></pre></figure>
+<p><code>MM</code> 的含义是：第一列 <code>M</code> 表示已暂存的修改，第二列 <code>M</code> 表示工作区还有未暂存的修改。此时两个视角分别只包含各自的改动：</p>
+<figure class="codeblock" data-lang="text"><div class="codeblock__bar"><span class="codeblock__lang">输出</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-text">git diff --cached          # 第一处修改已进入暂存区
+diff --git a/report.txt b/report.txt
+index 500fd6b..17a0f6c 100644
+--- a/report.txt
++++ b/report.txt
+@@ -1,4 +1,4 @@
+-第一段：标题
++第一段：标题（已修改）
+
+ 第二段：正文一
+ 第二段：正文二
+
+git diff                  # 第二处修改仍留在工作区
+diff --git a/report.txt b/report.txt
+index 17a0f6c..93743a2 100644
+--- a/report.txt
++++ b/report.txt
+@@ -6,4 +6,4 @@
+ 第二段：正文四
+ 第二段：正文五
+
+-第三段：结尾
++第三段：结尾（已修改）</code></pre></figure>
+<p>这样一个文件里的两处改动就能分两次提交，每次提交说明都聚焦单一主题。</p>
+<h2 id="sec-3" class="doc-heading">二、Git Stash：临时保存工作进度</h2>
+<p><code>git stash</code> 命令允许你临时保存当前工作目录的更改，以便你可以切换到其他分支或处理其他任务。</p>
+<p><strong>保存当前工作进度：</strong></p>
+<figure class="codeblock" data-lang="bash"><div class="codeblock__bar"><span class="codeblock__lang">Shell</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-bash">git stash</code></pre></figure>
+<p><strong>查看存储的进度：</strong></p>
+<figure class="codeblock" data-lang="bash"><div class="codeblock__bar"><span class="codeblock__lang">Shell</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-bash">git stash list</code></pre></figure>
+<p><strong>应用最近一次存储的进度：</strong></p>
+<figure class="codeblock" data-lang="bash"><div class="codeblock__bar"><span class="codeblock__lang">Shell</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-bash">git stash apply</code></pre></figure>
+<p><strong>应用并删除最近一次存储的进度：</strong></p>
+<figure class="codeblock" data-lang="bash"><div class="codeblock__bar"><span class="codeblock__lang">Shell</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-bash">git stash pop</code></pre></figure>
+<p><strong>删除特定存储：</strong></p>
+<figure class="codeblock" data-lang="bash"><div class="codeblock__bar"><span class="codeblock__lang">Shell</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-bash">git stash drop stash@{n}</code></pre></figure>
+<p><strong>清空所有存储：</strong></p>
+<figure class="codeblock" data-lang="bash"><div class="codeblock__bar"><span class="codeblock__lang">Shell</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-bash">git stash clear</code></pre></figure>
+<h3 id="sec-4" class="doc-heading">实例：stash 全流程</h3>
+<p>任务写了一半需要切走，把现场“藏进抽屉”（以下为实际运行验证）：</p>
+<figure class="codeblock" data-lang="bash"><div class="codeblock__bar"><span class="codeblock__lang">Shell</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-bash">git stash
+git status</code></pre></figure>
+<p>输出结果：</p>
+<figure class="codeblock" data-lang="text"><div class="codeblock__bar"><span class="codeblock__lang">输出</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-text">Saved working directory and index state WIP on master: d7339da Initial version
+On branch master
+nothing to commit, working tree clean</code></pre></figure>
+<p>贮藏列表和内容可以这样查看：</p>
+<figure class="codeblock" data-lang="text"><div class="codeblock__bar"><span class="codeblock__lang">输出</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-text">stash@{0}: WIP on master: d7339da Initial version
+
+git stash show -p
+diff --git a/app.txt b/app.txt
+index e58e67c..40dedd9 100644
+--- a/app.txt
++++ b/app.txt
+@@ -1 +1,2 @@
+ base line
++work in progress</code></pre></figure>
+<p>忙完回来，<code>apply</code> 恢复现场但保留贮藏，<code>pop</code> 恢复现场的同时删除贮藏：</p>
+<figure class="codeblock" data-lang="text"><div class="codeblock__bar"><span class="codeblock__lang">输出</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-text">git stash apply
+On branch master
+Changes not staged for commit:
+	(use &quot;git add &lt;file&gt;...&quot; to update what will be committed)
+	(use &quot;git restore &lt;file&gt;...&quot; to discard changes in working directory)
+	modified:   app.txt
+
+no changes added to commit (use &quot;git add&quot; and/or &quot;git commit -a&quot;)
+
+git stash list
+stash@{0}: WIP on master: d7339da Initial version
+
+git stash drop stash@{0}
+Dropped stash@{0} (8833153780fdafede9406a5d30118acd8b2ee29c)</code></pre></figure>
+<p>再次修改后用 <code>pop</code> 一气呵成：</p>
+<figure class="codeblock" data-lang="text"><div class="codeblock__bar"><span class="codeblock__lang">输出</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-text">git stash pop
+On branch master
+Changes not staged for commit:
+	(use &quot;git add &lt;file&gt;...&quot; to update what will be committed)
+	(use &quot;git restore &lt;file&gt;...&quot; to discard changes in working directory)
+	modified:   app.txt
+
+no changes added to commit (use &quot;git add&quot; and/or &quot;git commit -a&quot;)
+Dropped refs/stash@{0} (175a8162927d6f539cd458d0ba39ab477688f370)</code></pre></figure>
+<div class="admonition admonition--note"><div class="admonition__icon"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg></div><div class="admonition__body"><p class="admonition__title">说明</p><p>默认 <code>git stash</code> 只会贮藏已跟踪文件的修改；新建的未跟踪文件会留在工作区。想把它们也一起藏起来，使用 <code>git stash -u</code>。</p></div></div>
+<h3 id="sec-5" class="doc-heading">实例：stash -u 与 stash branch</h3>
+<p>不加 <code>-u</code> 时，新建文件不会被收走，<code>git status -s</code> 里仍是 <code>??</code>；加上 <code>-u</code> 后工作区才真正干净（已实际运行验证）：</p>
+<figure class="codeblock" data-lang="bash"><div class="codeblock__bar"><span class="codeblock__lang">Shell</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-bash">git stash
+git status <span class="tok-param">-s</span>
+git stash <span class="tok-param">-u</span>
+git status <span class="tok-param">-s</span></code></pre></figure>
+<p>输出结果：</p>
+<figure class="codeblock" data-lang="text"><div class="codeblock__bar"><span class="codeblock__lang">输出</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-text">Saved working directory and index state WIP on master: 05b9a21 base
+?? untracked.txt
+Saved working directory and index state WIP on master: 05b9a21 base</code></pre></figure>
+<p>两条贮藏都留在列表里：</p>
+<figure class="codeblock" data-lang="bash"><div class="codeblock__bar"><span class="codeblock__lang">Shell</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-bash">git stash list</code></pre></figure>
+<p>输出结果：</p>
+<figure class="codeblock" data-lang="text"><div class="codeblock__bar"><span class="codeblock__lang">输出</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-text">stash@{0}: WIP on master: 05b9a21 base
+stash@{1}: WIP on master: 05b9a21 base</code></pre></figure>
+<p>如果贮藏的现场基于较旧的提交，直接 <code>pop</code> 容易冲突。<code>git stash branch</code> 会以贮藏创建时的提交为起点新建分支，再恢复现场，恢复成功后删除该条贮藏：</p>
+<figure class="codeblock" data-lang="bash"><div class="codeblock__bar"><span class="codeblock__lang">Shell</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-bash">git stash branch from<span class="tok-param">-stash</span> stash@{0}
+git branch
+git stash list</code></pre></figure>
+<p>输出结果（恢复现场时打印的状态明细已略去）：</p>
+<figure class="codeblock" data-lang="text"><div class="codeblock__bar"><span class="codeblock__lang">输出</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-text">Already up to date.
+Switched to a new branch 'from-stash'
+Dropped stash@{0} (1eeb6e054661e86c378da366ed91ea9fd437bf82)
+* from-stash
+  master
+stash@{0}: WIP on master: 05b9a21 base</code></pre></figure>
+<p><code>stash@{0}</code> 被删除后，原来的 <code>stash@{1}</code> 自动补位成 <code>stash@{0}</code>。用这种方式恢复，改动直接落在独立分支上，不会打扰当前开发线。</p>
+<h2 id="sec-6" class="doc-heading">三、Git Rebase：变基</h2>
+<p><code>git rebase</code> 命令用于将一个分支上的更改移到另一个分支之上。它可以帮助保持提交历史的线性，减少合并时的冲突。</p>
+<p><strong>变基当前分支到指定分支：</strong></p>
+<figure class="codeblock" data-lang="bash"><div class="codeblock__bar"><span class="codeblock__lang">Shell</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-bash">git rebase &lt;branchname&gt;</code></pre></figure>
+<p>例如，将当前分支变基到 <code>main</code> 分支：</p>
+<figure class="codeblock" data-lang="bash"><div class="codeblock__bar"><span class="codeblock__lang">Shell</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-bash">git rebase main</code></pre></figure>
+<p><strong>交互式变基：</strong></p>
+<figure class="codeblock" data-lang="bash"><div class="codeblock__bar"><span class="codeblock__lang">Shell</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-bash">git rebase <span class="tok-param">-i</span> &lt;commit&gt;</code></pre></figure>
+<p>交互式变基允许你在变基过程中编辑、删除或合并提交。常用选项包括：</p>
+<ul><li><p><code>pick</code>：保留提交</p></li><li><p><code>reword</code>：修改提交信息</p></li><li><p><code>edit</code>：编辑提交</p></li><li><p><code>squash</code>：将当前提交与前一个提交合并</p></li><li><p><code>fixup</code>：将当前提交与前一个提交合并，不保留提交信息</p></li><li><p><code>drop</code>：删除提交</p></li></ul>
+<h3 id="sec-7" class="doc-heading">实例：变基保持线性历史</h3>
+<p>feature 分支开发期间，master 又前进了。变基前两个分支各自发展：</p>
+<figure class="codeblock" data-lang="text"><div class="codeblock__bar"><span class="codeblock__lang">输出</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-text">* ba0f899 Feature commit 2
+* 289c57f Feature commit 1
+| * 42fa9ee Master commit
+|/
+* 2373c9d Base commit</code></pre></figure>
+<p>执行变基：</p>
+<figure class="codeblock" data-lang="bash"><div class="codeblock__bar"><span class="codeblock__lang">Shell</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-bash">git switch feature
+git rebase master</code></pre></figure>
+<p>输出结果：</p>
+<figure class="codeblock" data-lang="text"><div class="codeblock__bar"><span class="codeblock__lang">输出</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-text">Rebasing (1/2)
+Rebasing (2/2)
+Successfully rebased and updated refs/heads/feature.</code></pre></figure>
+<p>变基后，feature 的两个提交被“搬到”了 master 新提交之上，历史变成一条直线：</p>
+<figure class="codeblock" data-lang="text"><div class="codeblock__bar"><span class="codeblock__lang">输出</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-text">* 2976324 Feature commit 2
+* 5a7c22d Feature commit 1
+* 42fa9ee Master commit
+* 2373c9d Base commit</code></pre></figure>
+<p>此时 master 可以直接快进合并，不再需要额外的合并提交：</p>
+<figure class="codeblock" data-lang="text"><div class="codeblock__bar"><span class="codeblock__lang">输出</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-text">git merge feature
+Updating 42fa9ee..2976324
+Fast-forward
+ feature.txt | 2 ++
+ 1 file changed, 2 insertions(+)
+ create mode 100644 feature.txt</code></pre></figure>
+<h3 id="sec-8" class="doc-heading">实例：用交互式变基合并提交</h3>
+<p>提交历史太碎时，用 <code>squash</code> 把最后两个提交合成一个：</p>
+<figure class="codeblock" data-lang="bash"><div class="codeblock__bar"><span class="codeblock__lang">Shell</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-bash">git rebase <span class="tok-param">-i</span> HEAD~2</code></pre></figure>
+<p>Git 会打开编辑器列出待办列表，把第二个 <code>pick</code> 改成 <code>squash</code> 后保存：</p>
+<figure class="codeblock" data-lang="text"><div class="codeblock__bar"><span class="codeblock__lang">输出</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-text">pick 5a7c22d Feature commit 1
+squash 2976324 Feature commit 2</code></pre></figure>
+<p>保存退出后，两个提交合并为一个（以下为实际运行验证的输出）：</p>
+<figure class="codeblock" data-lang="text"><div class="codeblock__bar"><span class="codeblock__lang">输出</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-text">Rebasing (2/2)
+[detached HEAD 01e79bb] Feature commit 1
+ Date: Wed Dec 2 10:10:00 2026 +0800
+ 1 file changed, 2 insertions(+)
+ create mode 100644 feature.txt
+Successfully rebased and updated refs/heads/master.</code></pre></figure>
+<div class="admonition admonition--warning"><div class="admonition__icon"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M10.3 4.3 2.6 18a2 2 0 0 0 1.7 3h15.4a2 2 0 0 0 1.7-3L13.7 4.3a2 2 0 0 0-3.4 0Z"/><path d="M12 10v4M12 17h.01"/></svg></div><div class="admonition__body"><p class="admonition__title">注意</p><p>rebase 会改写提交的哈希。已经推送到远程、可能被他人获取的提交，不要执行 <code>git pull --rebase</code> 之外的变基；协作时改写共享历史是禁忌。</p></div></div>
+<h2 id="sec-9" class="doc-heading">四、Git Cherry-Pick：拣选提交</h2>
+<p><code>git cherry-pick</code> 命令允许你选择特定的提交并将其应用到当前分支。它在需要从一个分支移植特定更改到另一个分支时非常有用。</p>
+<p><strong>拣选提交：</strong></p>
+<figure class="codeblock" data-lang="bash"><div class="codeblock__bar"><span class="codeblock__lang">Shell</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-bash">git cherry<span class="tok-param">-pick</span> &lt;commit&gt;</code></pre></figure>
+<p>例如，将 <code>abc123</code> 提交应用到当前分支：</p>
+<figure class="codeblock" data-lang="bash"><div class="codeblock__bar"><span class="codeblock__lang">Shell</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-bash">git cherry<span class="tok-param">-pick</span> abc123</code></pre></figure>
+<p><strong>处理拣选冲突</strong>：如果拣选过程中出现冲突，解决冲突后使用 <code>git cherry-pick --continue</code> 继续拣选。</p>
+<h3 id="sec-10" class="doc-heading">实例：把 dev 分支上的提交移植到 master</h3>
+<p>拣选前的历史，dev 分支上有一个 master 还没有的提交：</p>
+<figure class="codeblock" data-lang="text"><div class="codeblock__bar"><span class="codeblock__lang">输出</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-text">dd20368 Master own work
+4663a02 Add line 3
+e88d0a2 Base version</code></pre></figure>
+<p>把 <code>4663a02</code> 拣选到 master：</p>
+<figure class="codeblock" data-lang="bash"><div class="codeblock__bar"><span class="codeblock__lang">Shell</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-bash">git switch master
+git cherry<span class="tok-param">-pick</span> 4663a02</code></pre></figure>
+<p>输出结果：</p>
+<figure class="codeblock" data-lang="text"><div class="codeblock__bar"><span class="codeblock__lang">输出</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-text">[master f413d14] Add line 3
+ Date: Wed Dec 2 11:10:00 2026 +0800
+ 1 file changed, 1 insertion(+)</code></pre></figure>
+<p>拣选后 master 上多了一个内容相同、哈希不同的新提交：</p>
+<figure class="codeblock" data-lang="text"><div class="codeblock__bar"><span class="codeblock__lang">输出</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-text">f413d14 Add line 3
+dd20368 Master own work
+4663a02 Add line 3
+e88d0a2 Base version</code></pre></figure>
+<h3 id="sec-11" class="doc-heading">实例：拣选冲突与 --continue</h3>
+<p>如果目标分支已经修改了同一个位置，拣选会冲突：</p>
+<figure class="codeblock" data-lang="text"><div class="codeblock__bar"><span class="codeblock__lang">输出</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-text">Auto-merging code.txt
+CONFLICT (content): Merge conflict in code.txt
+error: could not apply 88f0f13... Add line 4</code></pre></figure>
+<p>此时打开文件手动取舍，然后：</p>
+<figure class="codeblock" data-lang="bash"><div class="codeblock__bar"><span class="codeblock__lang">Shell</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-bash">git add code.txt
+git cherry<span class="tok-param">-pick</span> <span class="tok-param">--continue</span></code></pre></figure>
+<p>输出结果：</p>
+<figure class="codeblock" data-lang="text"><div class="codeblock__bar"><span class="codeblock__lang">输出</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-text">[master 9924308] Add line 4
+ Date: Wed Dec 2 11:25:00 2026 +0800
+ 1 file changed, 1 insertion(+)</code></pre></figure>
+<p>拣选完成；若想放弃本次拣选，执行 <code>git cherry-pick --abort</code> 回到拣选前的状态。</p>
+<h2 id="sec-12" class="doc-heading">五、git bisect：二分定位引入问题的提交</h2>
+<p>历史有几十上百个提交，不知道哪一次改坏了，<code>git bisect</code> 用二分查找把排查次数降到 log₂N 次（官方文档：<a href="https://git-scm.com/docs/git-bisect" target="_blank" rel="noopener">git-bisect</a>）。</p>
+<p>手动流程：</p>
+<figure class="codeblock" data-lang="bash"><div class="codeblock__bar"><span class="codeblock__lang">Shell</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-bash">git bisect start
+git bisect bad                 <span class="tok-comment"># 当前版本有问题</span>
+git bisect good v1.0           <span class="tok-comment"># v1.0 是已知正常的版本</span></code></pre></figure>
+<p>Git 会检出区间中间的提交，并提示还剩多少步：</p>
+<figure class="codeblock" data-lang="text"><div class="codeblock__bar"><span class="codeblock__lang">输出</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-text">Bisecting: 675 revisions left to test after this (roughly 10 steps)</code></pre></figure>
+<p>验证后告诉 Git 结果，循环直到定位：</p>
+<figure class="codeblock" data-lang="bash"><div class="codeblock__bar"><span class="codeblock__lang">Shell</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-bash">git bisect good    <span class="tok-comment"># 这个版本正常，问题在更晚的提交</span>
+git bisect bad     <span class="tok-comment"># 这个版本也有问题，问题在更早的提交</span>
+git bisect skip    <span class="tok-comment"># 这个提交编译不过或无法测试，跳过</span>
+git bisect reset   <span class="tok-comment"># 结束排查，回到原来的分支</span></code></pre></figure>
+<p>自动化：<code>git bisect run</code> 接收一个命令或脚本，用退出码判断结果——0 表示正常，1–127（125 除外）表示有问题，125 表示跳过，其他退出码中止。下面在 8 个提交的演示仓库里定位第一次出现 <code>bad</code> 的提交（已实际运行验证）：</p>
+<figure class="codeblock" data-lang="bash"><div class="codeblock__bar"><span class="codeblock__lang">Shell</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-bash">git bisect start HEAD HEAD~7 --
+git bisect run sh <span class="tok-param">-c</span> <span class="tok-string">'grep -q bad state.txt &amp;&amp; exit 1 || exit 0'</span></code></pre></figure>
+<p>输出结果（节选）：</p>
+<figure class="codeblock" data-lang="text"><div class="codeblock__bar"><span class="codeblock__lang">输出</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-text">Bisecting: 1 revision left to test after this (roughly 1 step)
+[2f2e619] c6 bad
+running 'sh' '-c' 'grep -q bad state.txt &amp;&amp; exit 1 || exit 0'
+Bisecting: 0 revisions left to test after this (roughly 0 steps)
+[313ac80] c5 bad
+313ac80f14ce22eb6588c2655f82dc464c60462a is the first 'bad' commit</code></pre></figure>
+<div class="admonition admonition--tip"><div class="admonition__icon"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3Z"/></svg></div><div class="admonition__body"><p class="admonition__title">提示</p><p><code>git bisect run</code> 里的脚本要可重复执行：编译失败返回 125（跳过），测试失败返回 1，通过返回 0。接进 CI 后，回归一出现就能自动指出“第一个坏提交”。</p></div></div>
+<h2 id="sec-13" class="doc-heading">六、仓库维护：gc、fsck 与对象统计</h2>
+<p>Git 把每次修改保存成对象，日常提交会不断产生松散对象；<code>git gc</code> 负责打包与清理（官方文档：<a href="https://git-scm.com/docs/git-gc" target="_blank" rel="noopener">git-gc</a>）。</p>
+<figure class="codeblock" data-lang="bash"><div class="codeblock__bar"><span class="codeblock__lang">Shell</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-bash">git count<span class="tok-param">-objects</span> <span class="tok-param">-vH</span>    <span class="tok-comment"># 查看对象数量与占用</span>
+git gc                   <span class="tok-comment"># 打包松散对象，清理不可达对象</span>
+git gc <span class="tok-param">--aggressive</span>      <span class="tok-comment"># 更彻底的重打包，耗时明显更长</span>
+git fsck <span class="tok-param">--no-progress</span>   <span class="tok-comment"># 校验对象完整性，无输出表示正常</span></code></pre></figure>
+<p>执行 <code>git gc</code> 前后的对比（已实际运行验证）：</p>
+<figure class="codeblock" data-lang="text"><div class="codeblock__bar"><span class="codeblock__lang">输出</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-text">count: 9
+size: 678 bytes
+in-pack: 0
+packs: 0
+
+count: 0
+size: 0 bytes
+in-pack: 9
+packs: 1
+size-pack: 1.88 KiB</code></pre></figure>
+<p>要点：</p>
+<ul><li><p>松散对象被打进 <code>.git/objects/pack</code> 后，日常操作会更快。<code>gc</code> 默认只清理超过 2 周（<code>gc.pruneExpire</code>）的不可达对象，避免误删刚 reset 掉的提交。</p></li><li><p>怀疑仓库损坏（克隆报错、对象缺失）时先跑 <code>git fsck</code>；加 <code>--lost-found</code> 会把悬空对象写入 <code>.git/lost-found</code> 供抢救。</p></li><li><p>不要手动删除 <code>.git/objects</code> 里的文件。<code>git prune</code> 会永久删除不可达对象，通常交给 <code>gc</code> 自动触发即可，手动执行前务必确认。</p></li></ul>
+<h3 id="sec-14" class="doc-heading">打包发布：git archive</h3>
+<p><code>git archive</code> 直接把某个提交导出成 tar/zip，不经过工作区，适合打包发布（官方文档：<a href="https://git-scm.com/docs/git-archive" target="_blank" rel="noopener">git-archive</a>）：</p>
+<figure class="codeblock" data-lang="bash"><div class="codeblock__bar"><span class="codeblock__lang">Shell</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-bash">git archive <span class="tok-param">--format</span>=zip <span class="tok-param">--prefix</span>=gitdemo/ HEAD <span class="tok-param">-o</span> gitdemo.zip
+git archive <span class="tok-param">--format</span>=tar.gz <span class="tok-param">-o</span> gitdemo.tar.gz v1.0
+git archive HEAD src/ | tar <span class="tok-param">-t</span>        <span class="tok-comment"># 只导出子目录，先列出内容</span></code></pre></figure>
+<ul><li><p>只导出已提交的内容，未跟踪文件与 <code>.gitignore</code> 忽略的产物都不会进包。</p></li><li><p><code>--prefix</code> 给包内文件加一层目录，避免解压后散落一地。</p></li><li><p>在 <code>.gitattributes</code> 里给测试、CI 配置加 <code>export-ignore</code>，<code>git archive</code> 会自动排除它们。</p></li></ul>
+<h2 id="sec-15" class="doc-heading">七、Git 钩子：把检查自动化</h2>
+<p>钩子是放在 <code>.git/hooks</code> 下的可执行脚本，Git 在特定时机调用它们；去掉 <code>.sample</code> 后缀即启用（官方文档：<a href="https://git-scm.com/docs/githooks" target="_blank" rel="noopener">githooks</a>）。常用客户端钩子：</p>
+<div class="table-wrap"><table><caption>常用客户端钩子</caption><thead><tr><th>钩子</th><th>触发时机</th><th>典型用途</th></tr></thead><tbody><tr><td><code>pre-commit</code></td><td>执行 commit 前</td><td>代码格式检查、lint、跑单元测试</td></tr><tr><td><code>commit-msg</code></td><td>拿到提交说明后</td><td>校验提交信息符合规范（如必须带 issue 号）</td></tr><tr><td><code>pre-push</code></td><td>执行 push 前</td><td>跑完整测试，阻止把坏代码推上去</td></tr><tr><td><code>post-commit</code></td><td>提交完成后</td><td>通知、触发本地构建</td></tr></tbody></table></div>
+<p>下面这个 <code>pre-commit</code> 用 <code>git diff --cached --check</code> 拦截行尾空白（已实际运行验证）：</p>
+<figure class="codeblock" data-lang="bash"><div class="codeblock__bar"><span class="codeblock__lang">Shell</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-bash">cat &gt; .git/hooks/pre<span class="tok-param">-commit</span> &lt;&lt;<span class="tok-string">'EOF'</span>
+<span class="tok-comment">#!/bin/sh</span>
+git diff <span class="tok-param">--cached</span> <span class="tok-param">--check</span> || {
+  echo <span class="tok-string">&quot;提交被 pre-commit 拒绝：请先修正空白错误&quot;</span>
+  exit 1
+}
+EOF
+chmod +x .git/hooks/pre<span class="tok-param">-commit</span></code></pre></figure>
+<p>故意提交一行带尾随空格的改动，提交会被拦下：</p>
+<figure class="codeblock" data-lang="text"><div class="codeblock__bar"><span class="codeblock__lang">输出</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-text">f.txt:1: trailing whitespace.
++line one
+提交被 pre-commit 拒绝：请先修正空白错误</code></pre></figure>
+<p>加 <code>--no-verify</code> 可以跳过钩子完成提交——适合临时绕过，不适合当作常规流程。</p>
+<p>钩子默认不随 <code>git clone</code> 分发（<code>.git</code> 目录不参与版本控制）。团队共享钩子时，把脚本放进仓库里的 <code>.githooks</code> 目录，并让每个人执行：</p>
+<figure class="codeblock" data-lang="bash"><div class="codeblock__bar"><span class="codeblock__lang">Shell</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-bash">git config core.hooksPath .githooks</code></pre></figure>
+<div class="admonition admonition--warning"><div class="admonition__icon"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M10.3 4.3 2.6 18a2 2 0 0 0 1.7 3h15.4a2 2 0 0 0 1.7-3L13.7 4.3a2 2 0 0 0-3.4 0Z"/><path d="M12 10v4M12 17h.01"/></svg></div><div class="admonition__body"><p class="admonition__title">注意</p><p><code>--no-verify</code> 能绕过所有客户端钩子，所以钩子只能作为本地防线；编译、测试、签名等关键检查仍要在服务端或 CI 上再跑一遍。服务端的 <code>pre-receive</code> / <code>post-receive</code> 钩子见“Git 服务器搭建”一章。</p></div></div>
+<h2 id="sec-16" class="doc-heading">八、综合示例</h2>
+<p>把本章命令串成一次真实的工作流：</p>
+<figure class="codeblock" data-lang="bash"><div class="codeblock__bar"><span class="codeblock__lang">Shell</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-bash">git add <span class="tok-param">-p</span>                       <span class="tok-comment"># 交互式暂存，只提交第一处修改</span>
+git stash                        <span class="tok-comment"># 临时保存写了一半的另一处改动</span>
+git stash list                   <span class="tok-comment"># 查看贮藏</span>
+git stash pop                     <span class="tok-comment"># 恢复现场继续写</span>
+git rebase main                   <span class="tok-comment"># 提交前把功能分支变基到最新 main</span>
+git rebase <span class="tok-param">-i</span> HEAD~3             <span class="tok-comment"># 合并琐碎提交，保持历史整洁</span>
+git switch main
+git cherry<span class="tok-param">-pick</span> abc123            <span class="tok-comment"># 从别的分支移植一个修复提交</span></code></pre></figure>
+<div class="admonition admonition--tip"><div class="admonition__icon"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3Z"/></svg></div><div class="admonition__body"><p class="admonition__title">提示</p><p>一个实用的原则：<strong>merge 保留真实历史，rebase 创造整洁历史</strong>。个人分支合并前先 rebase，公共分支永远用 merge（或 revert）——两者配合，历史既有可读性又不至于误导。</p></div></div></div><nav class="pager" aria-label="翻页"><a class="pager-link pager-link--prev" href="flow.html"><span class="pager-dir">← 上一章</span><span class="pager-title">Git Flow</span></a><a class="pager-link pager-link--next" href="remote-repo.html"><span class="pager-dir">下一章 →</span><span class="pager-title">Git 远程仓库（Github）</span></a></nav></article><footer class="site-footer"><div class="site-footer__inner"><div class="site-footer__brand"><span class="brand-mark brand-mark--sm"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 7 4 5-4 5M12 17h7"/></svg></span>Tutorials 教程库</div><p class="site-footer__note">内容整理自菜鸟教程 Git 系列教程，以 reStructuredText 编写，静态构建发布。</p><div class="site-footer__links"><a href="../index.html">教程库首页</a><a href="index.html">课程首页</a><a href="github-actions.html">实战应用</a></div></div></footer>
+</main>
+<aside class="toc" aria-label="本页目录"><div class="toc-inner"><p class="toc-title">本页目录</p><nav class="toc-nav"><a class="toc-link toc-link--h2" href="#sec-1">一、交互式暂存（Interactive Staging）</a><a class="toc-link toc-link--h3" href="#sec-2">实例：只暂存第一处修改</a><a class="toc-link toc-link--h2" href="#sec-3">二、Git Stash：临时保存工作进度</a><a class="toc-link toc-link--h3" href="#sec-4">实例：stash 全流程</a><a class="toc-link toc-link--h3" href="#sec-5">实例：stash -u 与 stash branch</a><a class="toc-link toc-link--h2" href="#sec-6">三、Git Rebase：变基</a><a class="toc-link toc-link--h3" href="#sec-7">实例：变基保持线性历史</a><a class="toc-link toc-link--h3" href="#sec-8">实例：用交互式变基合并提交</a><a class="toc-link toc-link--h2" href="#sec-9">四、Git Cherry-Pick：拣选提交</a><a class="toc-link toc-link--h3" href="#sec-10">实例：把 dev 分支上的提交移植到 master</a><a class="toc-link toc-link--h3" href="#sec-11">实例：拣选冲突与 --continue</a><a class="toc-link toc-link--h2" href="#sec-12">五、git bisect：二分定位引入问题的提交</a><a class="toc-link toc-link--h2" href="#sec-13">六、仓库维护：gc、fsck 与对象统计</a><a class="toc-link toc-link--h3" href="#sec-14">打包发布：git archive</a><a class="toc-link toc-link--h2" href="#sec-15">七、Git 钩子：把检查自动化</a><a class="toc-link toc-link--h2" href="#sec-16">八、综合示例</a></nav></div></aside></div>
+<div class="search-modal" id="search-modal" hidden><div class="search-backdrop" data-close-search></div><div class="search-panel" role="dialog" aria-modal="true" aria-label="搜索教程"><div class="search-field"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.4-3.4"/></svg><input id="search-input" type="search" placeholder="搜索命令、概念或章节，例如 print" autocomplete="off" spellcheck="false" aria-label="搜索教程"><kbd>Esc</kbd></div><div class="search-results" id="search-results"><div class="search-empty"><p>输入关键词开始搜索</p><span>试试 “列表” 、 “生成器” 或 “Get-Process”</span></div></div><div class="search-foot"><span><kbd>↑</kbd><kbd>↓</kbd> 选择</span><span><kbd>↵</kbd> 打开</span><span><kbd>Esc</kbd> 关闭</span><span class="search-foot__brand">Tutorials 教程库</span></div></div></div>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

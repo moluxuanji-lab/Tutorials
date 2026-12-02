@@ -56,14 +56,14 @@
       "subtitle": "跨平台构建系统",
       "mark": "CM",
       "tech": "CMake 4.x",
-      "level": "入门 → 工程化",
-      "groups": ["入门", "核心概念", "工程化"],
-      "description": "从第一个 CMakeLists.txt 到多目标、依赖查找、安装导出、预设与测试，用 16 章可运行示例带你系统掌握 Modern CMake。",
+      "level": "入门 → 进阶",
+      "groups": ["入门", "核心概念", "工程化", "进阶"],
+      "description": "从第一个 CMakeLists.txt 到多目标、依赖查找、安装导出、预设与测试，再到包发布与 4.x 策略升级，用 29 章可运行示例带你系统掌握 Modern CMake。",
       "cover": { "from": "#064f8c", "to": "#23d18b" },
       "hero": {
         "title": "从零开始掌握 CMake",
         "accent": "掌握 CMake",
-        "lead": "从基础语法、目标与依赖到安装导出、预设与测试，16 个章节、200+ 段可运行示例，带你系统掌握现代 CMake。",
+        "lead": "从基础语法、目标与依赖到安装导出、预设与测试、包发布与 4.x 迁移，29 个章节、400+ 段可运行示例，带你系统掌握现代 CMake。",
         "codeTitle": "CMakeLists.txt",
         "codeLang": "cmake",
         "code": "cmake_minimum_required(VERSION 3.16)\nproject(demo LANGUAGES CXX)\n\nadd_library(math STATIC src/math.cpp)\ntarget_include_directories(math PUBLIC include)\n\nadd_executable(app src/main.cpp)\ntarget_link_libraries(app PRIVATE math)",
@@ -71,14 +71,31 @@
         "badgeV": "out-of-source",
         "codeFoot": "配置完成"
       }
+    },
+    {
+      "slug": "git",
+      "title": "Git",
+      "subtitle": "分布式版本控制",
+      "mark": "GT",
+      "tech": "Git 2.56",
+      "level": "入门 → 进阶",
+      "groups": ["入门", "核心概念", "常用操作", "进阶", "协作与工具", "实战与测验"],
+      "description": "从安装配置、工作区模型到分支、标签、远程协作与服务器搭建，再到 Git Flow、进阶技巧与 GitHub Actions，用 16 章经过实际运行验证的示例系统掌握 Git。",
+      "cover": { "from": "#f05033", "to": "#fca33d" },
+      "hero": {
+        "title": "从零开始掌握 Git",
+        "accent": "掌握 Git",
+        "lead": "从安装配置、三大区域到分支管理与冲突解决，再到标签、远程协作与 GitHub Actions，16 个章节、150+ 段经过实际运行验证的示例，带你系统掌握 Git。",
+        "codeTitle": "git — Git 2.56",
+        "codeLang": "bash",
+        "code": "# 一个完整的日常提交循环\ngit switch -c feature/login\nvim login.php\ngit add login.php\ngit commit -m \"Implement login\"\n\n# 合回主分支并同步远程\ngit switch main\ngit merge feature/login\ngit push origin main",
+        "badgeK": "提交",
+        "badgeV": "commit",
+        "codeFoot": "版本控制已就绪"
+      }
     }
   ],
   "upcoming": [
-    {
-      "title": "Git 版本控制",
-      "tag": "Git",
-      "desc": "从提交、分支到协作工作流，建立可回滚、可追溯的工程习惯。"
-    },
     {
       "title": "Linux 命令行",
       "tag": "Linux",

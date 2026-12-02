@@ -84,7 +84,29 @@ CMake 安装与导出
 
    CMake 4.5 起，安装脚本执行失败会让 ``cmake --install`` 返回非零退出码，便于 CI 及时发现。
 
-四、完整可构建示例
+四、组件安装与安装时脚本
+------------------------
+
+给安装规则挂 ``COMPONENT``，下游就能按需选择装什么（配合 CPack 组件打包，见 “打包进阶” 一章）：
+
+.. code-block:: cmake
+
+   install(TARGETS demo COMPONENT runtime)
+   install(DIRECTORY include/ DESTINATION include COMPONENT devel)
+   install(FILES README.md DESTINATION share/doc COMPONENT docs)
+
+   # 只装一部分：cmake --install build --component devel
+
+需要安装期执行动作时用 ``install(CODE)`` / ``install(SCRIPT)``，代码在安装时运行：
+
+.. code-block:: cmake
+
+   install(CODE "message(STATUS \"安装完成：${PROJECT_NAME} v${PROJECT_VERSION}\")")
+   install(SCRIPT "${CMAKE_CURRENT_SOURCE_DIR}/cmake/post_install.cmake")
+
+``CODE`` 里的字符串要到 **安装时** 才求值，生成器表达式可在其中使用。
+
+五、完整可构建示例
 ------------------
 
 .. code-block:: cmake
@@ -131,7 +153,7 @@ CMake 安装与导出
    #include <iostream>
    int main() { std::cout << add(6, 7) << std::endl; return 0; }
 
-五、导出目标给其他项目使用
+六、导出目标给其他项目使用
 --------------------------
 
 ``install(EXPORT)`` 会把目标的依赖信息写成一组 ``*.cmake`` 文件，其他项目 ``find_package`` 一下就能用：
@@ -159,7 +181,7 @@ CMake 安装与导出
 
 工业级发布还需要 ``Config.cmake.in``、版本文件和 ``export(PACKAGE)``，可参考 CMake 官方教程 “Installing and Testing” 一章，此处了解机制即可。
 
-六、练习任务
+七、练习任务
 ------------
 
 任务 1：把上一章的 math 库补上安装规则并安装到临时目录

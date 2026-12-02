@@ -133,6 +133,15 @@ CMake 自定义模块与脚本
 
 首次配置需要联网，之后源码缓存在 ``build/_deps``。团队协作建议锁定版本并考虑用 ``FETCHCONTENT_SOURCE_DIR_<名字>`` 指向本地镜像。
 
+.. code-block:: cmake
+
+   # 系统里已装优先：找到 find_package 结果就不下载源码（3.24+）
+   set(FETCHCONTENT_TRY_FIND_PACKAGE_MODE ALWAYS)
+   # 让 find_package(fmt) 直接命中 FetchContent 声明（3.24+）
+   FetchContent_Declare(fmt ... OVERRIDE_FIND_PACKAGE)
+
+``FetchContent`` 与构建期外部工程 ``ExternalProject`` 的取舍、FindPython、pkg-config 桥接等，见 “外部依赖进阶” 一章。
+
 .. warning::
 
    ``FetchContent`` 会让配置阶段变慢且依赖网络。稳定的第三方库优先 ``find_package``，仅 “小而纯源码” 的依赖适合 FetchContent。
