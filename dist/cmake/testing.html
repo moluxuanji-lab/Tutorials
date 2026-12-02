@@ -89,7 +89,7 @@ ctest <span class="tok-param">--test-dir</span> build <span class="tok-param">--
 <figure class="codeblock" data-lang="cmake"><div class="codeblock__bar"><span class="codeblock__lang">CMake</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-cmake"><span class="tok-cmdlet">set</span>(<span class="tok-param">CPACK_PACKAGE_NAME</span> &quot;math-demo&quot;)
 <span class="tok-cmdlet">set</span>(<span class="tok-param">CPACK_PACKAGE_VERSION</span> <span class="tok-var">${PROJECT_VERSION}</span>)
 <span class="tok-cmdlet">set</span>(<span class="tok-param">CPACK_PACKAGE_DESCRIPTION_SUMMARY</span> &quot;CMake 测试与打包示例&quot;)
-<span class="tok-cmdlet">set</span>(<span class="tok-param">CPACK_PACKAGE_VENDOR</span> &quot;Runoob&quot;)
+<span class="tok-cmdlet">set</span>(<span class="tok-param">CPACK_PACKAGE_VENDOR</span> &quot;Demo&quot;)
 
 <span class="tok-cmdlet">include</span>(CPack)</code></pre></figure>
 <p>生成发布包：</p>

@@ -138,7 +138,7 @@ CMake 策略与版本升级
 
    cmake -S . -B build -DCMAKE_POLICY_VERSION_MINIMUM=3.5
 
-任务 3：给引用第三方源码的 ``add_subdirectory`` 包上 ``block(POLICIES)``，内部统一 ``cmake_policy(SET ...)``，验证退出后主工程策略不受影响
+任务 3：给引用第三方源码的 ``add_subdirectory`` 包上 ``block(SCOPE_FOR POLICIES)``，内部统一 ``cmake_policy(SET ...)``，验证退出后主工程策略不受影响
 
 .. code-block:: cmake
 

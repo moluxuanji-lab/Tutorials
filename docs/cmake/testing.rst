@@ -128,7 +128,7 @@ CMake 测试与打包
    set(CPACK_PACKAGE_NAME "math-demo")
    set(CPACK_PACKAGE_VERSION ${PROJECT_VERSION})
    set(CPACK_PACKAGE_DESCRIPTION_SUMMARY "CMake 测试与打包示例")
-   set(CPACK_PACKAGE_VENDOR "Runoob")
+   set(CPACK_PACKAGE_VENDOR "Demo")
 
    include(CPack)
 
