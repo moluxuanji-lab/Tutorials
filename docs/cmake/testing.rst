@@ -16,7 +16,7 @@ CMake 测试与打包
 
    # CMakeLists.txt
    cmake_minimum_required(VERSION 3.16)
-   project(test-demo LANGUAGES CXX)
+   project(test-demo VERSION 1.0.0 LANGUAGES CXX)
 
    enable_testing()          # 或 include(CTest)（还会带上 BUILD_TESTING 选项）
 
@@ -121,9 +121,13 @@ CMake 测试与打包
 四、CPack 打包
 --------------
 
-在 ``CMakeLists.txt`` 末尾追加 CPack 配置，安装规则（``install()``）会自动成为打包内容：
+在第一节的 ``CMakeLists.txt`` 末尾追加安装规则及 CPack 配置。CPack 根据 ``install()`` 规则收集打包内容：
 
 .. code-block:: cmake
+
+   include(GNUInstallDirs)
+   install(TARGETS math ARCHIVE DESTINATION ${CMAKE_INSTALL_LIBDIR})
+   install(DIRECTORY include/ DESTINATION ${CMAKE_INSTALL_INCLUDEDIR})
 
    set(CPACK_PACKAGE_NAME "math-demo")
    set(CPACK_PACKAGE_VERSION ${PROJECT_VERSION})
@@ -132,12 +136,13 @@ CMake 测试与打包
 
    include(CPack)
 
-生成发布包：
+从源码根目录重新配置、构建并打包。``include(CPack)`` 会在构建目录生成 ``CPackConfig.cmake``；``--config`` 指定读取它，``-B`` 只指定打包输出目录：
 
 .. code-block:: bash
 
+   cmake -S . -B build
    cmake --build build
-   cpack -G ZIP -B build/_pack     # Windows 常用 ZIP；Linux 可用 TGZ、DEB、RPM
+   cpack --config build/CPackConfig.cmake -G ZIP -B build/_pack
 
 输出结果类似如下：
 
@@ -195,11 +200,13 @@ CMake 测试与打包
    #include "math/math.h"
    int add(int a, int b) { return a + b; }
 
-执行打包：
+从源码根目录配置、构建并打包：
 
 .. code-block:: bash
 
-   cpack -G ZIP -B build/_pack
+   cmake -S . -B build
+   cmake --build build
+   cpack --config build/CPackConfig.cmake -G ZIP -B build/_pack
 
 六、练习任务
 ------------
@@ -219,11 +226,11 @@ CMake 测试与打包
        TIMEOUT 30
        PASS_REGULAR_EXPRESSION "全部通过")
 
-任务 3：为项目产出 ZIP 包并解包检查目录结构
+任务 3：完成前面的配置和构建后，从源码根目录生成 ZIP，解包检查静态库和头文件
 
 .. code-block:: bash
 
-   cpack -G ZIP -B build/_pack
+   cpack --config build/CPackConfig.cmake -G ZIP -B build/_pack
 
 .. note::
 

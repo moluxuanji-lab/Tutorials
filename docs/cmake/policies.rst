@@ -138,11 +138,13 @@ CMake 策略与版本升级
 
    cmake -S . -B build -DCMAKE_POLICY_VERSION_MINIMUM=3.5
 
-任务 3：给引用第三方源码的 ``add_subdirectory`` 包上 ``block(SCOPE_FOR POLICIES)``，内部统一 ``cmake_policy(SET ...)``，验证退出后主工程策略不受影响
+任务 3：用 CMake 3.25 或更新版本，为第三方子项目尚未设定的 ``CMP0126`` 提供 ``NEW`` 默认值。这里设置的是普通变量 ``CMAKE_POLICY_DEFAULT_CMP0126``，不是用 ``cmake_policy(SET ...)`` 修改父项目策略。用 ``VARIABLES`` 把默认值限制在块内，避免影响后续子项目。
 
 .. code-block:: cmake
 
-   block(SCOPE_FOR POLICIES)
+   block(SCOPE_FOR POLICIES VARIABLES)
        set(CMAKE_POLICY_DEFAULT_CMP0126 NEW)
        add_subdirectory(third_party)
    endblock()
+
+在第三方子项目调用 ``cmake_minimum_required(VERSION 3.16)`` 后，用 ``cmake_policy(GET CMP0126 state)`` 验证 ``state`` 为 ``NEW``。在父项目中比较块前后的变量状态：若进入时变量未定义，退出后仍应未定义。
