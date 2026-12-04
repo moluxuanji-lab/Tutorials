@@ -18,6 +18,8 @@
 <main class="main" id="main">
 <article class="doc"><nav class="breadcrumb" aria-label="面包屑"><a href="../index.html">教程库</a><span>/</span><a href="index.html">GDB 调试</a><span>/</span><span>现场观察</span></nav><h1 class="doc-title">调用栈与变量：同一个停点，怎样查到调用者</h1><p class="doc-lead">用 bt 和 frame 回到上层循环，核对实参、数组下标、局部变量和当前内存。</p><div class="doc-meta"><span>第 04 章</span><span class="doc-meta__dot"></span><span>约 3 分钟</span><span class="doc-meta__dot"></span><span>共 8 章</span></div><div class="doc-body">
 <p>停在 <code>should_keep</code> 只能证明“这次传进来的是 3”。要知道它是数组的第几个元素、到这里前接受了几条，应该读调用者的帧，而不是在当前函数里硬找不属于它的变量。</p>
+<p>本章将学习：</p>
+<ul><li><p>从停下的函数向调用者回溯，选择对应栈帧。</p></li><li><p>区分当前栈帧的参数、局部变量和调用现场。</p></li></ul>
 <h2 id="sec-1" class="doc-heading">从停点向上找证据</h2>
 <p>继续使用第一章的 <code>-g -O0</code> 二进制，在新的会话里运行：</p>
 <figure class="codeblock" data-lang="bash"><div class="codeblock__bar"><span class="codeblock__lang">Shell</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-bash">gdb <span class="tok-param">-q</span> <span class="tok-param">-nx</span> <span class="tok-param">-iex</span> <span class="tok-string">'set auto-load off'</span> <span class="tok-param">-iex</span> <span class="tok-string">'set debuginfod enabled off'</span> ./batch</code></pre></figure>

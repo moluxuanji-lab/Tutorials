@@ -18,6 +18,8 @@
 <main class="main" id="main">
 <article class="doc"><nav class="breadcrumb" aria-label="面包屑"><a href="../index.html">教程库</a><span>/</span><a href="index.html">嵌入式 C</a><span>/</span><span>目标端</span></nav><h1 class="doc-title">独立执行环境、启动与 ELF</h1><p class="doc-lead">从一个不运行的 ELF 核对入口、初始化数据和零初始化数据，理解常见 MCU 启动路径。</p><div class="doc-meta"><span>第 13 章</span><span class="doc-meta__dot"></span><span>约 6 分钟</span><span class="doc-meta__dot"></span><span>共 19 章</span></div><div class="doc-body">
 <p>电脑上的 <code>main</code> 启动前，宿主环境已经做了准备。在裸机上也不能假定复位时 RAM 已经有 C 对象所需的初值。独立（freestanding）实现由自身规定程序入口的名称和类型；C11 仍要求具有静态存储期的对象在程序启动前完成初始化。它没有规定芯片复位入口、段名或拷贝步骤。</p>
+<p>本章将学习：</p>
+<ul><li><p>分清 C 执行环境、芯片复位和工具链启动代码的职责。</p></li><li><p>在电脑上查看 ELF 的节、符号或入口，不把静态检查当成板上执行。</p></li></ul>
 <h2 id="sec-1" class="doc-heading">把语言要求和芯片启动区分开</h2>
 <p>许多带 Flash 与 RAM 的 MCU 把程序代码、常量和初始化值的镜像留在 Flash。复位后，平台启动代码准备栈，在进入应用前按链接器描述准备运行区，例如把 <code>.data</code> 的初值复制到 RAM、把 <code>.bss</code> 清零。零初始化的对象不一定由某段承载；段的用法和启动顺序以目标平台和链接脚本为准。普通 MCU 工程通常已有厂商或 RTOS 的启动文件，不应拿下例去替换。</p>
 <p>区分两个地址：VMA 是运行时地址，LMA 是加载时或初值镜像所在的地址。同一个 <code>.data</code> 段可以有两个不同地址。映射文件和 ELF 提供证据；它们不会替你完成真实设备的初始化。</p>

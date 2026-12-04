@@ -18,6 +18,8 @@
 <main class="main" id="main">
 <article class="doc"><nav class="breadcrumb" aria-label="面包屑"><a href="../index.html">教程库</a><span>/</span><a href="index.html">嵌入式 C</a><span>/</span><span>语言基础</span></nav><h1 class="doc-title">数组、字符串与生命周期</h1><p class="doc-lead">把定长字段转成 C 字符串，区分数组容量、有效长度与缓冲区的存储期。</p><div class="doc-meta"><span>第 06 章</span><span class="doc-meta__dot"></span><span>约 6 分钟</span><span class="doc-meta__dot"></span><span>共 19 章</span></div><div class="doc-body">
 <p>一条采样记录附带两个字符的通道名，输入只有字母 A、B，没有结尾的零。直接交给字符串函数，函数从哪里知道该停？本章用同一个短字段说明：数组容量、有效长度、对象还能用多久，是三个不同的问题。</p>
+<p>本章将学习：</p>
+<ul><li><p>区分数组容量、有效数据长度和字符串终止符。</p></li><li><p>把定长字段安全地放进由调用者提供且容量明确的缓冲区。</p></li></ul>
 <h2 id="sec-1" class="doc-heading">先确定边界，再问能不能当字符串</h2>
 <p>数组的元素连续存放。对当前作用域里的数组对象，<code>sizeof a / sizeof a[0]</code> 得到元素数。作为函数形参的 <code>char a[]</code> 会调整为指针；在函数里对这个形参取 <code>sizeof</code> 得到的是指针大小，不是调用者的数组容量。把长度当作独立参数传入。</p>
 <p>C 字符串一直到第一个 <code>'\0'</code> 为止。数组 <code>char a[] = &quot;AB&quot;</code> 有三个元素；<code>strlen(a)</code> 为 2。单独的两个字符没有终止符，不能按字符串求长。终止符占一个位置，所以两个字符需要至少三个位置才能作为字符串保存。</p>

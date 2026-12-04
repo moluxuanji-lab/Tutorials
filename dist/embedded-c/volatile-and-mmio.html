@@ -18,6 +18,8 @@
 <main class="main" id="main">
 <article class="doc"><nav class="breadcrumb" aria-label="面包屑"><a href="../index.html">教程库</a><span>/</span><a href="index.html">嵌入式 C</a><span>/</span><span>目标端</span></nav><h1 class="doc-title">volatile 与内存映射 I/O</h1><p class="doc-lead">区分 volatile 的访问语义与硬件寄存器的读写规则，用主机模型验证只清一位。</p><div class="doc-meta"><span>第 11 章</span><span class="doc-meta__dot"></span><span>约 8 分钟</span><span class="doc-meta__dot"></span><span>共 19 章</span></div><div class="doc-body">
 <p>第 9 章在普通 RAM 变量上用掩码做读改写。把同一行移到外设状态寄存器上未必对：一次读可能有副作用，写入的 1 也可能是“清除该位”的命令，而不是要保留的新值。先读手册里的寄存器访问类型，再决定怎么读、怎么写。</p>
+<p>本章将学习：</p>
+<ul><li><p>判断 volatile 修饰的是指针本身，还是通过它访问的对象。</p></li><li><p>区分普通内存中的读写示例、硬件寄存器语义和线程同步。</p></li></ul>
 <h2 id="sec-1" class="doc-heading">volatile 修饰谁</h2>
 <p>在 §§5.1.2.3、6.7.3 的 C11 规则下，访问 volatile 对象属于需要保留的可观察行为；什么构成一次访问由实现规定。声明中，从名字向外读：</p>
 <ul><li><p><code>volatile uint32_t *p</code>：<code>p</code> 是普通指针，指向 volatile 限定的 <code>uint32_t</code>。对 <code>*p</code> 的访问才是我们关心的。</p></li><li><p><code>uint32_t *volatile p</code>：<code>p</code> 指针对象本身是 volatile，所指对象没有因此获得该限定。</p></li><li><p><code>const volatile uint32_t *p</code>：不能通过 <code>*p</code> 写入；读取仍有 volatile 语义。适合描述某个只读访问接口，不表示硬件状态不会变化。</p></li></ul>

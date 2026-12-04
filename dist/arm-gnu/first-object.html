@@ -18,6 +18,8 @@
 <main class="main" id="main">
 <article class="doc"><nav class="breadcrumb" aria-label="面包屑"><a href="../index.html">教程库</a><span>/</span><a href="index.html">Arm GNU 工具链</a><span>/</span><span>入门</span></nav><h1 class="doc-title">从 C 源码生成 Cortex-M 目标文件</h1><p class="doc-lead">首个 ARM ELF 目标文件：用工具链和文件属性分别验证目标设置。</p><div class="doc-meta"><span>第 01 章</span><span class="doc-meta__dot"></span><span>约 6 分钟</span><span class="doc-meta__dot"></span><span>共 10 章</span></div><div class="doc-body">
 <p>本章从一个不依赖外设、不链接标准库的函数开始。你的电脑是宿主机（host）， Cortex-M 是生成代码的目标（target）。先确认终端里的编译器和目标三元组， 再查看产物。这个实验不需要开发板，也不会生成可以直接烧写的固件。</p>
+<p>本章将学习：</p>
+<ul><li><p>用 arm-none-eabi-gcc 从 C 生成 Cortex-M 目标文件。</p></li><li><p>用 ELF 头、架构属性、符号和反汇编区分「识别目标」与「能运行固件」。</p></li></ul>
 <h2 id="sec-1" class="doc-heading">确认工具链</h2>
 <p>从 Arm 官方安装指南选择匹配操作系统及宿主处理器的 Arm GNU Toolchain， 此处选择面向嵌入式 32 位 Arm 的 <code>arm-none-eabi</code> 工具链，而非面向 Arm Linux 应用的工具链。Linux 也可使用发行版提供的 <code>gcc-arm-none-eabi</code> 及 <code>binutils-arm-none-eabi</code>。新开终端，先执行：</p>
 <figure class="codeblock" data-lang="bash"><div class="codeblock__bar"><span class="codeblock__lang">Shell</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-bash">arm<span class="tok-param">-none-eabi-gcc</span> <span class="tok-param">--version</span>

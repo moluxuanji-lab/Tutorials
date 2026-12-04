@@ -18,6 +18,8 @@
 <main class="main" id="main">
 <article class="doc"><nav class="breadcrumb" aria-label="面包屑"><a href="../index.html">教程库</a><span>/</span><a href="index.html">Arm GNU 工具链</a><span>/</span><span>构建基础</span></nav><h1 class="doc-title">从 C 到汇编：比较两种优化，而不是猜执行速度</h1><p class="doc-lead">用同一段 C 分别生成预处理文件、汇编和两个 Cortex-M4 目标文件，按函数大小和反汇编比较 -O0 与 -O2。</p><div class="doc-meta"><span>第 03 章</span><span class="doc-meta__dot"></span><span>约 5 分钟</span><span class="doc-meta__dot"></span><span>共 10 章</span></div><div class="doc-body">
 <p>一个窗口宽度由编号的低三位决定。有人说把局部变量删掉能省指令。先不改源码：只改优化级别，把两个产物放到一起比较。我们能测出目标文件中函数占多少字节，却不能据此推断板上快了多少。</p>
+<p>本章将学习：</p>
+<ul><li><p>分别保存预处理、汇编和目标文件，知道每阶段产生什么。</p></li><li><p>比较同一函数在不同优化下的大小及指令，而不是推断板上速度。</p></li></ul>
 <h2 id="sec-1" class="doc-heading">从同一份源码留下三种产物</h2>
 <p>在新的空目录写入 <code>layout.c</code>。取低三位后结果在 0～7 之间，最终宽度在 1～36 之间，例子不依赖有符号溢出或板上外设。</p>
 <figure class="codeblock" data-lang="c"><div class="codeblock__bar"><span class="codeblock__lang">C</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-c"><span class="tok-comment">/* layout.c */</span>

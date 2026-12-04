@@ -18,6 +18,8 @@
 <main class="main" id="main">
 <article class="doc"><nav class="breadcrumb" aria-label="面包屑"><a href="../index.html">教程库</a><span>/</span><a href="index.html">Arm GNU 工具链</a><span>/</span><span>构建基础</span></nav><h1 class="doc-title">两个目标文件怎么接上：声明、符号和重定位</h1><p class="doc-lead">用两个独立翻译单元查出谁引用、谁定义，再做一次部分链接，把“模块接得上”和“有可启动固件”分开验收。</p><div class="doc-meta"><span>第 04 章</span><span class="doc-meta__dot"></span><span>约 7 分钟</span><span class="doc-meta__dot"></span><span>共 10 章</span></div><div class="doc-body">
 <p>报告模块调用了另一个模块的编号函数。每个 <code>.c</code> 都能编译，为什么最终构建有时还提示缺符号？这个实验把“编译器见过声明”“目标文件包含实现”“链接器能把两者接上”拆开观察。只生成中间对象，不构造启动镜像。</p>
+<p>本章将学习：</p>
+<ul><li><p>用符号表分辨哪个对象定义符号、哪个对象引用它。</p></li><li><p>观察部分链接消除了哪些外部引用，还有哪些重定位需要后续完成。</p></li></ul>
 <h2 id="sec-1" class="doc-heading">让编译器检查同一份接口</h2>
 <p>在空目录保存下面三个文件。两个源文件都包含同一个头文件，调用方和实现方因此能在编译时分别按同一个原型检查；链接器一般按符号名匹配，并不会替 C 编译器检查整个函数原型。</p>
 <figure class="codeblock" data-lang="c"><div class="codeblock__bar"><span class="codeblock__lang">C</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-c"><span class="tok-comment">/* labels.h */</span>

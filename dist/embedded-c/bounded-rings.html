@@ -18,6 +18,8 @@
 <main class="main" id="main">
 <article class="doc"><nav class="breadcrumb" aria-label="面包屑"><a href="../index.html">教程库</a><span>/</span><a href="index.html">嵌入式 C</a><span>/</span><span>工程实践</span></nav><h1 class="doc-title">有界内存：用环形队列保存采样</h1><p class="doc-lead">用固定容量 FIFO 管理采样数据，验证满时拒绝、空时不改输出和索引回绕。</p><div class="doc-meta"><span>第 15 章</span><span class="doc-meta__dot"></span><span>约 7 分钟</span><span class="doc-meta__dot"></span><span>共 19 章</span></div><div class="doc-body">
 <p>采样来得快，处理来得慢。与其临时分配更多内存，不如先规定：最多缓存四条，满了就拒绝新样本，不悄悄覆盖已经排队的记录。这是本章的满队列策略；更换策略时也要更换测试。</p>
+<p>本章将学习：</p>
+<ul><li><p>用固定容量数组实现先进先出队列，区分「满」「空」和「回绕」。</p></li><li><p>说明满时拒绝新数据的策略，并验证空队列不会改写调用者的输出。</p></li></ul>
 <h2 id="sec-1" class="doc-heading">记住队首和数量，不用移动数组</h2>
 <p>队列采用先进先出（FIFO）。<code>head</code> 指向下一条要读的记录，<code>count</code> 表示有多少条还没读。初始值都为 0。入队位置是 <code>(head + count) % QUEUE_CAP</code>；出队只在非空时读取 <code>slots[head]</code>，随后前进一格。取余把位置绕回数组开头，空与满则由 <code>count</code> 区分。已有四个位置就能存四条，不必保留一个空槽。</p>
 <p>这个实现要求 <code>0 &lt;= count &lt;= QUEUE_CAP</code>、<code>head &lt; QUEUE_CAP</code>，而且一次只在一个执行上下文里使用。例中容量为 4，索引相加不会溢出；若把同一公式用于非常大的可配置队列，要重新证明上界。每条样本按值保存，不保留调用者的指针。队列对象必须初始化并在使用时存活；出队目标若非空指针，需指向独立的可写样本对象，不和队列重叠。局部队列可能占用栈空间，放到哪里要根据目标内存预算决定，不能只看数组长度。</p>

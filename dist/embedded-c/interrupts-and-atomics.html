@@ -18,6 +18,8 @@
 <main class="main" id="main">
 <article class="doc"><nav class="breadcrumb" aria-label="面包屑"><a href="../index.html">教程库</a><span>/</span><a href="index.html">嵌入式 C</a><span>/</span><span>目标端</span></nav><h1 class="doc-title">中断、并发与原子交接</h1><p class="doc-lead">用 C11 原子操作在两个宿主线程间交接样本，并明确移植至 ISR 时需要重新验证的条件。</p><div class="doc-meta"><span>第 14 章</span><span class="doc-meta__dot"></span><span>约 8 分钟</span><span class="doc-meta__dot"></span><span>共 19 章</span></div><div class="doc-body">
 <p>采样产生后，一边写数据，一边取数据。一个 <code>volatile</code> 标志不能替两边约定谁拥有缓冲区，也不能防止两个 C 线程并发读写普通对象时发生数据竞争。先约定<strong>所有权怎么转移</strong>，再决定同步方法。</p>
+<p>本章将学习：</p>
+<ul><li><p>把数据发布和缓冲区回收看成两次交接。</p></li><li><p>用 C11 线程示例观察原子同步，分清它与具体 MCU 中断约束的区别。</p></li></ul>
 <h2 id="sec-1" class="doc-heading">两次交接，而不只是一面旗</h2>
 <p>本例只允许一个生产者和一个消费者，且只有一个槽。原子状态 <code>full</code> 的 0 代表生产者可以写，1 代表消费者可以读。槽中的数字是普通非原子对象。</p>
 <ul><li><p>生产者先用 acquire 读取 <code>full</code>。看到 0 后写数据，再用 release 把 <code>full</code> 置 1。消费者的 acquire 如果读到这次发布的 1，就能在读数据前取得对应同步。</p></li><li><p>消费者取出数据后，用 release 把 <code>full</code> 置 0。生产者的 acquire 读到这次归还，才可以覆盖前一份数据。这第二次交接保护的是“消费者读完”。</p></li><li><p>看到不属于自己的一侧时返回 false，不访问槽。这样的读/写分工不支持多个生产者或多个消费者，不能只增加线程数来扩容。</p></li></ul>

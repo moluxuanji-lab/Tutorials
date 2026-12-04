@@ -18,6 +18,8 @@
 <main class="main" id="main">
 <article class="doc"><nav class="breadcrumb" aria-label="面包屑"><a href="../index.html">教程库</a><span>/</span><a href="index.html">嵌入式 C</a><span>/</span><span>工程实践</span></nav><h1 class="doc-title">综合项目：定时采样、排队与打包</h1><p class="doc-lead">把计时、有限内存、回调、编解码和错误处理接成一个可重复测试的宿主采样记录器。</p><div class="doc-meta"><span>第 19 章</span><span class="doc-meta__dot"></span><span>约 13 分钟</span><span class="doc-meta__dot"></span><span>共 19 章</span></div><div class="doc-body">
 <p>最后把几章连起来：主循环周期性尝试采样，暂存记录并编码成完整帧；接收方解码再使用。我们先让这条链路完全在主机内可验，不把模拟回调等同于真实传感器或串口驱动。</p>
+<p>本章将学习：</p>
+<ul><li><p>把定时、队列和逐字节编码连成完整的数据路径。</p></li><li><p>从多条输入与故障分支验证记录器，不以一次正常输出代替边界测试。</p></li></ul>
 <h2 id="sec-1" class="doc-heading">先写接收条件和故障策略</h2>
 <ol><li><p>每满 3 tick 尝试采样；从本次尝试时刻重新计时，不为迟到补采。计数是连续递增的 32 位计数，每次比较用的起点和当前时刻来自同一时钟，二者的实际间隔小于整圈。</p></li><li><p>注入一个同步读取回调：返回真必须填写输出，且回调不会保留这个临时输出指针。返回假不产生新记录，也不增加记录序号。已排队的旧记录仍可发送。</p></li><li><p>队列容量 2，满时拒绝新的记录。有效采样都先分配一个序号，所以后续能看到缺号。丢弃次数在 <code>UINT_MAX</code> 饱和，不会被计数回绕伪装成 0。</p></li><li><p>只在一条记录成功编码到输出缓冲区后才出队。这里说的“交付”是到内存缓冲区，并不是线上发送成功。接收方拒绝不完整帧，失败后不采用上一次的数据。全程单执行上下文、无动态分配。</p></li></ol>
 <h2 id="sec-2" class="doc-heading">实验：一条链路的六个验收点</h2>

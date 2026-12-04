@@ -7,6 +7,11 @@
 
 当你还不知道哪一句修改了计数，与其到处打断点，不如观察真正关心的变量。这里观察第一章本地程序中 ``process_batch`` 栈上的计数，**不是**监视 GPIO、映射寄存器或其他进程。继续使用 ``-g -O0`` 生成的 ``batch``，开启一个新 GDB 会话。
 
+本章将学习：
+
+* 用观察点追踪具体对象的写入，再对照触发的位置。
+* 判断作用域和目标支持何时会限制观察点。
+
 .. code-block:: bash
 
    gdb -q -nx -iex 'set auto-load off' -iex 'set debuginfod enabled off' ./batch

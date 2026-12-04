@@ -18,6 +18,8 @@
 <main class="main" id="main">
 <article class="doc"><nav class="breadcrumb" aria-label="面包屑"><a href="../index.html">教程库</a><span>/</span><a href="index.html">嵌入式 C</a><span>/</span><span>入门</span></nav><h1 class="doc-title">整数类型、范围与转换</h1><p class="doc-lead">区分运算和转换的边界，在转换前检查输入范围。</p><div class="doc-meta"><span>第 02 章</span><span class="doc-meta__dot"></span><span>约 4 分钟</span><span class="doc-meta__dot"></span><span>共 19 章</span></div><div class="doc-body">
 <p>在嵌入式项目里，从通信数据或配置文件读出的数值，常常要转换成更窄的类型。 先确定目标范围，再决定接受、拒绝还是截断。强制转换只是请求转换，不是范围检查。</p>
+<p>本章将学习：</p>
+<ul><li><p>根据数值范围选择整数类型，区分整数提升、运算与赋值转换。</p></li><li><p>在缩窄转换前判断输入是否可表示，再用边界值检验。</p></li></ul>
 <h2 id="sec-1" class="doc-heading">认识整数类型</h2>
 <p>不要从类型名推断同样的位宽。例如，C11 不要求所有平台的 <code>int</code> 都是 32 位。 <code>&lt;limits.h&gt;</code> 提供类型的取值范围；<code>sizeof</code> 以 C 的字节计数，而一个字节的 位数由 <code>CHAR_BIT</code> 表示。<code>&lt;stdint.h&gt;</code> 的 <code>uint16_t</code> 表示恰好 16 位且没有 填充位的无符号类型。只有实现提供相应类型时才能使用它；本例要求有该类型以及 <code>UINT16_MAX</code>。如果只要求至少 16 位，可另选 <code>uint_least16_t</code>，不要把它当成 协议字段的精确宽度。</p>
 <h2 id="sec-2" class="doc-heading">运算与转换不是一回事</h2>

@@ -18,6 +18,8 @@
 <main class="main" id="main">
 <article class="doc"><nav class="breadcrumb" aria-label="面包屑"><a href="../index.html">教程库</a><span>/</span><a href="index.html">嵌入式 C</a><span>/</span><span>入门</span></nav><h1 class="doc-title">控制流与函数</h1><p class="doc-lead">用一个有原型的求和函数，读清 for 的执行顺序和返回值边界。</p><div class="doc-meta"><span>第 04 章</span><span class="doc-meta__dot"></span><span>约 3 分钟</span><span class="doc-meta__dot"></span><span>共 19 章</span></div><div class="doc-body">
 <p>把重复的步骤写成循环，把需要复用的逻辑放进函数。先看这段代码的接口： <code>unsigned sum_first(unsigned count);</code> 是带参数类型的函数声明，即函数原型。 调用点可以据此检查参数、知道返回值类型；函数定义给出真正执行的代码。</p>
+<p>本章将学习：</p>
+<ul><li><p>看懂循环如何更新状态，以及分支和返回如何结束当前路径。</p></li><li><p>用边界输入核对短路条件、返回值和函数的职责。</p></li></ul>
 <h2 id="sec-1" class="doc-heading">读懂 for 与 return</h2>
 <p><code>for (unsigned i = 0u; i &lt; count; ++i)</code> 只做一次初始化，每轮进入前检查条件， 执行循环体后才更新 <code>i</code>。这里 <code>i</code> 的作用域包括循环条件、更新部分和 循环体，循环结束后不能再使用这个名字。<code>return total;</code> 结束本次函数调用， 把结果交回调用方。</p>
 <h2 id="sec-2" class="doc-heading">最小实验</h2>

@@ -18,6 +18,8 @@
 <main class="main" id="main">
 <article class="doc"><nav class="breadcrumb" aria-label="面包屑"><a href="../index.html">教程库</a><span>/</span><a href="index.html">Arm GNU 工具链</a><span>/</span><span>构建基础</span></nav><h1 class="doc-title">预处理与头文件依赖：改了配置，为什么没重编？</h1><p class="doc-lead">读预处理结果确认一个配置宏的实际值，再用 GCC 的 .d 文件证明改头文件会触发哪个对象重编。</p><div class="doc-meta"><span>第 02 章</span><span class="doc-meta__dot"></span><span>约 7 分钟</span><span class="doc-meta__dot"></span><span>共 10 章</span></div><div class="doc-body">
 <p>头文件里明明写着每批 8 条，现场的构建命令却传了另一个值，到底按哪个算？与其在工程里猜，不如直接看这个源文件交给编译器的内容。第二个问题是：改了这个头文件，增量构建会不会漏编？</p>
+<p>本章将学习：</p>
+<ul><li><p>确认命令行宏和头文件实际交给编译器的内容。</p></li><li><p>用依赖文件追踪头文件改动是否触发对象重编。</p></li></ul>
 <p>这一章在空目录里做。命令使用 Bash、GNU Make 和第 1 章的 <code>arm-none-eabi-gcc</code>；不需要开发板。</p>
 <h2 id="sec-1" class="doc-heading">准备一个可以被覆盖的配置</h2>
 <p>先创建目录，再按文件名保存下面两个文件。</p>

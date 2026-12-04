@@ -18,6 +18,8 @@
 <main class="main" id="main">
 <article class="doc"><nav class="breadcrumb" aria-label="面包屑"><a href="../index.html">教程库</a><span>/</span><a href="index.html">GDB 调试</a><span>/</span><span>入门</span></nav><h1 class="doc-title">第一次用 GDB：停在函数入口，再读出运行结果</h1><p class="doc-lead">用一个完整的 C11 批次程序走完编译、启动、单步、打印和退出，知道每一步在哪个终端执行。</p><div class="doc-meta"><span>第 01 章</span><span class="doc-meta__dot"></span><span>约 6 分钟</span><span class="doc-meta__dot"></span><span>共 8 章</span></div><div class="doc-body">
 <p>程序打印 <code>accepted=3 total=15</code>。如果你想知道这两个数字从哪些输入来，日志只能告诉你最后发生了什么；调试器还能让你停在计算前后，直接看参数、变量和执行位置。</p>
+<p>本章将学习：</p>
+<ul><li><p>用带符号的 C 程序建立第一个 GDB 会话。</p></li><li><p>从函数停点读取参数，再继续运行到输出。</p></li></ul>
 <p>正文的命令面向 Linux。已用 Debian 13、GCC 14.2.0、GDB 16.3 实测 C 示例、静态符号和分离调试文件；另外用 Windows MinGW GCC 15.1、GDB 16.2 验证了相同例子的本机运行、断点、单步、观察点、调用栈和批处理。Linux 云端禁止进程追踪，不把 Windows 结果当作 Linux 结果；第 7 章的源码路径映射已在 Debian 实测。</p>
 <h2 id="sec-1" class="doc-heading">把版本和配置记下来</h2>
 <p>以下以 Bash 为例。在一个新目录创建 <code>batch.c</code>，后面各章复用它。先确认终端里的编译器和调试器：</p>

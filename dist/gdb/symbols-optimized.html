@@ -18,6 +18,8 @@
 <main class="main" id="main">
 <article class="doc"><nav class="breadcrumb" aria-label="面包屑"><a href="../index.html">教程库</a><span>/</span><a href="index.html">GDB 调试</a><span>/</span><span>工程实践</span></nav><h1 class="doc-title">符号、源码和优化：为什么断点命中后变量仍不可见</h1><p class="doc-lead">比较同一程序的不同构建和分离的调试文件，区分没有源码行、变量被优化和二进制不匹配。</p><div class="doc-meta"><span>第 05 章</span><span class="doc-meta__dot"></span><span>约 4 分钟</span><span class="doc-meta__dot"></span><span>共 8 章</span></div><div class="doc-body">
 <p>“打印变量失败”不是一个单一问题：可能没有调试信息，可能关注的值在这个位置没有可用表示，也可能调试器打开的根本不是运行的那份二进制。Arm GNU 课程检查构建产物；本章只关心 GDB 最终能够看到什么。</p>
+<p>本章将学习：</p>
+<ul><li><p>对照不同优化和调试配置，判断变量为什么不可见。</p></li><li><p>区分可执行文件的运行内容与辅助定位源码的信息。</p></li></ul>
 <h2 id="sec-1" class="doc-heading">比较同一源码的调试构建</h2>
 <p>用第一章的 <code>batch.c</code>，保留原有 <code>batch</code>。以下另建两个不同名字的产物，避免用错。</p>
 <figure class="codeblock" data-lang="bash"><div class="codeblock__bar"><span class="codeblock__lang">Shell</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-bash">gcc <span class="tok-param">-std</span>=c11 <span class="tok-param">-Wall</span> <span class="tok-param">-Wextra</span> <span class="tok-param">-Wpedantic</span> <span class="tok-param">-Werror</span> <span class="tok-param">-g</span> <span class="tok-param">-O0</span> batch.c <span class="tok-param">-o</span> batch<span class="tok-param">-O0</span>

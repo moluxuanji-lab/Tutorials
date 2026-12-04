@@ -18,6 +18,8 @@
 <main class="main" id="main">
 <article class="doc"><nav class="breadcrumb" aria-label="面包屑"><a href="../index.html">教程库</a><span>/</span><a href="index.html">嵌入式 C</a><span>/</span><span>入门</span></nav><h1 class="doc-title">表达式、优先级与短路求值</h1><p class="doc-lead">用短路保护除法，并区分表达式分组与运行时求值顺序。</p><div class="doc-meta"><span>第 03 章</span><span class="doc-meta__dot"></span><span>约 3 分钟</span><span class="doc-meta__dot"></span><span>共 19 章</span></div><div class="doc-body">
 <p>优先级与结合性决定表达式怎样分组，并不一般性地规定先计算哪边。 例如，<code>a + b * c</code> 按 <code>a + (b * c)</code> 分组，这并不保证先读取 <code>a</code>。 同样，函数调用前会完成实参求值，但 C11 不保证多个实参之间是从左到右求值的。</p>
+<p>本章将学习：</p>
+<ul><li><p>区分优先级、结合性和实际的求值顺序。</p></li><li><p>用逻辑与的短路条件保护后面的表达式，并观察右操作数是否执行。</p></li></ul>
 <h2 id="sec-1" class="doc-heading">逻辑与的明确保证</h2>
 <p><code>&amp;&amp;</code> 是有明确规则的情形：先求左操作数。如果左操作数为零，整个结果为 <code>0</code>，右边不求值；否则才求右边，最终结果一律是 <code>int</code> 类型的 <code>0</code> 或 <code>1</code>。这叫短路求值。不要把这一保证套用到按位与 <code>&amp;</code> 或普通算术运算。</p>
 <p>下面的条件按优先级分成 <code>(denominator != 0u) &amp;&amp; ((72u / denominator) &gt; 5u)</code>。 分组来自优先级，非零检查一定先完成、零除数时不做除法，才来自 <code>&amp;&amp;</code> 的 求值规则。如果除法真的以零为除数执行，C11 将其定义为未定义行为； 示例没有执行该操作。</p>

@@ -18,6 +18,8 @@
 <main class="main" id="main">
 <article class="doc"><nav class="breadcrumb" aria-label="面包屑"><a href="../index.html">教程库</a><span>/</span><a href="index.html">Arm GNU 工具链</a><span>/</span><span>验证与交付</span></nav><h1 class="doc-title">用 GNU Make 保存可复现构建</h1><p class="doc-lead">把命令、依赖、链接映射搬进 Makefile，实测增量和重新生成。</p><div class="doc-meta"><span>第 08 章</span><span class="doc-meta__dot"></span><span>约 4 分钟</span><span class="doc-meta__dot"></span><span>共 10 章</span></div><div class="doc-body">
 <p>手动成功一次不代表下一次能复现。下面把前面命令固化到 GNU Make。示例需要 GNU Make 4.3 或以上（分组目标），配方行保留 Tab。</p>
+<p>本章将学习：</p>
+<ul><li><p>用一个 Makefile 保存构建命令及依赖，再生成 ELF、map 和 BIN。</p></li><li><p>观察不改文件时的增量构建，并单独请求重建缺失的 map。</p></li></ul>
 <h2 id="sec-1" class="doc-heading">建立一次链接、两个产物的规则</h2>
 <p>文件 <code>Makefile</code>：</p>
 <figure class="codeblock" data-lang="make"><div class="codeblock__bar"><span class="codeblock__lang">make</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-make">CROSS ?= arm-none-eabi-

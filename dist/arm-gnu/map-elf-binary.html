@@ -18,6 +18,8 @@
 <main class="main" id="main">
 <article class="doc"><nav class="breadcrumb" aria-label="面包屑"><a href="../index.html">教程库</a><span>/</span><a href="index.html">Arm GNU 工具链</a><span>/</span><span>链接与镜像</span></nav><h1 class="doc-title">用 map、ELF 与 BIN 交叉核对容量</h1><p class="doc-lead">用三份产物回答段在哪里、占在哪里、最后有哪些字节被放进镜像。</p><div class="doc-meta"><span>第 07 章</span><span class="doc-meta__dot"></span><span>约 2 分钟</span><span class="doc-meta__dot"></span><span>共 10 章</span></div><div class="doc-body">
 <p>别用 ELF 文件大小估计固件体积。ELF 可以存节表、符号表和调试信息；裸 BIN 只提供数据，没有 ELF 的入口、段表或装载地址元数据，不能凭文件猜从哪烧。</p>
+<p>本章将学习：</p>
+<ul><li><p>对照链接 map、ELF 程序头和节表查找段的来源与地址。</p></li><li><p>解释为什么装载镜像、RAM 占用和 ELF 文件大小是三个数字。</p></li></ul>
 <h2 id="sec-1" class="doc-heading">四步验收</h2>
 <figure class="codeblock" data-lang="bash"><div class="codeblock__bar"><span class="codeblock__lang">Shell</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-bash">grep <span class="tok-param">-E</span> <span class="tok-string">'^\.(vectors|text|data|bss)[[:space:]]'</span> build/demo.map
 arm<span class="tok-param">-none-eabi-readelf</span> <span class="tok-param">-lW</span> build/demo.elf

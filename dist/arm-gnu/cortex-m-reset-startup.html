@@ -18,6 +18,8 @@
 <main class="main" id="main">
 <article class="doc"><nav class="breadcrumb" aria-label="面包屑"><a href="../index.html">教程库</a><span>/</span><a href="index.html">Arm GNU 工具链</a><span>/</span><span>链接与镜像</span></nav><h1 class="doc-title">Cortex-M 从复位到 C：向量、数据复制与清零</h1><p class="doc-lead">用十几条核心指令和两个静态变量观察教学启动流程，验证 ELF 中的证据。</p><div class="doc-meta"><span>第 06 章</span><span class="doc-meta__dot"></span><span>约 5 分钟</span><span class="doc-meta__dot"></span><span>共 10 章</span></div><div class="doc-body">
 <p>链接器能安排地址，但不会替处理器复制变量初值。教学版复位例程把 Flash 中的初值复制到 RAM、清零 BSS，再进入 C。完整设备启动还需要适配真实向量表、时钟、目标芯片及所用语言运行库。</p>
+<p>本章将学习：</p>
+<ul><li><p>从向量表中的两个字读出初始栈指针和复位入口。</p></li><li><p>在反汇编中核对复制初值、清零和调用 C 函数的顺序。</p></li></ul>
 <h2 id="sec-1" class="doc-heading">最小的两个源文件</h2>
 <p>接着在第 5 章的同一个空目录中添加：</p>
 <p>文件 <code>startup.S</code>：</p>

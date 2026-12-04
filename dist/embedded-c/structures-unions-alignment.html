@@ -18,6 +18,8 @@
 <main class="main" id="main">
 <article class="doc"><nav class="breadcrumb" aria-label="面包屑"><a href="../index.html">教程库</a><span>/</span><a href="index.html">嵌入式 C</a><span>/</span><span>数据和模块</span></nav><h1 class="doc-title">结构体、联合体与对齐</h1><p class="doc-lead">用结构体和带标签的联合体表示两种采样记录，再把记录显式编码成三个字节。</p><div class="doc-meta"><span>第 07 章</span><span class="doc-meta__dot"></span><span>约 7 分钟</span><span class="doc-meta__dot"></span><span>共 19 章</span></div><div class="doc-body">
 <p>一条日志有时记毫伏，有时记通道编号。可以让内存中的记录表达两种含义，但写到文件里的记录必须有固定格式；两件事不一定用同一种布局。</p>
+<p>本章将学习：</p>
+<ul><li><p>区分结构体的内存布局和明确约定的文件格式。</p></li><li><p>用标签选择联合体中的成员，把记录逐字节编码。</p></li></ul>
 <h2 id="sec-1" class="doc-heading">内存布局不是文件格式</h2>
 <p><code>struct</code> 的普通成员按声明顺序排列，编译器可按目标平台的对齐要求在成员之间或末尾留填充。<code>sizeof</code> 包含填充，<code>_Alignof(类型)</code> 给出类型的对齐要求，<code>offsetof</code> 能查询普通成员距起点的字节数。两个成员的偏移或总大小，不要凭主机结果推断到 MCU。</p>
 <p><code>union</code> 的成员共享存储，其大小足以容纳最大的成员，还可能包含填充。单看这片内存无法知道它代表哪项数据：在联合体外另存一个标签，写入与读取端都按标签选择成员。不要用联合体读另一个成员来猜协议的字节序。</p>

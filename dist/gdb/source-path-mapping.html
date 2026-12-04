@@ -18,6 +18,8 @@
 <main class="main" id="main">
 <article class="doc"><nav class="breadcrumb" aria-label="面包屑"><a href="../index.html">教程库</a><span>/</span><a href="index.html">GDB 调试</a><span>/</span><span>工程实践</span></nav><h1 class="doc-title">符号有了，源码在哪：把构建路径映射到本机</h1><p class="doc-lead">在本地模拟两台机器的源码路径不同，实测 GDB 从“有行号、无源码”恢复到显示正确源码。</p><div class="doc-meta"><span>第 07 章</span><span class="doc-meta__dot"></span><span>约 5 分钟</span><span class="doc-meta__dot"></span><span>共 8 章</span></div><div class="doc-body">
 <p>同事发来带调试信息的程序，你能看到 <code>main</code> 的行号，却打不开那一行。通常不是再加一次 <code>-g</code> 就好：调试信息里记录的是编译时的路径，而你的源码保存在别处。本章用同一个可执行文件做对照，不启动任何监听服务，也不让 GDB 启动被调试的进程。</p>
+<p>本章将学习：</p>
+<ul><li><p>判断找不到源码是记录的路径不匹配，还是缺少调试符号。</p></li><li><p>用同一程序的两份路径位置验证源码映射，不必连接远程机器。</p></li></ul>
 <h2 id="sec-1" class="doc-heading">一、保留同一份程序，模拟另一台机器的路径</h2>
 <p>在第一章的实验目录里执行。要保证演示时不可见虚拟路径，实际源码与 GDB 的工作目录分开。</p>
 <figure class="codeblock" data-lang="bash"><div class="codeblock__bar"><span class="codeblock__lang">Shell</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-bash">mkdir <span class="tok-param">-p</span> mapped/source mapped/session

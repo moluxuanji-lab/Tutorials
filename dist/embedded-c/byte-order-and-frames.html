@@ -18,6 +18,8 @@
 <main class="main" id="main">
 <article class="doc"><nav class="breadcrumb" aria-label="面包屑"><a href="../index.html">教程库</a><span>/</span><a href="index.html">嵌入式 C</a><span>/</span><span>目标端</span></nav><h1 class="doc-title">字节序与定长帧编解码</h1><p class="doc-lead">用独立的线格式保存采样数据，验证长度、版本和类型，失败时不接收半份数据。</p><div class="doc-meta"><span>第 12 章</span><span class="doc-meta__dot"></span><span>约 12 分钟</span><span class="doc-meta__dot"></span><span>共 19 章</span></div><div class="doc-body">
 <p>第 7 章把带标签的结构体写成 3 字节。本章再补另一端：一个收到字节数组的函数，怎样证明能安全取字段，怎样让调用者区分版本不支持和长度不合适？先约定格式，再写两边代码。</p>
+<p>本章将学习：</p>
+<ul><li><p>按固定偏移和字节序编解码，不直接传输结构体内存。</p></li><li><p>校验长度、字段和值，明确解码失败时保留什么。</p></li></ul>
 <h2 id="sec-1" class="doc-heading">先定义线格式，不传结构体内存</h2>
 <p>本练习使用一个 10 字节固定帧，字段如下。多字节整数一律用大端，即数值最高有效字节在前；这只是这个<strong>自定义格式</strong>的选择，不取决于 CPU 的字节序。</p>
 <ul><li><p>偏移 0：版本，固定 <code>0x01</code>。</p></li><li><p>偏移 1：类型，采样记录固定 <code>0x31</code>。</p></li><li><p>偏移 2–3：负载长度，固定 <code>00 06</code>，不包含 4 字节头。</p></li><li><p>偏移 4–7：无符号 32 位序号。</p></li><li><p>偏移 8–9：无符号 16 位毫伏值。</p></li></ul>

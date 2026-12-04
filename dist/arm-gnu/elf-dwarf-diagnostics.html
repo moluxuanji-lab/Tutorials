@@ -18,6 +18,8 @@
 <main class="main" id="main">
 <article class="doc"><nav class="breadcrumb" aria-label="面包屑"><a href="../index.html">教程库</a><span>/</span><a href="index.html">Arm GNU 工具链</a><span>/</span><span>验证与交付</span></nav><h1 class="doc-title">ELF 排障：符号、反汇编与源码行</h1><p class="doc-lead">给一个目标地址找回源码；区分剥离调试信息和代码内容变化。</p><div class="doc-meta"><span>第 09 章</span><span class="doc-meta__dot"></span><span>约 2 分钟</span><span class="doc-meta__dot"></span><span>共 10 章</span></div><div class="doc-body">
 <p>手上只有一个地址时，先找对构建产物，再谈源码。如果用昨天的 ELF 解今天的地址，有可能得到看起来很可信的错误行。本章只做静态定位，不连接调试器。</p>
+<p>本章将学习：</p>
+<ul><li><p>用符号和地址找到匹配的源码行，再对照反汇编。</p></li><li><p>比较剥离调试信息前后，分清定位信息与实际镜像字节。</p></li></ul>
 <h2 id="sec-1" class="doc-heading">从符号找到一行</h2>
 <figure class="codeblock" data-lang="bash"><div class="codeblock__bar"><span class="codeblock__lang">Shell</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-bash">addr=$(arm<span class="tok-param">-none-eabi-nm</span> <span class="tok-param">-n</span> build/demo.elf |
     awk <span class="tok-string">'$3 == &quot;demo_main&quot; { print &quot;0x&quot; $1 }'</span>)

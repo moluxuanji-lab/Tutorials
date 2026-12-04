@@ -18,6 +18,8 @@
 <main class="main" id="main">
 <article class="doc"><nav class="breadcrumb" aria-label="面包屑"><a href="../index.html">教程库</a><span>/</span><a href="index.html">嵌入式 C</a><span>/</span><span>工程实践</span></nav><h1 class="doc-title">定点量与回绕计时</h1><p class="doc-lead">显式选择单位和舍入规则，并用 32 位 tick 差值处理一次计数器回绕。</p><div class="doc-meta"><span>第 16 章</span><span class="doc-meta__dot"></span><span>约 8 分钟</span><span class="doc-meta__dot"></span><span>共 19 章</span></div><div class="doc-body">
 <p>采样模块要做两件事：把原始读数换算成整数毫伏，再判断一次等待是否超时。两件事都用整数，处理规则却相反：物理量的中间值不能溢出，计时则有意利用计数器的模运算。</p>
+<p>本章将学习：</p>
+<ul><li><p>为定点数明确单位、舍入和可表示范围。</p></li><li><p>用刻度的经过时间判断周期，理解计数器回绕时的适用边界。</p></li></ul>
 <h2 id="sec-1" class="doc-heading">把单位、范围和舍入写进接口</h2>
 <p>这个教学模型约定：12 位读数 0–4095 线性映射到 0–3300 mV，取最接近的整数毫伏。先算 <code>raw * 3300</code>，再做 <code>(乘积 + 2047) / 4095</code>。这里分母 4095 是奇数，余数至少 2048 才需要向上取整，不可能恰好半毫伏。乘法要先提升到足够宽的类型；在本模型里最大中间值 <code>4095 * 3300 + 2047 = 13515547</code>，用 32 位足够。超过 4095 的输入直接拒绝，不把它截断成别的有效样本。真实 ADC 的比例、参考电压和校准方法以器件资料为准，示例不是通用转换公式。</p>
 <h2 id="sec-2" class="doc-heading">用已过的时间比较，不用直接比较两个时刻</h2>

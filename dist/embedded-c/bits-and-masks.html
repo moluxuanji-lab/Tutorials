@@ -18,6 +18,8 @@
 <main class="main" id="main">
 <article class="doc"><nav class="breadcrumb" aria-label="面包屑"><a href="../index.html">教程库</a><span>/</span><a href="index.html">嵌入式 C</a><span>/</span><span>语言基础</span></nav><h1 class="doc-title">位运算：掩码、取位与改位</h1><p class="doc-lead">在一个普通内存值中更新三位字段，校验范围并证明相邻位不变。</p><div class="doc-meta"><span>第 09 章</span><span class="doc-meta__dot"></span><span>约 7 分钟</span><span class="doc-meta__dot"></span><span>共 19 章</span></div><div class="doc-body">
 <p>日志格式给采样档位留了三位（第 4 至第 6 位，最低位算第 0 位）。旧值里其他标志已经有人使用，不能顺手清零。只用 <code>|</code> 写新值又不够：原字段里已有的 1 无法被它清掉。</p>
+<p>本章将学习：</p>
+<ul><li><p>用掩码读取和修改指定字段，而不碰相邻标志位。</p></li><li><p>判断整数提升和位移边界，用输出验证非法参数。</p></li></ul>
 <h2 id="sec-1" class="doc-heading">先在纸上圈出会变的位</h2>
 <p><code>&amp;</code> 只保留双方都为 1 的位；<code>|</code> 合并位；<code>^</code> 标出不同的位；<code>~</code> 先对操作数做整数提升，再对提升后的值逐位取反；结果也是提升后的类型。它们不同于 <code>&amp;&amp;</code>、<code>||</code>、<code>!</code> 这类得到真假值的运算符。掩码 <code>0x07</code> 有连续三个 1，向左移四位得到 <code>0x70</code>，覆盖位 4、5、6。</p>
 <p>读字段时先右移，再与 <code>0x07</code> 相与。写字段分两步：把旧值与掩码的反码相与，清出这三位；把检查过的新值移到位 4，再用或运算放回。用 <code>(旧值 ^ 新值) &amp; ~掩码</code> 可以检查是否误改了字段以外的任何位。</p>
