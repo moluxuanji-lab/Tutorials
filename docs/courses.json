@@ -152,7 +152,37 @@
           "badgeV": "arm-none-eabi",
           "codeFoot": "ARM ELF 可重定位对象"
         }
+      },
+    {
+      "slug": "gdb",
+      "title": "GDB 调试",
+      "subtitle": "从源码断点到可复核的调试记录",
+      "mark": "DBG",
+      "tech": "GDB 16.3 · GCC",
+      "level": "入门 → 工程实践",
+      "groups": [
+        "入门",
+        "现场观察",
+        "工程实践",
+        "综合练习"
+      ],
+      "description": "用同一份本地 C11 程序练习单步、条件断点、观察点、调用栈、优化调试、分离符号、批处理和源码路径映射。",
+      "cover": {
+        "from": "#334155",
+        "to": "#a21caf"
+      },
+      "hero": {
+        "title": "用 GDB 看见程序实际在做什么",
+        "accent": "实际在做什么",
+        "lead": "从本地练习程序起步，分辨源码位置、变量状态和调试证据。覆盖本机动态调试和构建机、调试机之间的源码路径映射。",
+        "codeTitle": "先记录一个数据点",
+        "codeLang": "gdb",
+        "code": "break should_keep if value == 3\nrun\nprint value\nfinish",
+        "badgeK": "验证基准",
+        "badgeV": "GDB 16.3",
+        "codeFoot": "Linux 静态符号，Windows 本机调试"
       }
+    }
   ],
   "upcoming": [
     {
