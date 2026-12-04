@@ -7,11 +7,6 @@
 
 电脑上的 ``main`` 启动前，宿主环境已经做了准备。在裸机上也不能假定复位时 RAM 已经有 C 对象所需的初值。独立（freestanding）实现由自身规定程序入口的名称和类型；C11 仍要求具有静态存储期的对象在程序启动前完成初始化。它没有规定芯片复位入口、段名或拷贝步骤。
 
-本章将学习：
-
-* 分清 C 执行环境、芯片复位和工具链启动代码的职责。
-* 在电脑上查看 ELF 的节、符号或入口，不把静态检查当成板上执行。
-
 把语言要求和芯片启动区分开
 ----------------------------------------------------------------
 
@@ -95,9 +90,7 @@
 
 要看证据细节，可执行 ``objdump -h image.elf`` 并比较 VMA/LMA 两列，或查看 ``image.map`` 中实际选中的输入段。练习：仅在实验脚本中去掉 ``.data`` 的 ``AT > ROM`` 后重新链接，确认 VMA/LMA 检查失败；恢复后应通过。ELF 入口与芯片的硬件复位向量不是一个概念，检查这三项也不等于验证启动成功。
 
-资料及边界
+适用范围
 ----------------------------------------------------------------
 
-- `WG14 C11 草案 N1570 <https://www.open-std.org/jtc1/sc22/wg14/www/docs/n1570.pdf>`_，§4、§5.1.2、§5.1.2.1、§6.7.9 ¶10。
-- `GCC：Standards <https://gcc.gnu.org/onlinedocs/gcc/Standards.html>`_；GNU ld `Entry Point <https://sourceware.org/binutils/docs/ld/Entry-Point.html>`_ 和 `Output Section LMA <https://sourceware.org/binutils/docs/ld/Output-Section-LMA.html>`_。
 - 这里验证的是宿主工具生成的 ELF 和符号布局；真实启动、链接需求、栈、时钟、向量表都需针对目标另验。

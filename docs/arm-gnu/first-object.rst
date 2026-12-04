@@ -1,4 +1,4 @@
-从 C 源码生成 Cortex-M 目标文件
+生成 Cortex-M 目标文件
 ===============================
 
 .. meta::
@@ -9,15 +9,10 @@
 Cortex-M 是生成代码的目标（target）。先确认终端里的编译器和目标三元组，
 再查看产物。这个实验不需要开发板，也不会生成可以直接烧写的固件。
 
-本章将学习：
-
-* 用 arm-none-eabi-gcc 从 C 生成 Cortex-M 目标文件。
-* 用 ELF 头、架构属性、符号和反汇编区分「识别目标」与「能运行固件」。
-
 确认工具链
 ----------
 
-从 Arm 官方安装指南选择匹配操作系统及宿主处理器的 Arm GNU Toolchain，
+从 `Arm 官方安装指南 <https://learn.arm.com/install-guides/gcc/arm-gnu/>`_ 选择匹配操作系统及宿主处理器的 Arm GNU Toolchain，
 此处选择面向嵌入式 32 位 Arm 的 ``arm-none-eabi`` 工具链，而非面向 Arm Linux
 应用的工具链。Linux 也可使用发行版提供的 ``gcc-arm-none-eabi`` 及
 ``binutils-arm-none-eabi``。新开终端，先执行：
@@ -95,12 +90,3 @@ PowerShell 里不要复制 Bash 的行末反斜杠。把编译命令写在同一
 
 验证范围：Debian x86-64 / GNU Arm GCC 14.2.1 / Binutils 2.44，已实际生成并
 检查默认及 ``-O2`` 目标对象。未验证 Windows、链接、执行或实板烧录。
-
-参考资料
---------
-
-* `Arm GNU Toolchain 安装指南 <https://learn.arm.com/install-guides/gcc/arm-gnu/>`_
-* `GCC ARM 选项 <https://gcc.gnu.org/onlinedocs/gcc/ARM-Options.html>`_
-* `GCC C 方言与独立环境选项 <https://gcc.gnu.org/onlinedocs/gcc/C-Dialect-Options.html>`_
-* `GCC 编译阶段与输出 <https://gcc.gnu.org/onlinedocs/gcc/Overall-Options.html>`_
-* `GNU readelf <https://sourceware.org/binutils/docs/binutils/readelf.html>`_、`GNU nm <https://sourceware.org/binutils/docs/binutils/nm.html>`_、`GNU objdump <https://sourceware.org/binutils/docs/binutils/objdump.html>`_

@@ -1,4 +1,4 @@
-链接脚本：把代码和数据放到正确地址
+链接脚本与内存布局
 ================================================================
 
 .. meta::
@@ -6,11 +6,6 @@
    :group: 链接与镜像
 
 前四章只生成了可重定位对象。从本章起，用同一个空目录构建一个最小 ARM ELF。这里的 Flash/RAM 是教学模型，容量和地址不是任何开发板的配置承诺，示例不得直接烧录。
-
-本章将学习：
-
-* 用 MEMORY 和 SECTIONS 描述一个教学用内存布局。
-* 区分运行地址 VMA、装载地址 LMA 和静态栈余量。
 
 先画出两份地址
 ----------------------------------------------------------------
@@ -77,11 +72,3 @@ VMA 是运行时地址，LMA 是装载地址。在本实验中，``.text`` 两�
    arm-none-eabi-objdump -h build/demo.elf
 
 确认 ``.data`` 的 VMA 是 ``0x20000000``，LMA 在 Flash；观察 ``.bss`` 没有 ``CONTENTS`` 标志。不用 ``.bss`` 的 LMA 栏推导镜像字节。练习：解释为什么仅扩大 ELF 文件占用，不一定增加烧录负担。
-
-官方参考
-----------------------------------------------------------------
-
-* `GNU ld：MEMORY <https://sourceware.org/binutils/docs/ld/MEMORY.html>`_
-* `GNU ld：Output Section LMA <https://sourceware.org/binutils/docs/ld/Output-Section-LMA.html>`_
-* `GNU ld：KEEP <https://sourceware.org/binutils/docs/ld/Input-Section-Keep.html>`_
-

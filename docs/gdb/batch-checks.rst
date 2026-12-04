@@ -1,16 +1,11 @@
-批处理：把一次调试变成可复查的记录
+GDB 批处理
 ====================================================================
 
 .. meta::
    :group: 工程实践
    :summary: 把断点动作写入 GDB 命令文件，跑完程序，再用退出码与固定检查点验证结果。
 
-在线下手敲能定位问题；要让同事复现，最好保存“用什么二进制、在哪停、看到什么”。只用本地自编的 ``batch``，不加载来自外部的 GDB 脚本。命令文件和 Shell 脚本一样，应先阅读内容再执行。
-
-本章将学习：
-
-* 把断点动作保存成 GDB 命令文件。
-* 用批处理重放同一次观察，并留下便于核对的输出。
+GDB 可以从命令文件读取断点和打印指令，批量运行同一组检查。记录所用的二进制文件、停点和输出，就能重放调试过程。本章只使用本地自编的 ``batch``，不加载未经检查的外部脚本。
 
 写出断点动作
 ----------------------------------------
@@ -45,9 +40,7 @@
 
 ``-x`` 读取命令文件，``--batch`` 执行完退出，``--return-child-result`` 要求结合被调程序的退出状态判断。管道末尾的 ``tee`` 成功不能掩盖 GDB 出错，所以 Bash 用 ``pipefail``；最后再独立检查五次读数、边界点和正常输出。不要用绝对地址或行号硬匹配日志。
 
-练习与来源
+练习
 ----------------------------------------
 
 把断点换成 ``break add_reading if value == 3``，并把断点动作次数的预期改为 1。它能验证边界路径，但少了其余四条的证据。对功能验收，优先写普通程序测试；调试记录用于解释“不符合时实际走到哪了”。
-
-- `GNU GDB：Mode Options <https://sourceware.org/gdb/current/onlinedocs/gdb.html/Mode-Options.html>`_、`Command Files <https://sourceware.org/gdb/current/onlinedocs/gdb.html/Command-Files.html>`_、`Breakpoint Command Lists <https://sourceware.org/gdb/current/onlinedocs/gdb.html/Break-Commands.html>`_。

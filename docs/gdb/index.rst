@@ -19,7 +19,7 @@ GDB 调试教程
 
 .. note::
 
-   Debian 13 的 GCC 14.2 / GDB 16.3 已验证示例和静态符号；Windows MinGW GCC 15.1 / GDB 16.2 已验证本机动态调试。Linux 云端不允许动态追踪自有程序，不能把 Windows 验证写成 Linux 验证；第 7 章源码路径映射不需要进程追踪，已在 Debian 实测。查命令时可按 ``Ctrl + K`` 搜索，代码块可一键复制。
+   示例构建、静态符号和第 7 章源码路径映射在 Debian 13（GCC 14.2、GDB 16.3）验证；本机动态调试在 Windows（MinGW GCC 15.1、GDB 16.2）验证，未在 Linux 上验证动态追踪。查命令时可按 ``Ctrl + K`` 搜索，代码块可一键复制。
 
 .. toctree::
    :maxdepth: 1

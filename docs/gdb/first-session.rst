@@ -1,16 +1,11 @@
-第一次用 GDB：停在函数入口，再读出运行结果
+GDB 基本使用
 ====================================================================
 
 .. meta::
    :group: 入门
    :summary: 用一个完整的 C11 批次程序走完编译、启动、单步、打印和退出，知道每一步在哪个终端执行。
 
-程序打印 ``accepted=3 total=15``。如果你想知道这两个数字从哪些输入来，日志只能告诉你最后发生了什么；调试器还能让你停在计算前后，直接看参数、变量和执行位置。
-
-本章将学习：
-
-* 用带符号的 C 程序建立第一个 GDB 会话。
-* 从函数停点读取参数，再继续运行到输出。
+GDB 可以暂停程序，查看执行位置、函数参数和变量，再让程序继续执行。本章用一个 C 程序练习这些操作，并核对最后的输出 ``accepted=3 total=15``。
 
 正文的命令面向 Linux。已用 Debian 13、GCC 14.2.0、GDB 16.3 实测 C 示例、静态符号和分离调试文件；另外用 Windows MinGW GCC 15.1、GDB 16.2 验证了相同例子的本机运行、断点、单步、观察点、调用栈和批处理。Linux 云端禁止进程追踪，不把 Windows 结果当作 Linux 结果；第 7 章的源码路径映射已在 Debian 实测。
 
@@ -98,10 +93,7 @@ GNU 的 ``current`` 手册跟随开发版，不是你机器上的版本号。202
 
 ``start`` 从头运行并临时停在 ``main``，这时首行的局部结构体还未初始化。``next`` 执行初始化（包含整个函数调用），到下一源码行；这时再读 ``result``，预期可看到 ``{accepted = 3, total = 15}``。继续后程序打印并正常退出，最后退出调试器。保留操作系统默认的地址随机化不影响本例；不要把绝对地址或 PID 当作验收项。Windows 上可将自己编译的产物命名为 ``batch.exe``；Windows 验证用 ``-x`` 读取 GDB 命令文件，不照搬面向 Linux 的启动选项。
 
-练习与来源
+练习
 ----------------------------------------
 
 把 ``readings`` 中的 1 改成 4，重新编译，再调试一次。说明变化发生在哪一步，验证预期是接受 4 条、总和 19。这个练习的起点是同一源码、同一目录的新二进制，不要把未重编的运行结果归因于 GDB。
-
-- 入门延伸：`菜鸟教程：Linux gdb 命令 <https://www.runoob.com/linux/linux-comm-gdb.html>`_；本课程的程序和步骤为独立示例。
-- 官方依据：`GNU GDB：Starting your Program <https://sourceware.org/gdb/current/onlinedocs/gdb.html/Starting.html>`_、`GNU GDB：Mode Options <https://sourceware.org/gdb/current/onlinedocs/gdb.html/Mode-Options.html>`_、`GNU GDB 下载与当前稳定版 <https://www.sourceware.org/gdb/download/>`_。

@@ -1,4 +1,4 @@
-用 map、ELF 与 BIN 交叉核对容量
+链接映射、ELF 与 BIN
 ================================================================
 
 .. meta::
@@ -7,12 +7,7 @@
 
 别用 ELF 文件大小估计固件体积。ELF 可以存节表、符号表和调试信息；裸 BIN 只提供数据，没有 ELF 的入口、段表或装载地址元数据，不能凭文件猜从哪烧。
 
-本章将学习：
-
-* 对照链接 map、ELF 程序头和节表查找段的来源与地址。
-* 解释为什么装载镜像、RAM 占用和 ELF 文件大小是三个数字。
-
-四步验收
+查看链接与镜像产物
 ----------------------------------------------------------------
 
 .. code-block:: bash
@@ -34,11 +29,3 @@ map 给出段、输入文件和部分装载地址；readelf 的程序头展示 E
 ----------------------------------------------------------------
 
 从 map 和符号表找 seed 的 RAM 地址，用 ``data LMA - BIN 起始 LMA + seed VMA - data VMA`` 算镜像偏移。参考偏移 92，结果是小端的 17。
-
-官方参考
-----------------------------------------------------------------
-
-* `GNU ld：map 和内存用量选项 <https://sourceware.org/binutils/docs/ld/Options.html>`_
-* `GNU objcopy：原始二进制镜像 <https://sourceware.org/binutils/docs/binutils/objcopy.html>`_
-* `GNU readelf <https://sourceware.org/binutils/docs/binutils/readelf.html>`_
-

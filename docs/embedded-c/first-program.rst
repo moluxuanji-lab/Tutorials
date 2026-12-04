@@ -7,11 +7,6 @@
 
 一个 C 文件要经过编译和链接，才能变成电脑能运行的程序。本章用一行输出串起这个过程。
 
-本章将学习：
-
-* 用 GCC 编译并运行一个 C11 程序，读懂入口函数、输出格式和退出状态。
-* 区分宿主执行环境、独立执行环境以及交叉编译。
-
 .. note::
 
    本章在电脑上编译运行，不连接开发板。先确认 ``gcc --version`` 能正常执行。Windows 示例使用能生成 Windows 程序的 GCC（如 MinGW-w64），不是面向单片机的 ``arm-none-eabi-gcc``。
@@ -98,11 +93,3 @@ C 运行时按标准约定调用 ``main``，标准库提供本章用到的 ``pri
 
 验证范围：Debian x86-64 / GCC 14.2.0 上，首例与改值练习均实际编译运行；
 独立环境示例已编译并检查目标文件。未验证 Windows、ARM 或实板。
-
-参考资料
---------
-
-* `菜鸟教程：C 程序结构 <https://www.runoob.com/cprogramming/c-program-structure.html>`_（入门顺序参考，示例重新编写）
-* `WG14 N1570 <https://www.open-std.org/jtc1/sc22/wg14/www/docs/n1570.pdf>`_（第 4 节、5.1.2 节、7.21 节）
-* `GCC C 方言选项 <https://gcc.gnu.org/onlinedocs/gcc/C-Dialect-Options.html>`_
-* `GCC 输出与编译阶段选项 <https://gcc.gnu.org/onlinedocs/gcc/Overall-Options.html>`_

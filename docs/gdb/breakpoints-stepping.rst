@@ -1,4 +1,4 @@
-断点与单步：只停在你要查的那一次
+GDB 断点与单步
 ====================================================================
 
 .. meta::
@@ -6,11 +6,6 @@
    :summary: 分清 next、step、finish、continue，用条件断点验证输入刚等于阈值时的函数返回值。
 
 上章的程序会测试五个读数。假设需求是“等于 3 也接受”，可以让调试器只在读数是 3 的那一轮停下。继续使用本目录的 ``batch.c`` 和 ``-g -O0`` 构建；每个练习重新启动一个 GDB 会话，避免上一轮的断点干扰。
-
-本章将学习：
-
-* 区分步入、步过和结束当前函数的用途。
-* 用临时断点和条件断点，只观察你要查的调用。
 
 先用临时断点看调用边界
 ----------------------------------------
@@ -50,9 +45,7 @@
 
 ``print value`` 得到 3，``finish`` 显示该函数返回 1。``info break`` 列出条件和命中状态。要针对一次运行去除检查，可以按列表中的编号用 ``disable 编号`` 暂时关闭，或用 ``delete 编号`` 删除；这里无需删除也能退出，因为剩余读数没有另一个 3。
 
-练习与来源
+练习
 ----------------------------------------
 
 把条件改为 ``value == 7``，确认这次停在第三个输入，返回仍为 1。进阶：在 ``add_reading`` 处用下一章的栈帧命令确认是哪一次循环调用了它。不要用指令地址或调试器自增的结果编号当作固定输出。
-
-- `GNU GDB：Setting Breakpoints <https://sourceware.org/gdb/current/onlinedocs/gdb.html/Set-Breaks.html>`_、`Break Conditions <https://sourceware.org/gdb/current/onlinedocs/gdb.html/Conditions.html>`_、`Continuing and Stepping <https://sourceware.org/gdb/current/onlinedocs/gdb.html/Continuing-and-Stepping.html>`_。
