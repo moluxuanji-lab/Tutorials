@@ -8,12 +8,12 @@ Home Assistant 部署方式
 选择安装方式
 --------------------------------
 
-按 `Home Assistant 官方安装类型说明 <https://www.home-assistant.io/installation/#about-installation-types>`_ 选择方案。需要 Supervisor 和应用管理时，用 Home Assistant OS，优先按官方说明新建独立虚拟机，不改 fnOS 盘。已维护 Docker 并只需要核心功能时可选 Container，它不带相同的应用管理能力。两条路线不要混用配置目录。
+按 `Home Assistant 官方安装类型说明 <https://www.home-assistant.io/installation/#about-installation-types>`_ 选择方案。需要 Supervisor 和应用管理时，用 Home Assistant OS。在本教程的 Hyper-V 环境，优先按 Home Assistant 官方的 Windows 路线在 Windows 宿主另建一台虚拟机，与 fnOS 并列，不改 fnOS 盘。裸机 fnOS 读者如果已具备可用的虚拟机功能，可对照 `老王杂谈说整理的飞牛虚拟机图文 <https://www.hasscn.top/installations/fnos>`_ 识别虚拟机入口和控制台；这不是 Hyper-V 内的嵌套安装步骤，不机械照搬磁盘格式和网络设置。已维护 Docker 并只需要核心功能时可选 Container，它不带相同的应用管理能力。两条路线不要混用配置目录。
 
 初次访问
 --------------------------------
 
-从安装目标的管理界面确认它已启动并取得地址。若文档或界面显示默认 8123 端口，在 Windows 上可以先检查 TCP 是否可达：
+在所选虚拟机的管理器点「连接」或「控制台」，等 Home Assistant 完成初次启动。找的是这台新虚拟机的 IPv4，不是 fnOS Web 地址；虚拟机运行但没有 IP 时，先核对所连虚拟交换机和网络分配，不要反复安装。若文档或界面显示默认 8123 端口，在 Windows 上可以先检查 TCP 是否可达：
 
 .. code-block:: powershell
 
