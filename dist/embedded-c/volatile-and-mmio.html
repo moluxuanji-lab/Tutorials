@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>volatile 与内存映射 I/O · 嵌入式 C</title>
+<meta name="description" content="区分 volatile 的访问语义与硬件寄存器的读写规则，用主机模型验证只清一位。">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<script>(function(){try{var t=localStorage.getItem("pst-theme");if(!t){t=window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
+</head>
+<body class="page-doc" data-page="volatile-and-mmio" data-base="../">
+<header class="site-header"><div class="header-inner"><button class="icon-btn menu-btn" type="button" aria-label="打开目录" data-menu-toggle><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><a class="brand" href="../index.html" aria-label="Tutorials 教程库 首页"><span class="brand-mark"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 7 4 5-4 5M12 17h7"/></svg></span><span class="brand-text">Tutorials<span class="brand-sub">教程库</span></span><span class="brand-badge">C</span></a><nav class="header-nav"><a href="index.html">课程首页</a><a href="../index.html">全部教程</a><a href="capstone-sample-recorder.html">实战应用</a></nav><div class="header-actions"><button class="search-trigger" type="button" data-open-search><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.4-3.4"/></svg><span class="search-trigger__text">搜索教程</span><kbd class="search-trigger__kbd">Ctrl K</kbd></button><button class="icon-btn theme-btn" type="button" aria-label="切换主题" data-theme-toggle><svg class="icon-sun" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.4M12 19.6V22M2 12h2.4M19.6 12H22M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M19.1 4.9l-1.7 1.7M6.6 17.4l-1.7 1.7"/></svg><svg class="icon-moon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M20.5 14.4A8.6 8.6 0 0 1 9.6 3.5a8.6 8.6 0 1 0 10.9 10.9Z"/></svg></button></div></div><div class="scroll-progress" aria-hidden="true"><span class="scroll-progress__bar"></span></div></header><div class="drawer-backdrop" data-menu-close></div>
+<div class="layout">
+<aside class="sidebar" id="sidebar">
+<div class="sidebar-inner"><div class="side-course"><a class="side-back" href="../index.html">← 全部教程</a><a class="side-course__card" href="index.html"><span class="side-course__mark" style="background:linear-gradient(135deg,#0f766e,#2563eb)">C</span><span class="side-course__meta"><span class="side-course__name">嵌入式 C</span><span class="side-course__desc">19 章 · 入门 → 进阶</span></span></a></div><div class="side-group"><p class="side-label">入门</p><ul class="side-list"><li><a class="side-link" href="first-program.html"><span class="side-num">01</span><span class="side-text">编译并运行第一个 C 程序</span></a></li><li><a class="side-link" href="integer-types.html"><span class="side-num">02</span><span class="side-text">整数类型、范围与转换</span></a></li><li><a class="side-link" href="expressions.html"><span class="side-num">03</span><span class="side-text">表达式、优先级与短路求值</span></a></li><li><a class="side-link" href="control-flow-functions.html"><span class="side-num">04</span><span class="side-text">控制流与函数</span></a></li><li><a class="side-link" href="pointers.html"><span class="side-num">05</span><span class="side-text">指针、空指针与对象生命周期</span></a></li></ul></div><div class="side-group"><p class="side-label">语言基础</p><ul class="side-list"><li><a class="side-link" href="arrays-strings-lifetime.html"><span class="side-num">06</span><span class="side-text">数组、字符串与生命周期</span></a></li><li><a class="side-link" href="bits-and-masks.html"><span class="side-num">09</span><span class="side-text">位运算：掩码、取位与改位</span></a></li></ul></div><div class="side-group"><p class="side-label">数据和模块</p><ul class="side-list"><li><a class="side-link" href="structures-unions-alignment.html"><span class="side-num">07</span><span class="side-text">结构体、联合体与对齐</span></a></li><li><a class="side-link" href="scope-linkage-headers.html"><span class="side-num">08</span><span class="side-text">作用域、链接与头文件</span></a></li><li><a class="side-link" href="preprocessor-and-macros.html"><span class="side-num">10</span><span class="side-text">预处理、条件编译与宏</span></a></li></ul></div><div class="side-group"><p class="side-label">目标端</p><ul class="side-list"><li><a class="side-link is-active" href="volatile-and-mmio.html"><span class="side-num">11</span><span class="side-text">volatile 与内存映射 I/O</span></a></li><li><a class="side-link" href="byte-order-and-frames.html"><span class="side-num">12</span><span class="side-text">字节序与定长帧编解码</span></a></li><li><a class="side-link" href="freestanding-startup-and-elf.html"><span class="side-num">13</span><span class="side-text">独立执行环境、启动与 ELF</span></a></li><li><a class="side-link" href="interrupts-and-atomics.html"><span class="side-num">14</span><span class="side-text">中断、并发与原子交接</span></a></li></ul></div><div class="side-group"><p class="side-label">工程实践</p><ul class="side-list"><li><a class="side-link" href="bounded-rings.html"><span class="side-num">15</span><span class="side-text">有界内存：用环形队列保存采样</span></a></li><li><a class="side-link" href="fixed-point-and-ticks.html"><span class="side-num">16</span><span class="side-text">定点量与回绕计时</span></a></li><li><a class="side-link" href="driver-callback-state-machine.html"><span class="side-num">17</span><span class="side-text">驱动接口：回调、状态机与故障恢复</span></a></li><li><a class="side-link" href="host-tests-and-debugging.html"><span class="side-num">18</span><span class="side-text">宿主测试与源代码故障定位</span></a></li><li><a class="side-link" href="capstone-sample-recorder.html"><span class="side-num">19</span><span class="side-text">综合项目：定时采样、排队与打包</span></a></li></ul></div><div class="side-group"><p class="side-label">其他教程</p><ul class="side-list"><li><a class="side-link" href="../powershell/index.html"><span class="side-num">PS</span><span class="side-text">PowerShell</span></a></li><li><a class="side-link" href="../python/index.html"><span class="side-num">PY</span><span class="side-text">Python</span></a></li><li><a class="side-link" href="../cmake/index.html"><span class="side-num">CM</span><span class="side-text">CMake</span></a></li><li><a class="side-link" href="../git/index.html"><span class="side-num">GT</span><span class="side-text">Git</span></a></li><li><a class="side-link" href="../github/index.html"><span class="side-num">GH</span><span class="side-text">GitHub</span></a></li><li><a class="side-link" href="../arm-gnu/index.html"><span class="side-num">ARM</span><span class="side-text">Arm GNU 工具链</span></a></li><li><a class="side-link" href="../gdb/index.html"><span class="side-num">DBG</span><span class="side-text">GDB 调试</span></a></li></ul></div></div></aside>
+<main class="main" id="main">
+<article class="doc"><nav class="breadcrumb" aria-label="面包屑"><a href="../index.html">教程库</a><span>/</span><a href="index.html">嵌入式 C</a><span>/</span><span>目标端</span></nav><h1 class="doc-title">volatile 与内存映射 I/O</h1><p class="doc-lead">区分 volatile 的访问语义与硬件寄存器的读写规则，用主机模型验证只清一位。</p><div class="doc-meta"><span>第 11 章</span><span class="doc-meta__dot"></span><span>约 8 分钟</span><span class="doc-meta__dot"></span><span>共 19 章</span></div><div class="doc-body">
+<p>第 9 章在普通 RAM 变量上用掩码做读改写。把同一行移到外设状态寄存器上未必对：一次读可能有副作用，写入的 1 也可能是“清除该位”的命令，而不是要保留的新值。先读手册里的寄存器访问类型，再决定怎么读、怎么写。</p>
+<h2 id="sec-1" class="doc-heading">volatile 修饰谁</h2>
+<p>在 §§5.1.2.3、6.7.3 的 C11 规则下，访问 volatile 对象属于需要保留的可观察行为；什么构成一次访问由实现规定。声明中，从名字向外读：</p>
+<ul><li><p><code>volatile uint32_t *p</code>：<code>p</code> 是普通指针，指向 volatile 限定的 <code>uint32_t</code>。对 <code>*p</code> 的访问才是我们关心的。</p></li><li><p><code>uint32_t *volatile p</code>：<code>p</code> 指针对象本身是 volatile，所指对象没有因此获得该限定。</p></li><li><p><code>const volatile uint32_t *p</code>：不能通过 <code>*p</code> 写入；读取仍有 volatile 语义。适合描述某个只读访问接口，不表示硬件状态不会变化。</p></li></ul>
+<p>volatile 不提供互斥、跨线程同步、对普通内存的屏障，也不保证 <code>reg |= mask</code> 原子。寄存器的访问宽度、对齐、保留位，以及内存属性或屏障要求，以芯片手册、体系结构和工具链约定为准。不要用没有核对过的真实地址做这个实验。</p>
+<h2 id="sec-2" class="doc-heading">实验：当写入值不是最终值</h2>
+<p>约定一个模拟状态寄存器，位 0 表示“样本就绪”，位 1 表示“队列曾满”，均为 W1C（写 1 清除，写 0 保持）；其它位当作保留位。生产代码先读一次状态取得快照，再只向写接口传入要清的位。下面模型里，<code>reg_write_w1c</code> 用普通内存的读改写<strong>模拟设备内部行为</strong>，不是实板驱动应向 W1C 地址发出的操作。测试计数的是 accessor 调用，不是处理器总线事务。</p>
+<p>保存为 <code>mmio_demo.c</code>：</p>
+<figure class="codeblock" data-lang="c"><div class="codeblock__bar"><span class="codeblock__lang">C</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-c"><span class="tok-param">#include </span><span class="tok-type">&lt;assert.h&gt;</span>
+<span class="tok-param">#include </span><span class="tok-type">&lt;stdbool.h&gt;</span>
+<span class="tok-param">#include </span><span class="tok-type">&lt;stdint.h&gt;</span>
+<span class="tok-param">#include </span><span class="tok-type">&lt;stdio.h&gt;</span>
+
+<span class="tok-param">#define READY</span> <span class="tok-param">UINT32_C</span>(<span class="tok-num">1</span>)
+<span class="tok-param">#define OVERRUN</span> <span class="tok-param">UINT32_C</span>(<span class="tok-num">2</span>)
+<span class="tok-param">#define STATUS_MASK</span> (<span class="tok-param">READY</span> | <span class="tok-param">OVERRUN</span>)
+
+<span class="tok-keyword">struct</span> fake_status {
+    <span class="tok-keyword">volatile</span> <span class="tok-type">uint32_t</span> state;
+    <span class="tok-keyword">unsigned</span> reads;
+    <span class="tok-keyword">unsigned</span> writes;
+};
+
+<span class="tok-keyword">static</span> <span class="tok-type">uint32_t</span> <span class="tok-cmdlet">reg_read</span>(<span class="tok-keyword">struct</span> fake_status *r)
+{
+    ++r-&gt;reads;
+    <span class="tok-keyword">return</span> r-&gt;state;
+}
+
+<span class="tok-keyword">static</span> <span class="tok-keyword">void</span> <span class="tok-cmdlet">reg_write_w1c</span>(<span class="tok-keyword">struct</span> fake_status *r, <span class="tok-type">uint32_t</span> ones)
+{
+    <span class="tok-cmdlet">assert</span>((ones &amp; (<span class="tok-type">uint32_t</span>)~(<span class="tok-keyword">unsigned</span> <span class="tok-keyword">long</span>)<span class="tok-param">STATUS_MASK</span>) == <span class="tok-num">0</span>);
+    ++r-&gt;writes;
+    r-&gt;state &amp;= (<span class="tok-type">uint32_t</span>)~(<span class="tok-keyword">unsigned</span> <span class="tok-keyword">long</span>)ones;
+}
+
+<span class="tok-keyword">static</span> <span class="tok-keyword">bool</span> <span class="tok-cmdlet">take_ready</span>(<span class="tok-keyword">struct</span> fake_status *r)
+{
+    <span class="tok-keyword">const</span> <span class="tok-type">uint32_t</span> snapshot = <span class="tok-cmdlet">reg_read</span>(r);
+    <span class="tok-keyword">if</span> ((snapshot &amp; <span class="tok-param">READY</span>) == <span class="tok-num">0</span>) {
+        <span class="tok-keyword">return</span> <span class="tok-keyword">false</span>;
+    }
+    <span class="tok-cmdlet">reg_write_w1c</span>(r, <span class="tok-param">READY</span>);
+    <span class="tok-keyword">return</span> <span class="tok-keyword">true</span>;
+}
+
+<span class="tok-keyword">int</span> <span class="tok-cmdlet">main</span>(<span class="tok-keyword">void</span>)
+{
+    <span class="tok-keyword">struct</span> fake_status first = { .state = <span class="tok-param">STATUS_MASK</span> };
+    <span class="tok-keyword">bool</span> ready = <span class="tok-cmdlet">take_ready</span>(&amp;first);
+    <span class="tok-cmdlet">assert</span>(ready &amp;&amp; first.state == <span class="tok-param">OVERRUN</span>);
+    <span class="tok-cmdlet">assert</span>(first.reads == <span class="tok-num">1u</span> &amp;&amp; first.writes == <span class="tok-num">1u</span>);
+    <span class="tok-cmdlet">printf</span>(<span class="tok-string">&quot;direct: state=%lu read=%u write=%u\n&quot;</span>,
+           (<span class="tok-keyword">unsigned</span> <span class="tok-keyword">long</span>)first.state, first.reads, first.writes);
+
+    ready = <span class="tok-cmdlet">take_ready</span>(&amp;first);
+    <span class="tok-cmdlet">assert</span>(!ready &amp;&amp; first.state == <span class="tok-param">OVERRUN</span>);
+    <span class="tok-cmdlet">assert</span>(first.reads == <span class="tok-num">2u</span> &amp;&amp; first.writes == <span class="tok-num">1u</span>);
+    <span class="tok-cmdlet">printf</span>(<span class="tok-string">&quot;no event: read=%u write=%u\n&quot;</span>, first.reads, first.writes);
+
+    <span class="tok-keyword">struct</span> fake_status second = { .state = <span class="tok-param">STATUS_MASK</span> };
+    <span class="tok-comment">/* Anti-example confined to the host model: like status |= READY. */</span>
+    <span class="tok-keyword">const</span> <span class="tok-type">uint32_t</span> wrong_write = <span class="tok-cmdlet">reg_read</span>(&amp;second) | <span class="tok-param">READY</span>;
+    <span class="tok-cmdlet">reg_write_w1c</span>(&amp;second, wrong_write);
+    <span class="tok-cmdlet">assert</span>(second.state == <span class="tok-num">0</span>);
+    <span class="tok-cmdlet">printf</span>(<span class="tok-string">&quot;read-modify-write: state=%lu\n&quot;</span>, (<span class="tok-keyword">unsigned</span> <span class="tok-keyword">long</span>)second.state);
+    <span class="tok-keyword">return</span> <span class="tok-num">0</span>;
+}</code></pre></figure>
+<h2 id="sec-3" class="doc-heading">复现与验收</h2>
+<p>在 Linux shell 中把代码存到专用实验目录，使用下述命令。无需板卡、驱动或管理员权限。</p>
+<figure class="codeblock" data-lang="bash"><div class="codeblock__bar"><span class="codeblock__lang">Shell</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-bash">gcc <span class="tok-param">-std</span>=c11 <span class="tok-param">-O2</span> <span class="tok-param">-Wall</span> <span class="tok-param">-Wextra</span> <span class="tok-param">-Wpedantic</span> <span class="tok-param">-Werror</span> mmio_demo.c <span class="tok-param">-o</span> mmio<span class="tok-param">-demo</span>
+./mmio<span class="tok-param">-demo</span></code></pre></figure>
+<p>下列输出已在 x86-64 Linux、GCC 14.2.0 上逐字核对：</p>
+<figure class="codeblock" data-lang="text"><div class="codeblock__bar"><span class="codeblock__lang">输出</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-text">direct: state=2 read=1 write=1
+no event: read=2 write=1
+read-modify-write: state=0</code></pre></figure>
+<p>紧接着再读时，位 0 已清，不应增加写次数。反例读到两位都是 1，将它们一起写回，演示了位 1 是怎么被误清的。</p>
+<p>练习：在模型中把初值分别设为 0、仅 READY、仅 OVERRUN 和两者同时置位，断言只有 READY 置位时才写，另一位始终不动。若同一个事件位在软件读取后、清除前再次置位，单个粘滞位不保证能表示两次事件。真设备是否丢事件取决于它的锁存规则、FIFO 或计数器，不能从这个模型推断。</p>
+<h2 id="sec-4" class="doc-heading">资料及边界</h2>
+<ul><li><p><a href="https://www.open-std.org/jtc1/sc22/wg14/www/docs/n1570.pdf" target="_blank" rel="noopener">WG14 C11 草案 N1570</a>，§5.1.2.3、§6.7.3。原子和中断边界在后续章节说明。</p></li><li><p><a href="https://gcc.gnu.org/onlinedocs/gcc/Volatiles.html" target="_blank" rel="noopener">GCC：Volatiles</a>，尤其是 volatile 不能排序普通内存访问的说明。</p></li><li><p>本章只验一个有明文约定的模拟寄存器，不宣称已验证 Cortex-M、厂商寄存器、DMA 或中断行为。</p></li></ul></div><nav class="pager" aria-label="翻页"><a class="pager-link pager-link--prev" href="preprocessor-and-macros.html"><span class="pager-dir">← 上一章</span><span class="pager-title">预处理、条件编译与宏</span></a><a class="pager-link pager-link--next" href="byte-order-and-frames.html"><span class="pager-dir">下一章 →</span><span class="pager-title">字节序与定长帧编解码</span></a></nav></article><footer class="site-footer"><div class="site-footer__inner"><div class="site-footer__brand"><span class="brand-mark brand-mark--sm"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 7 4 5-4 5M12 17h7"/></svg></span>Tutorials 教程库</div><p class="site-footer__note">内容整理自菜鸟教程 嵌入式 C 系列教程，以 reStructuredText 编写，静态构建发布。</p><div class="site-footer__links"><a href="../index.html">教程库首页</a><a href="index.html">课程首页</a><a href="capstone-sample-recorder.html">实战应用</a></div></div></footer>
+</main>
+<aside class="toc" aria-label="本页目录"><div class="toc-inner"><p class="toc-title">本页目录</p><nav class="toc-nav"><a class="toc-link toc-link--h2" href="#sec-1">volatile 修饰谁</a><a class="toc-link toc-link--h2" href="#sec-2">实验：当写入值不是最终值</a><a class="toc-link toc-link--h2" href="#sec-3">复现与验收</a><a class="toc-link toc-link--h2" href="#sec-4">资料及边界</a></nav></div></aside></div>
+<div class="search-modal" id="search-modal" hidden><div class="search-backdrop" data-close-search></div><div class="search-panel" role="dialog" aria-modal="true" aria-label="搜索教程"><div class="search-field"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.4-3.4"/></svg><input id="search-input" type="search" placeholder="搜索命令、概念或章节，例如 print" autocomplete="off" spellcheck="false" aria-label="搜索教程"><kbd>Esc</kbd></div><div class="search-results" id="search-results"><div class="search-empty"><p>输入关键词开始搜索</p><span>试试 “列表” 、 “生成器” 或 “Get-Process”</span></div></div><div class="search-foot"><span><kbd>↑</kbd><kbd>↓</kbd> 选择</span><span><kbd>↵</kbd> 打开</span><span><kbd>Esc</kbd> 关闭</span><span class="search-foot__brand">Tutorials 教程库</span></div></div></div>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

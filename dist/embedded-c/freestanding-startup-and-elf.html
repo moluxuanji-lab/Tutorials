@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>独立执行环境、启动与 ELF · 嵌入式 C</title>
+<meta name="description" content="从一个不运行的 ELF 核对入口、初始化数据和零初始化数据，理解常见 MCU 启动路径。">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<script>(function(){try{var t=localStorage.getItem("pst-theme");if(!t){t=window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
+</head>
+<body class="page-doc" data-page="freestanding-startup-and-elf" data-base="../">
+<header class="site-header"><div class="header-inner"><button class="icon-btn menu-btn" type="button" aria-label="打开目录" data-menu-toggle><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><a class="brand" href="../index.html" aria-label="Tutorials 教程库 首页"><span class="brand-mark"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 7 4 5-4 5M12 17h7"/></svg></span><span class="brand-text">Tutorials<span class="brand-sub">教程库</span></span><span class="brand-badge">C</span></a><nav class="header-nav"><a href="index.html">课程首页</a><a href="../index.html">全部教程</a><a href="capstone-sample-recorder.html">实战应用</a></nav><div class="header-actions"><button class="search-trigger" type="button" data-open-search><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.4-3.4"/></svg><span class="search-trigger__text">搜索教程</span><kbd class="search-trigger__kbd">Ctrl K</kbd></button><button class="icon-btn theme-btn" type="button" aria-label="切换主题" data-theme-toggle><svg class="icon-sun" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.4M12 19.6V22M2 12h2.4M19.6 12H22M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M19.1 4.9l-1.7 1.7M6.6 17.4l-1.7 1.7"/></svg><svg class="icon-moon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M20.5 14.4A8.6 8.6 0 0 1 9.6 3.5a8.6 8.6 0 1 0 10.9 10.9Z"/></svg></button></div></div><div class="scroll-progress" aria-hidden="true"><span class="scroll-progress__bar"></span></div></header><div class="drawer-backdrop" data-menu-close></div>
+<div class="layout">
+<aside class="sidebar" id="sidebar">
+<div class="sidebar-inner"><div class="side-course"><a class="side-back" href="../index.html">← 全部教程</a><a class="side-course__card" href="index.html"><span class="side-course__mark" style="background:linear-gradient(135deg,#0f766e,#2563eb)">C</span><span class="side-course__meta"><span class="side-course__name">嵌入式 C</span><span class="side-course__desc">19 章 · 入门 → 进阶</span></span></a></div><div class="side-group"><p class="side-label">入门</p><ul class="side-list"><li><a class="side-link" href="first-program.html"><span class="side-num">01</span><span class="side-text">编译并运行第一个 C 程序</span></a></li><li><a class="side-link" href="integer-types.html"><span class="side-num">02</span><span class="side-text">整数类型、范围与转换</span></a></li><li><a class="side-link" href="expressions.html"><span class="side-num">03</span><span class="side-text">表达式、优先级与短路求值</span></a></li><li><a class="side-link" href="control-flow-functions.html"><span class="side-num">04</span><span class="side-text">控制流与函数</span></a></li><li><a class="side-link" href="pointers.html"><span class="side-num">05</span><span class="side-text">指针、空指针与对象生命周期</span></a></li></ul></div><div class="side-group"><p class="side-label">语言基础</p><ul class="side-list"><li><a class="side-link" href="arrays-strings-lifetime.html"><span class="side-num">06</span><span class="side-text">数组、字符串与生命周期</span></a></li><li><a class="side-link" href="bits-and-masks.html"><span class="side-num">09</span><span class="side-text">位运算：掩码、取位与改位</span></a></li></ul></div><div class="side-group"><p class="side-label">数据和模块</p><ul class="side-list"><li><a class="side-link" href="structures-unions-alignment.html"><span class="side-num">07</span><span class="side-text">结构体、联合体与对齐</span></a></li><li><a class="side-link" href="scope-linkage-headers.html"><span class="side-num">08</span><span class="side-text">作用域、链接与头文件</span></a></li><li><a class="side-link" href="preprocessor-and-macros.html"><span class="side-num">10</span><span class="side-text">预处理、条件编译与宏</span></a></li></ul></div><div class="side-group"><p class="side-label">目标端</p><ul class="side-list"><li><a class="side-link" href="volatile-and-mmio.html"><span class="side-num">11</span><span class="side-text">volatile 与内存映射 I/O</span></a></li><li><a class="side-link" href="byte-order-and-frames.html"><span class="side-num">12</span><span class="side-text">字节序与定长帧编解码</span></a></li><li><a class="side-link is-active" href="freestanding-startup-and-elf.html"><span class="side-num">13</span><span class="side-text">独立执行环境、启动与 ELF</span></a></li><li><a class="side-link" href="interrupts-and-atomics.html"><span class="side-num">14</span><span class="side-text">中断、并发与原子交接</span></a></li></ul></div><div class="side-group"><p class="side-label">工程实践</p><ul class="side-list"><li><a class="side-link" href="bounded-rings.html"><span class="side-num">15</span><span class="side-text">有界内存：用环形队列保存采样</span></a></li><li><a class="side-link" href="fixed-point-and-ticks.html"><span class="side-num">16</span><span class="side-text">定点量与回绕计时</span></a></li><li><a class="side-link" href="driver-callback-state-machine.html"><span class="side-num">17</span><span class="side-text">驱动接口：回调、状态机与故障恢复</span></a></li><li><a class="side-link" href="host-tests-and-debugging.html"><span class="side-num">18</span><span class="side-text">宿主测试与源代码故障定位</span></a></li><li><a class="side-link" href="capstone-sample-recorder.html"><span class="side-num">19</span><span class="side-text">综合项目：定时采样、排队与打包</span></a></li></ul></div><div class="side-group"><p class="side-label">其他教程</p><ul class="side-list"><li><a class="side-link" href="../powershell/index.html"><span class="side-num">PS</span><span class="side-text">PowerShell</span></a></li><li><a class="side-link" href="../python/index.html"><span class="side-num">PY</span><span class="side-text">Python</span></a></li><li><a class="side-link" href="../cmake/index.html"><span class="side-num">CM</span><span class="side-text">CMake</span></a></li><li><a class="side-link" href="../git/index.html"><span class="side-num">GT</span><span class="side-text">Git</span></a></li><li><a class="side-link" href="../github/index.html"><span class="side-num">GH</span><span class="side-text">GitHub</span></a></li><li><a class="side-link" href="../arm-gnu/index.html"><span class="side-num">ARM</span><span class="side-text">Arm GNU 工具链</span></a></li><li><a class="side-link" href="../gdb/index.html"><span class="side-num">DBG</span><span class="side-text">GDB 调试</span></a></li></ul></div></div></aside>
+<main class="main" id="main">
+<article class="doc"><nav class="breadcrumb" aria-label="面包屑"><a href="../index.html">教程库</a><span>/</span><a href="index.html">嵌入式 C</a><span>/</span><span>目标端</span></nav><h1 class="doc-title">独立执行环境、启动与 ELF</h1><p class="doc-lead">从一个不运行的 ELF 核对入口、初始化数据和零初始化数据，理解常见 MCU 启动路径。</p><div class="doc-meta"><span>第 13 章</span><span class="doc-meta__dot"></span><span>约 6 分钟</span><span class="doc-meta__dot"></span><span>共 19 章</span></div><div class="doc-body">
+<p>电脑上的 <code>main</code> 启动前，宿主环境已经做了准备。在裸机上也不能假定复位时 RAM 已经有 C 对象所需的初值。独立（freestanding）实现由自身规定程序入口的名称和类型；C11 仍要求具有静态存储期的对象在程序启动前完成初始化。它没有规定芯片复位入口、段名或拷贝步骤。</p>
+<h2 id="sec-1" class="doc-heading">把语言要求和芯片启动区分开</h2>
+<p>许多带 Flash 与 RAM 的 MCU 把程序代码、常量和初始化值的镜像留在 Flash。复位后，平台启动代码准备栈，在进入应用前按链接器描述准备运行区，例如把 <code>.data</code> 的初值复制到 RAM、把 <code>.bss</code> 清零。零初始化的对象不一定由某段承载；段的用法和启动顺序以目标平台和链接脚本为准。普通 MCU 工程通常已有厂商或 RTOS 的启动文件，不应拿下例去替换。</p>
+<p>区分两个地址：VMA 是运行时地址，LMA 是加载时或初值镜像所在的地址。同一个 <code>.data</code> 段可以有两个不同地址。映射文件和 ELF 提供证据；它们不会替你完成真实设备的初始化。</p>
+<h2 id="sec-2" class="doc-heading">实验：只检查 ELF，不执行</h2>
+<p>使用 GNU GCC 和 binutils 在 x86-64 Linux 上生成示意 ELF。脚本里的 ROM/RAM 地址是虚构的练习参数，不对应设备地址。这个 ELF 没有启动代码、向量表或操作系统启动约定，<strong>不要运行，也不要烧录</strong>。</p>
+<p>保存为 <code>image.c</code>：</p>
+<figure class="codeblock" data-lang="c"><div class="codeblock__bar"><span class="codeblock__lang">C</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-c"><span class="tok-param">#include </span><span class="tok-type">&lt;stdint.h&gt;</span>
+
+<span class="tok-keyword">const</span> <span class="tok-keyword">char</span> board_name[] = <span class="tok-string">&quot;demo&quot;</span>;
+<span class="tok-type">uint32_t</span> reference_mv = <span class="tok-num">3300u</span>;    <span class="tok-comment">/* initialized data */</span>
+<span class="tok-keyword">volatile</span> <span class="tok-type">uint32_t</span> sample_count;  <span class="tok-comment">/* zero-initialized by the C environment */</span>
+
+<span class="tok-keyword">void</span> <span class="tok-cmdlet">image_entry</span>(<span class="tok-keyword">void</span>)
+{
+    sample_count = reference_mv;
+    <span class="tok-keyword">for</span> (;;) { }
+}</code></pre></figure>
+<p>保存为 <code>image.ld</code>：</p>
+<figure class="codeblock" data-lang="text"><div class="codeblock__bar"><span class="codeblock__lang">输出</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-text">ENTRY(image_entry)
+MEMORY
+{
+    ROM (rx) : ORIGIN = 0x10000, LENGTH = 4K
+    RAM (rw) : ORIGIN = 0x20000, LENGTH = 4K
+}
+SECTIONS
+{
+    .text   : { *(.text .text.*) }     &gt; ROM
+    .rodata : { *(.rodata .rodata.*) } &gt; ROM
+    .data   : { *(.data .data.*) }     &gt; RAM AT &gt; ROM
+    .bss (NOLOAD) : { *(.bss .bss.*) *(COMMON) } &gt; RAM
+}</code></pre></figure>
+<h2 id="sec-3" class="doc-heading">复现与验收</h2>
+<p>在两个文件所在的目录执行以下命令。这里的 GCC <code>-ffreestanding</code> 只选择独立环境的语言假设，不生成通用的芯片启动代码，也不代表所有 GCC 生成物都不会引用运行时或库函数。</p>
+<figure class="codeblock" data-lang="bash"><div class="codeblock__bar"><span class="codeblock__lang">Shell</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-bash">(
+   set <span class="tok-param">-eu</span>
+   export LC_ALL=C
+   gcc <span class="tok-param">-std</span>=c11 <span class="tok-param">-Wall</span> <span class="tok-param">-Wextra</span> <span class="tok-param">-Wpedantic</span> <span class="tok-param">-Werror</span> <span class="tok-param">-ffreestanding</span> \
+       <span class="tok-param">-fno-pie</span> <span class="tok-param">-fno-stack-protector</span> <span class="tok-param">-fno-asynchronous-unwind-tables</span> \
+       <span class="tok-param">-c</span> image.c <span class="tok-param">-o</span> image.o
+   ld <span class="tok-param">--build-id</span>=none <span class="tok-param">-T</span> image.ld <span class="tok-param">-Map</span>=image.map <span class="tok-param">-o</span> image.elf image.o
+   readelf <span class="tok-param">-hW</span> image.elf | grep <span class="tok-op">-Eq</span> <span class="tok-string">'Entry point address:[[:space:]]+0x10000$'</span>
+   printf <span class="tok-string">'ELF entry in demo ROM\n'</span>
+   objdump <span class="tok-param">-h</span> image.elf | awk '
+       <span class="tok-var">$2</span> == <span class="tok-string">&quot;.data&quot;</span> {
+           found = 1
+           split_ok = (<span class="tok-var">$4</span> != <span class="tok-var">$5</span>)
+       }
+       END { exit !(found &amp;&amp; split_ok) }'
+   printf <span class="tok-string">'.data has distinct VMA and LMA\n'</span>
+   readelf <span class="tok-param">-SW</span> image.elf | grep <span class="tok-op">-Eq</span> <span class="tok-string">'\.bss[[:space:]]+NOBITS'</span>
+   printf <span class="tok-string">'.bss has no bytes in the ELF file\n'</span>
+)</code></pre></figure>
+<p>下列输出已在 x86-64 Linux、GCC 14.2.0 上逐字核对：</p>
+<figure class="codeblock" data-lang="text"><div class="codeblock__bar"><span class="codeblock__lang">输出</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-text">ELF entry in demo ROM
+.data has distinct VMA and LMA
+.bss has no bytes in the ELF file</code></pre></figure>
+<p>要看证据细节，可执行 <code>objdump -h image.elf</code> 并比较 VMA/LMA 两列，或查看 <code>image.map</code> 中实际选中的输入段。练习：仅在实验脚本中去掉 <code>.data</code> 的 <code>AT &gt; ROM</code> 后重新链接，确认 VMA/LMA 检查失败；恢复后应通过。ELF 入口与芯片的硬件复位向量不是一个概念，检查这三项也不等于验证启动成功。</p>
+<h2 id="sec-4" class="doc-heading">资料及边界</h2>
+<ul><li><p><a href="https://www.open-std.org/jtc1/sc22/wg14/www/docs/n1570.pdf" target="_blank" rel="noopener">WG14 C11 草案 N1570</a>，§4、§5.1.2、§5.1.2.1、§6.7.9 ¶10。</p></li><li><p><a href="https://gcc.gnu.org/onlinedocs/gcc/Standards.html" target="_blank" rel="noopener">GCC：Standards</a>；GNU ld <a href="https://sourceware.org/binutils/docs/ld/Entry-Point.html" target="_blank" rel="noopener">Entry Point</a> 和 <a href="https://sourceware.org/binutils/docs/ld/Output-Section-LMA.html" target="_blank" rel="noopener">Output Section LMA</a>。</p></li><li><p>这里验证的是宿主工具生成的 ELF 和符号布局；真实启动、链接需求、栈、时钟、向量表都需针对目标另验。</p></li></ul></div><nav class="pager" aria-label="翻页"><a class="pager-link pager-link--prev" href="byte-order-and-frames.html"><span class="pager-dir">← 上一章</span><span class="pager-title">字节序与定长帧编解码</span></a><a class="pager-link pager-link--next" href="interrupts-and-atomics.html"><span class="pager-dir">下一章 →</span><span class="pager-title">中断、并发与原子交接</span></a></nav></article><footer class="site-footer"><div class="site-footer__inner"><div class="site-footer__brand"><span class="brand-mark brand-mark--sm"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 7 4 5-4 5M12 17h7"/></svg></span>Tutorials 教程库</div><p class="site-footer__note">内容整理自菜鸟教程 嵌入式 C 系列教程，以 reStructuredText 编写，静态构建发布。</p><div class="site-footer__links"><a href="../index.html">教程库首页</a><a href="index.html">课程首页</a><a href="capstone-sample-recorder.html">实战应用</a></div></div></footer>
+</main>
+<aside class="toc" aria-label="本页目录"><div class="toc-inner"><p class="toc-title">本页目录</p><nav class="toc-nav"><a class="toc-link toc-link--h2" href="#sec-1">把语言要求和芯片启动区分开</a><a class="toc-link toc-link--h2" href="#sec-2">实验：只检查 ELF，不执行</a><a class="toc-link toc-link--h2" href="#sec-3">复现与验收</a><a class="toc-link toc-link--h2" href="#sec-4">资料及边界</a></nav></div></aside></div>
+<div class="search-modal" id="search-modal" hidden><div class="search-backdrop" data-close-search></div><div class="search-panel" role="dialog" aria-modal="true" aria-label="搜索教程"><div class="search-field"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.4-3.4"/></svg><input id="search-input" type="search" placeholder="搜索命令、概念或章节，例如 print" autocomplete="off" spellcheck="false" aria-label="搜索教程"><kbd>Esc</kbd></div><div class="search-results" id="search-results"><div class="search-empty"><p>输入关键词开始搜索</p><span>试试 “列表” 、 “生成器” 或 “Get-Process”</span></div></div><div class="search-foot"><span><kbd>↑</kbd><kbd>↓</kbd> 选择</span><span><kbd>↵</kbd> 打开</span><span><kbd>Esc</kbd> 关闭</span><span class="search-foot__brand">Tutorials 教程库</span></div></div></div>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

@@ -13,9 +13,18 @@
       "mark": "PS",
       "tech": "PowerShell 7.6",
       "level": "入门 → 进阶",
-      "groups": ["入门", "核心概念", "常用操作", "工程化", "进阶"],
+      "groups": [
+        "入门",
+        "核心概念",
+        "常用操作",
+        "工程化",
+        "进阶"
+      ],
       "description": "从对象管道、Cmdlet 到模块化开发、错误处理与远程运维，用 24 章可复制示例带你系统掌握微软的自动化平台。",
-      "cover": { "from": "#2f6bf6", "to": "#06b6d4" },
+      "cover": {
+        "from": "#2f6bf6",
+        "to": "#06b6d4"
+      },
       "hero": {
         "title": "把 PowerShell 真正用起来",
         "accent": "真正用起来",
@@ -35,9 +44,17 @@
       "mark": "PY",
       "tech": "Python 3.13",
       "level": "入门 → 进阶",
-      "groups": ["入门", "核心语法", "进阶", "标准库与实战"],
+      "groups": [
+        "入门",
+        "核心语法",
+        "进阶",
+        "标准库与实战"
+      ],
       "description": "从基础语法、内置数据结构到函数、类、标准库与网络请求，用 44 章可运行示例带你系统掌握 Python 3。",
-      "cover": { "from": "#3776ab", "to": "#ffd43b" },
+      "cover": {
+        "from": "#3776ab",
+        "to": "#ffd43b"
+      },
       "hero": {
         "title": "从零开始掌握 Python",
         "accent": "掌握 Python",
@@ -57,9 +74,17 @@
       "mark": "CM",
       "tech": "CMake 4.x",
       "level": "入门 → 进阶",
-      "groups": ["入门", "核心概念", "工程化", "进阶"],
+      "groups": [
+        "入门",
+        "核心概念",
+        "工程化",
+        "进阶"
+      ],
       "description": "从第一个 CMakeLists.txt 到多目标、依赖查找、安装导出、预设与测试，再到包发布与 4.x 策略升级，用 29 章可运行示例带你系统掌握 Modern CMake。",
-      "cover": { "from": "#064f8c", "to": "#23d18b" },
+      "cover": {
+        "from": "#064f8c",
+        "to": "#23d18b"
+      },
       "hero": {
         "title": "从零开始掌握 CMake",
         "accent": "掌握 CMake",
@@ -79,9 +104,19 @@
       "mark": "GT",
       "tech": "Git 2.56",
       "level": "入门 → 进阶",
-      "groups": ["入门", "核心概念", "常用操作", "进阶", "协作与工具", "实战与测验"],
+      "groups": [
+        "入门",
+        "核心概念",
+        "常用操作",
+        "进阶",
+        "协作与工具",
+        "实战与测验"
+      ],
       "description": "从安装配置、工作区模型到分支、标签、远程协作与服务器搭建，再到 Git Flow、进阶技巧与 GitHub Actions，用 16 章经过实际运行验证的示例系统掌握 Git。",
-      "cover": { "from": "#f05033", "to": "#fca33d" },
+      "cover": {
+        "from": "#f05033",
+        "to": "#fca33d"
+      },
       "hero": {
         "title": "从零开始掌握 Git",
         "accent": "掌握 Git",
@@ -101,10 +136,19 @@
       "mark": "GH",
       "tech": "GitHub · gh 2.105",
       "level": "入门 → 进阶",
-      "groups": ["入门", "日常协作", "内容与自动化", "管理与安全", "实战与测验"],
+      "groups": [
+        "入门",
+        "日常协作",
+        "内容与自动化",
+        "管理与安全",
+        "实战与测验"
+      ],
       "description": "从账号安全、仓库与远程协作，到 Pull Request、Issue、Actions、Pages、Releases、Projects 与安全治理，用 16 章可复制示例系统掌握 GitHub 协作流程。",
       "source": "内容参考 GitHub Docs 与 GitHub CLI 官方文档整理",
-      "cover": { "from": "#24292f", "to": "#2da44e" },
+      "cover": {
+        "from": "#24292f",
+        "to": "#2da44e"
+      },
       "hero": {
         "title": "从零开始掌握 GitHub",
         "accent": "掌握 GitHub",
@@ -115,6 +159,95 @@
         "badgeK": "Pull Request",
         "badgeV": "review & merge",
         "codeFoot": "协作流程已就绪"
+      }
+    },
+    {
+      "slug": "embedded-c",
+      "title": "嵌入式 C",
+      "subtitle": "从 C11 到微控制器",
+      "mark": "C",
+      "tech": "ISO C11 · GCC",
+      "level": "入门 → 进阶",
+      "groups": [
+        "入门",
+        "语言基础",
+        "数据和模块",
+        "目标端",
+        "工程实践"
+      ],
+      "description": "从电脑上的 C 程序出发，学习类型、指针、位操作和多文件构建，逐步过渡到 MCU。",
+      "cover": {
+        "from": "#0f766e",
+        "to": "#2563eb"
+      },
+      "hero": {
+        "title": "从电脑上的 C 程序走向 MCU",
+        "accent": "走向 MCU",
+        "lead": "从第一个 C 程序起步，循序学习类型、表达式、函数、指针和数据组织；区分宿主运行、交叉编译与实板验证。",
+        "codeTitle": "first_program.c",
+        "codeLang": "c",
+        "code": "#include <stdio.h>\n\nint main(void)\n{\n    const int supply_mv = 3300;\n    printf(\"Supply: %d mV\\n\", supply_mv);\n    return 0;\n}",
+        "badgeK": "标准",
+        "badgeV": "C11",
+        "codeFoot": "示例在 Linux GCC 实测"
+      }
+    },
+    {
+      "slug": "arm-gnu",
+      "title": "Arm GNU 工具链",
+      "subtitle": "面向 Cortex-M 的命令行构建",
+      "mark": "ARM",
+      "tech": "GCC · Binutils · GNU Make",
+      "level": "入门 → 进阶",
+      "groups": [
+        "入门",
+        "构建基础"
+      ],
+      "description": "用 arm-none-eabi 工具链检查目标架构、编译中间产物、符号和重定位。",
+      "cover": {
+        "from": "#334155",
+        "to": "#0e7490"
+      },
+      "hero": {
+        "title": "读懂 Cortex-M 的每一步构建",
+        "accent": "每一步构建",
+        "lead": "用可复现的小例子，逐步检查从 C 源码到 ARM 目标文件的各个阶段。",
+        "codeTitle": "检查 Cortex-M 目标文件",
+        "codeLang": "bash",
+        "code": "arm-none-eabi-gcc -mcpu=cortex-m4 -mthumb -c quantize.c\narm-none-eabi-readelf -h quantize.o\narm-none-eabi-readelf -A quantize.o\narm-none-eabi-objdump -dr quantize.o",
+        "badgeK": "目标",
+        "badgeV": "arm-none-eabi",
+        "codeFoot": "ARM ELF 可重定位对象"
+      }
+    },
+    {
+      "slug": "gdb",
+      "title": "GDB 调试",
+      "subtitle": "从源码断点到可复核的调试记录",
+      "mark": "DBG",
+      "tech": "GDB 16.3 · GCC",
+      "level": "入门 → 工程实践",
+      "groups": [
+        "入门",
+        "现场观察",
+        "工程实践",
+        "综合练习"
+      ],
+      "description": "用同一份本地 C11 程序练习单步、条件断点、观察点、调用栈、优化调试、分离符号、批处理和源码路径映射。",
+      "cover": {
+        "from": "#334155",
+        "to": "#a21caf"
+      },
+      "hero": {
+        "title": "用 GDB 看见程序实际在做什么",
+        "accent": "实际在做什么",
+        "lead": "从本地练习程序起步，分辨源码位置、变量状态和调试证据。覆盖本机动态调试和构建机、调试机之间的源码路径映射。",
+        "codeTitle": "先记录一个数据点",
+        "codeLang": "gdb",
+        "code": "break should_keep if value == 3\nrun\nprint value\nfinish",
+        "badgeK": "验证基准",
+        "badgeV": "GDB 16.3",
+        "codeFoot": "Linux 静态符号，Windows 本机调试"
       }
     }
   ],

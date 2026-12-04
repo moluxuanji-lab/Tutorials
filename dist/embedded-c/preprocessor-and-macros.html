@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>预处理、条件编译与宏 · 嵌入式 C</title>
+<meta name="description" content="用 0/1 宏选择日志功能，用类型明确的内联函数计算，验证两种构建以及非法配置。">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<script>(function(){try{var t=localStorage.getItem("pst-theme");if(!t){t=window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
+</head>
+<body class="page-doc" data-page="preprocessor-and-macros" data-base="../">
+<header class="site-header"><div class="header-inner"><button class="icon-btn menu-btn" type="button" aria-label="打开目录" data-menu-toggle><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><a class="brand" href="../index.html" aria-label="Tutorials 教程库 首页"><span class="brand-mark"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 7 4 5-4 5M12 17h7"/></svg></span><span class="brand-text">Tutorials<span class="brand-sub">教程库</span></span><span class="brand-badge">C</span></a><nav class="header-nav"><a href="index.html">课程首页</a><a href="../index.html">全部教程</a><a href="capstone-sample-recorder.html">实战应用</a></nav><div class="header-actions"><button class="search-trigger" type="button" data-open-search><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.4-3.4"/></svg><span class="search-trigger__text">搜索教程</span><kbd class="search-trigger__kbd">Ctrl K</kbd></button><button class="icon-btn theme-btn" type="button" aria-label="切换主题" data-theme-toggle><svg class="icon-sun" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.4M12 19.6V22M2 12h2.4M19.6 12H22M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M19.1 4.9l-1.7 1.7M6.6 17.4l-1.7 1.7"/></svg><svg class="icon-moon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M20.5 14.4A8.6 8.6 0 0 1 9.6 3.5a8.6 8.6 0 1 0 10.9 10.9Z"/></svg></button></div></div><div class="scroll-progress" aria-hidden="true"><span class="scroll-progress__bar"></span></div></header><div class="drawer-backdrop" data-menu-close></div>
+<div class="layout">
+<aside class="sidebar" id="sidebar">
+<div class="sidebar-inner"><div class="side-course"><a class="side-back" href="../index.html">← 全部教程</a><a class="side-course__card" href="index.html"><span class="side-course__mark" style="background:linear-gradient(135deg,#0f766e,#2563eb)">C</span><span class="side-course__meta"><span class="side-course__name">嵌入式 C</span><span class="side-course__desc">19 章 · 入门 → 进阶</span></span></a></div><div class="side-group"><p class="side-label">入门</p><ul class="side-list"><li><a class="side-link" href="first-program.html"><span class="side-num">01</span><span class="side-text">编译并运行第一个 C 程序</span></a></li><li><a class="side-link" href="integer-types.html"><span class="side-num">02</span><span class="side-text">整数类型、范围与转换</span></a></li><li><a class="side-link" href="expressions.html"><span class="side-num">03</span><span class="side-text">表达式、优先级与短路求值</span></a></li><li><a class="side-link" href="control-flow-functions.html"><span class="side-num">04</span><span class="side-text">控制流与函数</span></a></li><li><a class="side-link" href="pointers.html"><span class="side-num">05</span><span class="side-text">指针、空指针与对象生命周期</span></a></li></ul></div><div class="side-group"><p class="side-label">语言基础</p><ul class="side-list"><li><a class="side-link" href="arrays-strings-lifetime.html"><span class="side-num">06</span><span class="side-text">数组、字符串与生命周期</span></a></li><li><a class="side-link" href="bits-and-masks.html"><span class="side-num">09</span><span class="side-text">位运算：掩码、取位与改位</span></a></li></ul></div><div class="side-group"><p class="side-label">数据和模块</p><ul class="side-list"><li><a class="side-link" href="structures-unions-alignment.html"><span class="side-num">07</span><span class="side-text">结构体、联合体与对齐</span></a></li><li><a class="side-link" href="scope-linkage-headers.html"><span class="side-num">08</span><span class="side-text">作用域、链接与头文件</span></a></li><li><a class="side-link is-active" href="preprocessor-and-macros.html"><span class="side-num">10</span><span class="side-text">预处理、条件编译与宏</span></a></li></ul></div><div class="side-group"><p class="side-label">目标端</p><ul class="side-list"><li><a class="side-link" href="volatile-and-mmio.html"><span class="side-num">11</span><span class="side-text">volatile 与内存映射 I/O</span></a></li><li><a class="side-link" href="byte-order-and-frames.html"><span class="side-num">12</span><span class="side-text">字节序与定长帧编解码</span></a></li><li><a class="side-link" href="freestanding-startup-and-elf.html"><span class="side-num">13</span><span class="side-text">独立执行环境、启动与 ELF</span></a></li><li><a class="side-link" href="interrupts-and-atomics.html"><span class="side-num">14</span><span class="side-text">中断、并发与原子交接</span></a></li></ul></div><div class="side-group"><p class="side-label">工程实践</p><ul class="side-list"><li><a class="side-link" href="bounded-rings.html"><span class="side-num">15</span><span class="side-text">有界内存：用环形队列保存采样</span></a></li><li><a class="side-link" href="fixed-point-and-ticks.html"><span class="side-num">16</span><span class="side-text">定点量与回绕计时</span></a></li><li><a class="side-link" href="driver-callback-state-machine.html"><span class="side-num">17</span><span class="side-text">驱动接口：回调、状态机与故障恢复</span></a></li><li><a class="side-link" href="host-tests-and-debugging.html"><span class="side-num">18</span><span class="side-text">宿主测试与源代码故障定位</span></a></li><li><a class="side-link" href="capstone-sample-recorder.html"><span class="side-num">19</span><span class="side-text">综合项目：定时采样、排队与打包</span></a></li></ul></div><div class="side-group"><p class="side-label">其他教程</p><ul class="side-list"><li><a class="side-link" href="../powershell/index.html"><span class="side-num">PS</span><span class="side-text">PowerShell</span></a></li><li><a class="side-link" href="../python/index.html"><span class="side-num">PY</span><span class="side-text">Python</span></a></li><li><a class="side-link" href="../cmake/index.html"><span class="side-num">CM</span><span class="side-text">CMake</span></a></li><li><a class="side-link" href="../git/index.html"><span class="side-num">GT</span><span class="side-text">Git</span></a></li><li><a class="side-link" href="../github/index.html"><span class="side-num">GH</span><span class="side-text">GitHub</span></a></li><li><a class="side-link" href="../arm-gnu/index.html"><span class="side-num">ARM</span><span class="side-text">Arm GNU 工具链</span></a></li><li><a class="side-link" href="../gdb/index.html"><span class="side-num">DBG</span><span class="side-text">GDB 调试</span></a></li></ul></div></div></aside>
+<main class="main" id="main">
+<article class="doc"><nav class="breadcrumb" aria-label="面包屑"><a href="../index.html">教程库</a><span>/</span><a href="index.html">嵌入式 C</a><span>/</span><span>数据和模块</span></nav><h1 class="doc-title">预处理、条件编译与宏</h1><p class="doc-lead">用 0/1 宏选择日志功能，用类型明确的内联函数计算，验证两种构建以及非法配置。</p><div class="doc-meta"><span>第 10 章</span><span class="doc-meta__dot"></span><span>约 5 分钟</span><span class="doc-meta__dot"></span><span>共 19 章</span></div><div class="doc-body">
+<p>同一段采样逻辑需要两个版本：开发构建多输出一条日志，普通构建不输出。开关影响哪些代码被编译；限幅运算只是在运行时把一个值换成另一个值。不必为这两件事都写宏。</p>
+<h2 id="sec-1" class="doc-heading">条件编译选代码，函数处理值</h2>
+<p>预处理以记号为单位展开宏。对象式宏适合提供开关；函数式宏看似函数调用，却会把实参按替换规则放进宏体。给参数和整体加括号能防运算符优先级出错，却不能让被写了两遍的实参只求值一次。如果实参会取出下一条采样，重复求值甚至会多取一条。</p>
+<p><code>#ifdef NAME</code> 问“这个名字是否已定义”；把它定义为 0，答案仍是“是”。约定只取 0/1 的功能开关，要用 <code>#if NAME</code> 检查其值。下面先提供默认值，再检查宏展开后的表达式是否为 0 或 1。每次使用开关宏都加括号，避免宏展开成表达式时改变判定的优先级。也用 GCC 的 <code>-Wundef</code> 协助发现误拼成标识符的值。</p>
+<p>对有类型的计算，普通函数或 <code>static inline</code> 往往更直观。这里不论实际是否内联，作为函数实参的那一次取样都只求值一次。<code>inline</code> 不是让编译器必须把函数体展开的命令。</p>
+<h2 id="sec-2" class="doc-heading">实验：同一份限幅代码构建三次</h2>
+<p>把默认开关留给普通构建；命令行仅覆盖开关值，不复制源文件。可数的 <code>reads</code> 用来证明启用日志没有多读一次样本。</p>
+<p>保存为 <code>config_demo.c</code>：</p>
+<figure class="codeblock" data-lang="c"><div class="codeblock__bar"><span class="codeblock__lang">C</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-c"><span class="tok-param">#include </span><span class="tok-type">&lt;assert.h&gt;</span>
+<span class="tok-param">#include </span><span class="tok-type">&lt;stdio.h&gt;</span>
+
+<span class="tok-param">#ifndef</span> <span class="tok-param">DEMO_TRACE</span>
+<span class="tok-param">#define DEMO_TRACE</span> <span class="tok-num">0</span>
+<span class="tok-param">#endif</span>
+<span class="tok-param">#if</span> (<span class="tok-param">DEMO_TRACE</span>) != <span class="tok-num">0</span> &amp;&amp; (<span class="tok-param">DEMO_TRACE</span>) != <span class="tok-num">1</span>
+<span class="tok-param">#error</span> <span class="tok-string">&quot;DEMO_TRACE must be 0 or 1&quot;</span>
+<span class="tok-param">#endif</span>
+
+<span class="tok-keyword">static</span> <span class="tok-keyword">unsigned</span> <span class="tok-cmdlet">next_sample</span>(<span class="tok-keyword">unsigned</span> *reads)
+{
+    ++*reads;
+    <span class="tok-keyword">return</span> <span class="tok-num">17u</span>;
+}
+
+<span class="tok-keyword">static</span> <span class="tok-keyword">inline</span> <span class="tok-keyword">unsigned</span> <span class="tok-cmdlet">clip_max</span>(<span class="tok-keyword">unsigned</span> value, <span class="tok-keyword">unsigned</span> limit)
+{
+    <span class="tok-keyword">return</span> value &gt; limit ? limit : value;
+}
+
+<span class="tok-keyword">int</span> <span class="tok-cmdlet">main</span>(<span class="tok-keyword">void</span>)
+{
+    <span class="tok-keyword">unsigned</span> reads = <span class="tok-num">0</span>;
+    <span class="tok-keyword">unsigned</span> limited = <span class="tok-cmdlet">clip_max</span>(<span class="tok-cmdlet">next_sample</span>(&amp;reads), <span class="tok-num">10u</span>);
+<span class="tok-param">#if</span> (<span class="tok-param">DEMO_TRACE</span>)
+    <span class="tok-cmdlet">puts</span>(<span class="tok-string">&quot;trace: sample complete&quot;</span>);
+<span class="tok-param">#endif</span>
+    <span class="tok-cmdlet">assert</span>(limited == <span class="tok-num">10u</span> &amp;&amp; reads == <span class="tok-num">1u</span>);
+    <span class="tok-cmdlet">printf</span>(<span class="tok-string">&quot;limited=%u reads=%u\n&quot;</span>, limited, reads);
+    <span class="tok-keyword">return</span> <span class="tok-num">0</span>;
+}</code></pre></figure>
+<h2 id="sec-3" class="doc-heading">复现与验收</h2>
+<p>在这几个文件所在的目录执行（Linux shell）：</p>
+<figure class="codeblock" data-lang="bash"><div class="codeblock__bar"><span class="codeblock__lang">Shell</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-bash">gcc <span class="tok-param">-std</span>=c11 <span class="tok-param">-Wall</span> <span class="tok-param">-Wextra</span> <span class="tok-param">-Wpedantic</span> <span class="tok-param">-Werror</span> <span class="tok-param">-Wundef</span> config_demo.c <span class="tok-param">-o</span> quiet
+./quiet
+gcc <span class="tok-param">-std</span>=c11 <span class="tok-param">-Wall</span> <span class="tok-param">-Wextra</span> <span class="tok-param">-Wpedantic</span> <span class="tok-param">-Werror</span> <span class="tok-param">-Wundef</span> <span class="tok-param">-DDEMO_TRACE</span>=1 config_demo.c <span class="tok-param">-o</span> verbose
+./verbose
+<span class="tok-keyword">if</span> gcc <span class="tok-param">-std</span>=c11 <span class="tok-param">-Wundef</span> <span class="tok-param">-Werror</span> <span class="tok-param">-DDEMO_TRACE</span>=2 <span class="tok-param">-c</span> config_demo.c <span class="tok-param">-o</span> bad.o 2&gt;bad.log; <span class="tok-keyword">then</span>
+    echo <span class="tok-string">'unexpected: accepted 2'</span>; exit 1
+<span class="tok-keyword">else</span>
+    grep <span class="tok-param">-Fq</span> <span class="tok-string">'DEMO_TRACE must be 0 or 1'</span> bad.log &amp;&amp; echo <span class="tok-string">'2: rejected'</span>
+<span class="tok-keyword">fi</span></code></pre></figure>
+<p>预期标准输出；在 x86-64 Linux 的 GCC 14.2.0 上逐行核对通过：</p>
+<figure class="codeblock" data-lang="text"><div class="codeblock__bar"><span class="codeblock__lang">输出</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-text">limited=10 reads=1
+trace: sample complete
+limited=10 reads=1
+2: rejected</code></pre></figure>
+<p>普通构建只输出限幅结果。开启日志后额外输出一行，但取样次数仍是 1；非法值在预处理阶段报错，实验脚本核对诊断后才打印 <code>2: rejected</code>。这种受控的失败是配置校验成功，不是开发版运行失败。</p>
+<p>练习：再显式传入 <code>-DDEMO_TRACE=0</code>，输出应与默认构建相同。判断原因：开关已定义，但值为假。若要排查“改开关没有效果”，先核对实际编译命令，再查看该翻译单元经预处理后留下哪一条分支。</p>
+<h2 id="sec-4" class="doc-heading">资料与适用范围</h2>
+<ul><li><p>目录参照：<a href="https://www.runoob.com/cprogramming/c-preprocessors.html" target="_blank" rel="noopener">菜鸟教程：C 预处理器</a>。</p></li><li><p>语言定义：<a href="https://www.open-std.org/jtc1/sc22/wg14/www/docs/n1570.pdf" target="_blank" rel="noopener">WG14 C11 草案 N1570</a>，§6.7.4、§6.10.1、§6.10.3、§6.10.5。</p></li><li><p>GCC 实务：<a href="https://gcc.gnu.org/onlinedocs/cpp/If.html" target="_blank" rel="noopener">条件表达式</a>、<a href="https://gcc.gnu.org/onlinedocs/cpp/Macro-Pitfalls.html" target="_blank" rel="noopener">宏的常见陷阱</a>。实验只比较主机生成的两个程序和一次预期诊断。</p></li></ul></div><nav class="pager" aria-label="翻页"><a class="pager-link pager-link--prev" href="bits-and-masks.html"><span class="pager-dir">← 上一章</span><span class="pager-title">位运算：掩码、取位与改位</span></a><a class="pager-link pager-link--next" href="volatile-and-mmio.html"><span class="pager-dir">下一章 →</span><span class="pager-title">volatile 与内存映射 I/O</span></a></nav></article><footer class="site-footer"><div class="site-footer__inner"><div class="site-footer__brand"><span class="brand-mark brand-mark--sm"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 7 4 5-4 5M12 17h7"/></svg></span>Tutorials 教程库</div><p class="site-footer__note">内容整理自菜鸟教程 嵌入式 C 系列教程，以 reStructuredText 编写，静态构建发布。</p><div class="site-footer__links"><a href="../index.html">教程库首页</a><a href="index.html">课程首页</a><a href="capstone-sample-recorder.html">实战应用</a></div></div></footer>
+</main>
+<aside class="toc" aria-label="本页目录"><div class="toc-inner"><p class="toc-title">本页目录</p><nav class="toc-nav"><a class="toc-link toc-link--h2" href="#sec-1">条件编译选代码，函数处理值</a><a class="toc-link toc-link--h2" href="#sec-2">实验：同一份限幅代码构建三次</a><a class="toc-link toc-link--h2" href="#sec-3">复现与验收</a><a class="toc-link toc-link--h2" href="#sec-4">资料与适用范围</a></nav></div></aside></div>
+<div class="search-modal" id="search-modal" hidden><div class="search-backdrop" data-close-search></div><div class="search-panel" role="dialog" aria-modal="true" aria-label="搜索教程"><div class="search-field"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.4-3.4"/></svg><input id="search-input" type="search" placeholder="搜索命令、概念或章节，例如 print" autocomplete="off" spellcheck="false" aria-label="搜索教程"><kbd>Esc</kbd></div><div class="search-results" id="search-results"><div class="search-empty"><p>输入关键词开始搜索</p><span>试试 “列表” 、 “生成器” 或 “Get-Process”</span></div></div><div class="search-foot"><span><kbd>↑</kbd><kbd>↓</kbd> 选择</span><span><kbd>↵</kbd> 打开</span><span><kbd>Esc</kbd> 关闭</span><span class="search-foot__brand">Tutorials 教程库</span></div></div></div>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>
