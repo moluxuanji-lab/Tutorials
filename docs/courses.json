@@ -249,6 +249,35 @@
         "badgeV": "GDB 16.3",
         "codeFoot": "Linux 静态符号，Windows 本机调试"
       }
+    },
+    {
+      "slug": "fnos",
+      "title": "飞牛 fnOS",
+      "subtitle": "Windows 虚拟机 NAS",
+      "mark": "FN",
+      "tech": "fnOS 1.2.1011",
+      "level": "入门",
+      "groups": [
+        "部署",
+        "存储",
+        "运维"
+      ],
+      "description": "在 Hyper-V 中安装 fnOS、建立独立数据盘，从 Windows 本机验证网页访问与文件读写。",
+      "cover": {
+        "from": "#0f766e",
+        "to": "#2563eb"
+      },
+      "hero": {
+        "title": "飞牛 fnOS 虚拟机部署",
+        "accent": "虚拟机部署",
+        "lead": "保留 Windows 和原有物理盘，使用两块 VHDX 完成 NAS 安装和读写验收。",
+        "codeTitle": "PowerShell",
+        "codeLang": "powershell",
+        "code": "Get-FileHash -LiteralPath 'D:\\NAS-Test\\probe.txt' -Algorithm SHA256",
+        "badgeK": "存储",
+        "badgeV": "ext4 · Basic",
+        "codeFoot": "验证上传和下载的文件内容"
+      }
     }
   ],
   "upcoming": [
