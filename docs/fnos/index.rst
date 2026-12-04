@@ -21,3 +21,11 @@ fnOS 从自己的虚拟系统盘启动，文件放在另一块虚拟数据盘上
    fn-connect
    app-center
    jellyfin
+   media-servers
+   immich
+   syncthing
+   qbittorrent
+   restic
+   uptime-kuma
+   home-assistant
+   documents-cloud

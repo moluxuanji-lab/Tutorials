@@ -37,3 +37,14 @@ Windows 10 Pro x64 实验：第 1 代、2 vCPU、4 GiB、64 GiB 动态系统 VHD
 | [飞牛影视媒体目录权限](https://help.fnnas.com/articles/v1/media/filepath) | 应用目录授权和账户边界 |
 | [飞牛影视账户](https://help.fnnas.com/articles/v1/media/create_users) | 影视普通账号和媒体库权限 |
 | [Jellyfin 容器安装](https://jellyfin.org/docs/general/installation/container/) | 官方镜像、UID/GID、端口和只读媒体 |
+
+## 第三方软件专题
+
+- Plex、Emby 与媒体客户端：https://github.com/plexinc/pms-docker https://emby.media/support/articles/Quick-Start.html
+- Immich 照片管理：https://docs.immich.app/install/docker-compose/
+- Syncthing 文件同步：https://docs.syncthing.net/
+- qBittorrent 下载任务：https://github.com/qbittorrent/docker-qbittorrent-nox https://www.debian.org/CD/torrent-cd/
+- restic 备份与恢复：https://restic.readthedocs.io/en/stable/040_backup.html
+- Uptime Kuma 服务监控：https://github.com/louislam/uptime-kuma
+- Home Assistant 部署方式：https://www.home-assistant.io/installation/
+- Paperless-ngx 与 Nextcloud：https://github.com/paperless-ngx/paperless-ngx https://docs.nextcloud.com/server/latest/admin_manual/installation/
