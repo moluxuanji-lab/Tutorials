@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>驱动接口：回调、状态机与故障恢复 · 嵌入式 C</title>
+<meta name="description" content="为采样模块注入模拟 I/O，把超时、拒绝交付旧数据和恢复都做成可测试的状态转移。">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<script>(function(){try{var t=localStorage.getItem("pst-theme");if(!t){t=window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
+</head>
+<body class="page-doc" data-page="driver-callback-state-machine" data-base="../">
+<header class="site-header"><div class="header-inner"><button class="icon-btn menu-btn" type="button" aria-label="打开目录" data-menu-toggle><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><a class="brand" href="../index.html" aria-label="Tutorials 教程库 首页"><span class="brand-mark"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 7 4 5-4 5M12 17h7"/></svg></span><span class="brand-text">Tutorials<span class="brand-sub">教程库</span></span><span class="brand-badge">C</span></a><nav class="header-nav"><a href="index.html">课程首页</a><a href="../index.html">全部教程</a><a href="capstone-sample-recorder.html">实战应用</a></nav><div class="header-actions"><button class="search-trigger" type="button" data-open-search><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.4-3.4"/></svg><span class="search-trigger__text">搜索教程</span><kbd class="search-trigger__kbd">Ctrl K</kbd></button><button class="icon-btn theme-btn" type="button" aria-label="切换主题" data-theme-toggle><svg class="icon-sun" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.4M12 19.6V22M2 12h2.4M19.6 12H22M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M19.1 4.9l-1.7 1.7M6.6 17.4l-1.7 1.7"/></svg><svg class="icon-moon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M20.5 14.4A8.6 8.6 0 0 1 9.6 3.5a8.6 8.6 0 1 0 10.9 10.9Z"/></svg></button></div></div><div class="scroll-progress" aria-hidden="true"><span class="scroll-progress__bar"></span></div></header><div class="drawer-backdrop" data-menu-close></div>
+<div class="layout">
+<aside class="sidebar" id="sidebar">
+<div class="sidebar-inner"><div class="side-course"><a class="side-back" href="../index.html">← 全部教程</a><a class="side-course__card" href="index.html"><span class="side-course__mark" style="background:linear-gradient(135deg,#0f766e,#2563eb)">C</span><span class="side-course__meta"><span class="side-course__name">嵌入式 C</span><span class="side-course__desc">19 章 · 入门 → 进阶</span></span></a></div><div class="side-group"><p class="side-label">入门</p><ul class="side-list"><li><a class="side-link" href="first-program.html"><span class="side-num">01</span><span class="side-text">编译并运行第一个 C 程序</span></a></li><li><a class="side-link" href="integer-types.html"><span class="side-num">02</span><span class="side-text">整数类型、范围与转换</span></a></li><li><a class="side-link" href="expressions.html"><span class="side-num">03</span><span class="side-text">表达式、优先级与短路求值</span></a></li><li><a class="side-link" href="control-flow-functions.html"><span class="side-num">04</span><span class="side-text">控制流与函数</span></a></li><li><a class="side-link" href="pointers.html"><span class="side-num">05</span><span class="side-text">指针、空指针与对象生命周期</span></a></li></ul></div><div class="side-group"><p class="side-label">语言基础</p><ul class="side-list"><li><a class="side-link" href="arrays-strings-lifetime.html"><span class="side-num">06</span><span class="side-text">数组、字符串与生命周期</span></a></li><li><a class="side-link" href="bits-and-masks.html"><span class="side-num">09</span><span class="side-text">位运算：掩码、取位与改位</span></a></li></ul></div><div class="side-group"><p class="side-label">数据和模块</p><ul class="side-list"><li><a class="side-link" href="structures-unions-alignment.html"><span class="side-num">07</span><span class="side-text">结构体、联合体与对齐</span></a></li><li><a class="side-link" href="scope-linkage-headers.html"><span class="side-num">08</span><span class="side-text">作用域、链接与头文件</span></a></li><li><a class="side-link" href="preprocessor-and-macros.html"><span class="side-num">10</span><span class="side-text">预处理、条件编译与宏</span></a></li></ul></div><div class="side-group"><p class="side-label">目标端</p><ul class="side-list"><li><a class="side-link" href="volatile-and-mmio.html"><span class="side-num">11</span><span class="side-text">volatile 与内存映射 I/O</span></a></li><li><a class="side-link" href="byte-order-and-frames.html"><span class="side-num">12</span><span class="side-text">字节序与定长帧编解码</span></a></li><li><a class="side-link" href="freestanding-startup-and-elf.html"><span class="side-num">13</span><span class="side-text">独立执行环境、启动与 ELF</span></a></li><li><a class="side-link" href="interrupts-and-atomics.html"><span class="side-num">14</span><span class="side-text">中断、并发与原子交接</span></a></li></ul></div><div class="side-group"><p class="side-label">工程实践</p><ul class="side-list"><li><a class="side-link" href="bounded-rings.html"><span class="side-num">15</span><span class="side-text">有界内存：用环形队列保存采样</span></a></li><li><a class="side-link" href="fixed-point-and-ticks.html"><span class="side-num">16</span><span class="side-text">定点量与回绕计时</span></a></li><li><a class="side-link is-active" href="driver-callback-state-machine.html"><span class="side-num">17</span><span class="side-text">驱动接口：回调、状态机与故障恢复</span></a></li><li><a class="side-link" href="host-tests-and-debugging.html"><span class="side-num">18</span><span class="side-text">宿主测试与源代码故障定位</span></a></li><li><a class="side-link" href="capstone-sample-recorder.html"><span class="side-num">19</span><span class="side-text">综合项目：定时采样、排队与打包</span></a></li></ul></div><div class="side-group"><p class="side-label">其他教程</p><ul class="side-list"><li><a class="side-link" href="../powershell/index.html"><span class="side-num">PS</span><span class="side-text">PowerShell</span></a></li><li><a class="side-link" href="../python/index.html"><span class="side-num">PY</span><span class="side-text">Python</span></a></li><li><a class="side-link" href="../cmake/index.html"><span class="side-num">CM</span><span class="side-text">CMake</span></a></li><li><a class="side-link" href="../git/index.html"><span class="side-num">GT</span><span class="side-text">Git</span></a></li><li><a class="side-link" href="../arm-gnu/index.html"><span class="side-num">ARM</span><span class="side-text">Arm GNU 工具链</span></a></li></ul></div></div></aside>
+<main class="main" id="main">
+<article class="doc"><nav class="breadcrumb" aria-label="面包屑"><a href="../index.html">教程库</a><span>/</span><a href="index.html">嵌入式 C</a><span>/</span><span>工程实践</span></nav><h1 class="doc-title">驱动接口：回调、状态机与故障恢复</h1><p class="doc-lead">为采样模块注入模拟 I/O，把超时、拒绝交付旧数据和恢复都做成可测试的状态转移。</p><div class="doc-meta"><span>第 17 章</span><span class="doc-meta__dot"></span><span>约 13 分钟</span><span class="doc-meta__dot"></span><span>共 19 章</span></div><div class="doc-body">
+<p>实际采样设备不会总在发起请求的那一刻就给出结果。如果把“等数据”写成一个循环，主循环里的其他工作也可能被拖住。本章让每次调用最多推进一步，再用模拟 I/O 验证等待、完成、异常三条路径。</p>
+<h2 id="sec-1" class="doc-heading">先定接口约定，再画状态转移</h2>
+<p><code>struct reader_io</code> 保存三支函数指针和调用者提供的上下文 <code>ctx</code>。<code>start</code> 返回真才表示接受请求；假表示没有为该请求启动新操作。<code>poll</code> 返回 <code>IO_BUSY</code>、<code>IO_VALUE</code> 或 <code>IO_ERROR</code>，仅在返回 <code>IO_VALUE</code> 时应填写样本，也不能把函数收到的临时输出指针留到以后。<code>cancel</code> 必须能清理本次操作，让它不再向后续请求提供数据。真实驱动若取消是异步的，应明确等待取消完成后再恢复，不能假定在一次调用中就停干净。</p>
+<ul><li><p><code>IDLE</code> 可发起采样；开始失败进入 <code>FAULT</code>。</p></li><li><p><code>WAITING</code> 从开始时刻等最多 5 tick。一次调用先查期限，没超时才轮询一次。到期优先于读取设备，即使此时设备可能已就绪。该比较沿用上一章的 32 位计数契约。</p></li><li><p><code>READY</code> 只允许取走一次当前样本。<code>FAULT</code> 不交付旧样本，也不悄悄重试；调用者处理故障后显式恢复。</p></li><li><p>回调与上下文都在初始化时建立，在使用期间必须有效。回调不得直接或间接重入同一个 reader；recover 只重置软件状态，调用者必须先确认底层操作已取消或设备已清理。这里全部在主循环的同一个执行上下文里进入，不涉及 ISR、DMA 或多线程。</p></li></ul>
+<h2 id="sec-2" class="doc-heading">实验：注入正常返回、超时和 I/O 错误</h2>
+<p>保存为 <code>reader_fsm.c</code>。主函数手工给时钟推进，不睡眠，不接真实设备。</p>
+<figure class="codeblock" data-lang="c"><div class="codeblock__bar"><span class="codeblock__lang">C</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-c"><span class="tok-param">#include </span><span class="tok-type">&lt;stdbool.h&gt;</span>
+<span class="tok-param">#include </span><span class="tok-type">&lt;stddef.h&gt;</span>
+<span class="tok-param">#include </span><span class="tok-type">&lt;stdint.h&gt;</span>
+<span class="tok-param">#include </span><span class="tok-type">&lt;stdio.h&gt;</span>
+
+<span class="tok-keyword">enum</span> io_result { <span class="tok-param">IO_BUSY</span>, <span class="tok-param">IO_VALUE</span>, <span class="tok-param">IO_ERROR</span> };
+<span class="tok-keyword">enum</span> reader_state { <span class="tok-param">IDLE</span>, <span class="tok-param">WAITING</span>, <span class="tok-param">READY</span>, <span class="tok-param">FAULT</span> };
+<span class="tok-keyword">enum</span> reader_fault { <span class="tok-param">NO_FAULT</span>, <span class="tok-param">START_DENIED</span>, <span class="tok-param">TIMED_OUT</span>, <span class="tok-param">READ_ERROR</span> };
+
+<span class="tok-keyword">struct</span> reader_io {
+    <span class="tok-keyword">void</span> *ctx;
+    <span class="tok-keyword">bool</span> (*start)(<span class="tok-keyword">void</span> *ctx);
+    <span class="tok-keyword">enum</span> <span class="tok-cmdlet">io_result</span> (*poll)(<span class="tok-keyword">void</span> *ctx, <span class="tok-type">uint16_t</span> *value);
+    <span class="tok-keyword">void</span> (*cancel)(<span class="tok-keyword">void</span> *ctx);
+};
+
+<span class="tok-keyword">struct</span> reader {
+    <span class="tok-keyword">struct</span> reader_io io;
+    <span class="tok-keyword">enum</span> reader_state state;
+    <span class="tok-keyword">enum</span> reader_fault fault;
+    <span class="tok-type">uint32_t</span> start_tick;
+    <span class="tok-type">uint16_t</span> value;
+};
+
+<span class="tok-keyword">static</span> <span class="tok-keyword">bool</span> <span class="tok-cmdlet">reader_request</span>(<span class="tok-keyword">struct</span> reader *r, <span class="tok-type">uint32_t</span> now)
+{
+    <span class="tok-keyword">if</span> (r-&gt;state != <span class="tok-param">IDLE</span>) {
+        <span class="tok-keyword">return</span> <span class="tok-keyword">false</span>;
+    }
+    <span class="tok-keyword">if</span> (!r-&gt;io.<span class="tok-cmdlet">start</span>(r-&gt;io.ctx)) {
+        r-&gt;state = <span class="tok-param">FAULT</span>;
+        r-&gt;fault = <span class="tok-param">START_DENIED</span>;
+        <span class="tok-keyword">return</span> <span class="tok-keyword">false</span>;
+    }
+    r-&gt;start_tick = now;
+    r-&gt;state = <span class="tok-param">WAITING</span>;
+    <span class="tok-keyword">return</span> <span class="tok-keyword">true</span>;
+}
+
+<span class="tok-keyword">static</span> <span class="tok-keyword">void</span> <span class="tok-cmdlet">reader_step</span>(<span class="tok-keyword">struct</span> reader *r, <span class="tok-type">uint32_t</span> now)
+{
+    <span class="tok-keyword">if</span> (r-&gt;state != <span class="tok-param">WAITING</span>) {
+        <span class="tok-keyword">return</span>;
+    }
+    <span class="tok-keyword">if</span> ((<span class="tok-type">uint32_t</span>)(now - r-&gt;start_tick) &gt;= <span class="tok-param">UINT32_C</span>(<span class="tok-num">5</span>)) {
+        r-&gt;io.<span class="tok-cmdlet">cancel</span>(r-&gt;io.ctx);
+        r-&gt;state = <span class="tok-param">FAULT</span>;
+        r-&gt;fault = <span class="tok-param">TIMED_OUT</span>;
+        <span class="tok-keyword">return</span>;
+    }
+    <span class="tok-type">uint16_t</span> v;
+    <span class="tok-keyword">switch</span> (r-&gt;io.<span class="tok-cmdlet">poll</span>(r-&gt;io.ctx, &amp;v)) {
+    <span class="tok-keyword">case</span> <span class="tok-param">IO_BUSY</span>:
+        <span class="tok-keyword">break</span>;
+    <span class="tok-keyword">case</span> <span class="tok-param">IO_VALUE</span>:
+        r-&gt;value = v;
+        r-&gt;state = <span class="tok-param">READY</span>;
+        <span class="tok-keyword">break</span>;
+    <span class="tok-keyword">case</span> <span class="tok-param">IO_ERROR</span>:
+        r-&gt;io.<span class="tok-cmdlet">cancel</span>(r-&gt;io.ctx);
+        r-&gt;state = <span class="tok-param">FAULT</span>;
+        r-&gt;fault = <span class="tok-param">READ_ERROR</span>;
+        <span class="tok-keyword">break</span>;
+    }
+}
+
+<span class="tok-keyword">static</span> <span class="tok-keyword">bool</span> <span class="tok-cmdlet">reader_take</span>(<span class="tok-keyword">struct</span> reader *r, <span class="tok-type">uint16_t</span> *out)
+{
+    <span class="tok-keyword">if</span> (r-&gt;state != <span class="tok-param">READY</span> || out == <span class="tok-param">NULL</span>) {
+        <span class="tok-keyword">return</span> <span class="tok-keyword">false</span>;
+    }
+    *out = r-&gt;value;
+    r-&gt;state = <span class="tok-param">IDLE</span>;
+    <span class="tok-keyword">return</span> <span class="tok-keyword">true</span>;
+}
+
+<span class="tok-keyword">static</span> <span class="tok-keyword">bool</span> <span class="tok-cmdlet">reader_recover</span>(<span class="tok-keyword">struct</span> reader *r)
+{
+    <span class="tok-keyword">if</span> (r-&gt;state != <span class="tok-param">FAULT</span>) {
+        <span class="tok-keyword">return</span> <span class="tok-keyword">false</span>;
+    }
+    r-&gt;fault = <span class="tok-param">NO_FAULT</span>;
+    r-&gt;state = <span class="tok-param">IDLE</span>;
+    <span class="tok-keyword">return</span> <span class="tok-keyword">true</span>;
+}
+
+<span class="tok-keyword">struct</span> fake_io {
+    <span class="tok-keyword">bool</span> active;
+    <span class="tok-keyword">bool</span> fail;
+    <span class="tok-keyword">unsigned</span> busy_polls;
+    <span class="tok-keyword">unsigned</span> cancels;
+    <span class="tok-type">uint16_t</span> next;
+};
+
+<span class="tok-keyword">static</span> <span class="tok-keyword">bool</span> <span class="tok-cmdlet">fake_start</span>(<span class="tok-keyword">void</span> *ctx)
+{
+    <span class="tok-keyword">struct</span> fake_io *f = ctx;
+    <span class="tok-keyword">if</span> (f-&gt;active) {
+        <span class="tok-keyword">return</span> <span class="tok-keyword">false</span>;
+    }
+    f-&gt;active = <span class="tok-keyword">true</span>;
+    <span class="tok-keyword">return</span> <span class="tok-keyword">true</span>;
+}
+
+<span class="tok-keyword">static</span> <span class="tok-keyword">enum</span> io_result <span class="tok-cmdlet">fake_poll</span>(<span class="tok-keyword">void</span> *ctx, <span class="tok-type">uint16_t</span> *value)
+{
+    <span class="tok-keyword">struct</span> fake_io *f = ctx;
+    <span class="tok-keyword">if</span> (!f-&gt;active || f-&gt;fail) {
+        <span class="tok-keyword">return</span> <span class="tok-param">IO_ERROR</span>;
+    }
+    <span class="tok-keyword">if</span> (f-&gt;busy_polls != <span class="tok-num">0</span>) {
+        --f-&gt;busy_polls;
+        <span class="tok-keyword">return</span> <span class="tok-param">IO_BUSY</span>;
+    }
+    f-&gt;active = <span class="tok-keyword">false</span>;
+    *value = f-&gt;next;
+    <span class="tok-keyword">return</span> <span class="tok-param">IO_VALUE</span>;
+}
+
+<span class="tok-keyword">static</span> <span class="tok-keyword">void</span> <span class="tok-cmdlet">fake_cancel</span>(<span class="tok-keyword">void</span> *ctx)
+{
+    <span class="tok-keyword">struct</span> fake_io *f = ctx;
+    f-&gt;active = <span class="tok-keyword">false</span>;
+    ++f-&gt;cancels;
+}
+
+<span class="tok-param">#define CHECK</span>(condition) \
+    <span class="tok-keyword">do</span> { <span class="tok-keyword">if</span> (!(condition)) { <span class="tok-cmdlet">fputs</span>(<span class="tok-string">&quot;check failed: &quot;</span> #condition <span class="tok-string">&quot;\n&quot;</span>, stderr); \
+                             <span class="tok-keyword">return</span> <span class="tok-num">1</span>; } } <span class="tok-keyword">while</span> (<span class="tok-num">0</span>)
+
+<span class="tok-keyword">int</span> <span class="tok-cmdlet">main</span>(<span class="tok-keyword">void</span>)
+{
+    <span class="tok-keyword">struct</span> fake_io fake = {.busy_polls = <span class="tok-num">1</span>, .next = <span class="tok-num">1200</span>};
+    <span class="tok-keyword">struct</span> reader r = {
+        .io = {.ctx = &amp;fake, .start = fake_start, .poll = fake_poll, .cancel = fake_cancel},
+        .state = <span class="tok-param">IDLE</span>
+    };
+    <span class="tok-type">uint16_t</span> got = <span class="tok-num">999</span>;
+    <span class="tok-param">CHECK</span>(<span class="tok-cmdlet">reader_request</span>(&amp;r, <span class="tok-num">0</span>));
+    <span class="tok-param">CHECK</span>(!<span class="tok-cmdlet">reader_request</span>(&amp;r, <span class="tok-num">1</span>));
+    <span class="tok-cmdlet">reader_step</span>(&amp;r, <span class="tok-num">1</span>);
+    <span class="tok-param">CHECK</span>(r.state == <span class="tok-param">WAITING</span> &amp;&amp; !<span class="tok-cmdlet">reader_take</span>(&amp;r, &amp;got) &amp;&amp; got == <span class="tok-num">999u</span>);
+    <span class="tok-cmdlet">reader_step</span>(&amp;r, <span class="tok-num">2</span>);
+    <span class="tok-param">CHECK</span>(<span class="tok-cmdlet">reader_take</span>(&amp;r, &amp;got) &amp;&amp; got == <span class="tok-num">1200u</span>);
+    <span class="tok-cmdlet">printf</span>(<span class="tok-string">&quot;pending -&gt; ready: %u\n&quot;</span>, (<span class="tok-keyword">unsigned</span>)got);
+
+    fake.busy_polls = <span class="tok-num">1</span>;
+    <span class="tok-param">CHECK</span>(<span class="tok-cmdlet">reader_request</span>(&amp;r, <span class="tok-param">UINT32_MAX</span> - <span class="tok-param">UINT32_C</span>(<span class="tok-num">2</span>)));
+    <span class="tok-cmdlet">reader_step</span>(&amp;r, <span class="tok-num">1</span>);
+    <span class="tok-param">CHECK</span>(r.state == <span class="tok-param">WAITING</span> &amp;&amp; fake.busy_polls == <span class="tok-num">0u</span>);
+    <span class="tok-cmdlet">reader_step</span>(&amp;r, <span class="tok-num">2</span>);
+    <span class="tok-param">CHECK</span>(r.state == <span class="tok-param">FAULT</span> &amp;&amp; r.fault == <span class="tok-param">TIMED_OUT</span>);
+    <span class="tok-param">CHECK</span>(fake.cancels == <span class="tok-num">1u</span> &amp;&amp; !fake.active);
+    <span class="tok-param">CHECK</span>(!<span class="tok-cmdlet">reader_take</span>(&amp;r, &amp;got) &amp;&amp; !<span class="tok-cmdlet">reader_request</span>(&amp;r, <span class="tok-num">3</span>) &amp;&amp; got == <span class="tok-num">1200u</span>);
+    <span class="tok-cmdlet">puts</span>(<span class="tok-string">&quot;timeout: canceled; no stale value&quot;</span>);
+
+    <span class="tok-param">CHECK</span>(<span class="tok-cmdlet">reader_recover</span>(&amp;r));
+    fake.next = <span class="tok-num">1210</span>;
+    <span class="tok-param">CHECK</span>(<span class="tok-cmdlet">reader_request</span>(&amp;r, <span class="tok-num">3</span>));
+    <span class="tok-cmdlet">reader_step</span>(&amp;r, <span class="tok-num">4</span>);
+    <span class="tok-param">CHECK</span>(<span class="tok-cmdlet">reader_take</span>(&amp;r, &amp;got) &amp;&amp; got == <span class="tok-num">1210u</span> &amp;&amp; r.fault == <span class="tok-param">NO_FAULT</span>);
+    <span class="tok-cmdlet">printf</span>(<span class="tok-string">&quot;recovered -&gt; ready: %u\n&quot;</span>, (<span class="tok-keyword">unsigned</span>)got);
+
+    fake.fail = <span class="tok-keyword">true</span>;
+    <span class="tok-param">CHECK</span>(<span class="tok-cmdlet">reader_request</span>(&amp;r, <span class="tok-num">10</span>));
+    <span class="tok-cmdlet">reader_step</span>(&amp;r, <span class="tok-num">11</span>);
+    <span class="tok-param">CHECK</span>(r.state == <span class="tok-param">FAULT</span> &amp;&amp; r.fault == <span class="tok-param">READ_ERROR</span> &amp;&amp; fake.cancels == <span class="tok-num">2u</span>);
+    <span class="tok-param">CHECK</span>(!<span class="tok-cmdlet">reader_take</span>(&amp;r, &amp;got) &amp;&amp; got == <span class="tok-num">1210u</span> &amp;&amp; <span class="tok-cmdlet">reader_recover</span>(&amp;r));
+    <span class="tok-cmdlet">puts</span>(<span class="tok-string">&quot;io-error: canceled; recovered&quot;</span>);
+    <span class="tok-keyword">return</span> <span class="tok-num">0</span>;
+}</code></pre></figure>
+<h2 id="sec-3" class="doc-heading">复现与验收</h2>
+<figure class="codeblock" data-lang="bash"><div class="codeblock__bar"><span class="codeblock__lang">Shell</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-bash">gcc <span class="tok-param">-std</span>=c11 <span class="tok-param">-Wall</span> <span class="tok-param">-Wextra</span> <span class="tok-param">-Wpedantic</span> <span class="tok-param">-Werror</span> reader_fsm.c <span class="tok-param">-o</span> reader_fsm
+./reader_fsm</code></pre></figure>
+<p>预期标准输出；在 x86-64 Linux 的 GCC 14.2.0 上逐行核对：</p>
+<figure class="codeblock" data-lang="text"><div class="codeblock__bar"><span class="codeblock__lang">输出</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-text">pending -&gt; ready: 1200
+timeout: canceled; no stale value
+recovered -&gt; ready: 1210
+io-error: canceled; recovered</code></pre></figure>
+<p>第二次采样跨过 tick 回绕。第 4 tick 还在等待，模拟设备下一次轮询本可给出结果；第 5 tick 已到期限，因此先取消而不再取值。<code>no stale value</code> 的含义是取样接口返回失败且不改输出，并不表示调用者手里上一个值变成了 0。上层应按返回值判断数据有效性。</p>
+<p>练习：为 <code>fake_start</code> 增加一个能拒绝下一次请求的开关。验收：第一次失败可区分为 <code>START_DENIED</code>，不调用取消，不交付旧样本；显式恢复后，下一次启动才能重新成功。若要连续调用两次 <code>reader_take</code>，验证只有第一次成功。</p>
+<h2 id="sec-4" class="doc-heading">资料与适用范围</h2>
+<ul><li><p>目录参照：<a href="https://m.runoob.com/cprogramming/c-fun-pointer-callback.html" target="_blank" rel="noopener">菜鸟教程：C 函数指针与回调函数</a>。</p></li><li><p>语言定义：<a href="https://www.open-std.org/jtc1/sc22/wg14/www/docs/n1570.pdf" target="_blank" rel="noopener">WG14 C11 草案 N1570</a>，§6.2.4、§6.3.2.3、§6.5.2.2、§6.8.4.2；这些条款说明生命周期、指针转换、调用和分支语义，状态转移规则是本例自己的设计。</p></li><li><p>只验证了主机上的模拟 I/O。移植时应依据目标驱动核对操作何时完成、如何取消、晚到的中断或回调如何处理，以及接口可在哪个执行上下文调用。</p></li></ul></div><nav class="pager" aria-label="翻页"><a class="pager-link pager-link--prev" href="fixed-point-and-ticks.html"><span class="pager-dir">← 上一章</span><span class="pager-title">定点量与回绕计时</span></a><a class="pager-link pager-link--next" href="host-tests-and-debugging.html"><span class="pager-dir">下一章 →</span><span class="pager-title">宿主测试与源代码故障定位</span></a></nav></article><footer class="site-footer"><div class="site-footer__inner"><div class="site-footer__brand"><span class="brand-mark brand-mark--sm"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 7 4 5-4 5M12 17h7"/></svg></span>Tutorials 教程库</div><p class="site-footer__note">内容整理自菜鸟教程 嵌入式 C 系列教程，以 reStructuredText 编写，静态构建发布。</p><div class="site-footer__links"><a href="../index.html">教程库首页</a><a href="index.html">课程首页</a><a href="capstone-sample-recorder.html">实战应用</a></div></div></footer>
+</main>
+<aside class="toc" aria-label="本页目录"><div class="toc-inner"><p class="toc-title">本页目录</p><nav class="toc-nav"><a class="toc-link toc-link--h2" href="#sec-1">先定接口约定，再画状态转移</a><a class="toc-link toc-link--h2" href="#sec-2">实验：注入正常返回、超时和 I/O 错误</a><a class="toc-link toc-link--h2" href="#sec-3">复现与验收</a><a class="toc-link toc-link--h2" href="#sec-4">资料与适用范围</a></nav></div></aside></div>
+<div class="search-modal" id="search-modal" hidden><div class="search-backdrop" data-close-search></div><div class="search-panel" role="dialog" aria-modal="true" aria-label="搜索教程"><div class="search-field"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.4-3.4"/></svg><input id="search-input" type="search" placeholder="搜索命令、概念或章节，例如 print" autocomplete="off" spellcheck="false" aria-label="搜索教程"><kbd>Esc</kbd></div><div class="search-results" id="search-results"><div class="search-empty"><p>输入关键词开始搜索</p><span>试试 “列表” 、 “生成器” 或 “Get-Process”</span></div></div><div class="search-foot"><span><kbd>↑</kbd><kbd>↓</kbd> 选择</span><span><kbd>↵</kbd> 打开</span><span><kbd>Esc</kbd> 关闭</span><span class="search-foot__brand">Tutorials 教程库</span></div></div></div>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

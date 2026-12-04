@@ -13,10 +13,12 @@
 
 * 语言基础：类型与转换、表达式和未定义行为、控制流和函数、指针、数组与字符串。
 * 数据和模块：结构体与对齐、存储期与链接、位操作、预处理、多文件构建。
-* 目标端：独立执行环境、启动流程、寄存器映射、并发与中断、可移植性。
-* 工程实践：宿主单测、调试、故障定位与综合项目。
+* 目标端：寄存器语义、帧格式、独立执行环境与启动、并发和中断。
+* 工程实践：有界内存、定点与计时、驱动回调和状态机、宿主测试、故障定位与综合项目。
 
-本期已整理前十章，覆盖语言基础、数据组织和多文件构建；目标端与工程实践章节仍在编写。
+全课共 19 章，先阅读第 1–10 章，再学目标端语义与工程实践。终章将前面的时序、队列和协议组合成一个可验收的采样记录器。
+
+语言部分参照菜鸟教程的主题顺序组织，规则以 WG14 C11 草案和各章注明的工具链原始文档为准。源码与练习为本教程编写。示例注明实测的平台；主机运行、ELF 检查和实板结果各自记录。
 
 .. toctree::
    :maxdepth: 2
@@ -31,3 +33,12 @@
    scope-linkage-headers
    bits-and-masks
    preprocessor-and-macros
+   volatile-and-mmio
+   byte-order-and-frames
+   freestanding-startup-and-elf
+   interrupts-and-atomics
+   bounded-rings
+   fixed-point-and-ticks
+   driver-callback-state-machine
+   host-tests-and-debugging
+   capstone-sample-recorder
