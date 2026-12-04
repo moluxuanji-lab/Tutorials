@@ -93,7 +93,66 @@
         "badgeV": "commit",
         "codeFoot": "版本控制已就绪"
       }
-    }
+    },
+      {
+        "slug": "embedded-c",
+        "title": "嵌入式 C",
+        "subtitle": "从 C11 到微控制器",
+        "mark": "C",
+        "tech": "ISO C11 · GCC",
+        "level": "入门 → 进阶",
+        "groups": [
+          "入门",
+          "语言基础",
+          "数据和模块",
+          "目标端",
+          "工程实践"
+        ],
+        "description": "从电脑上的 C 程序出发，学习类型、指针、位操作和多文件构建，逐步过渡到 MCU。",
+        "cover": {
+          "from": "#0f766e",
+          "to": "#2563eb"
+        },
+        "hero": {
+          "title": "从电脑上的 C 程序走向 MCU",
+          "accent": "走向 MCU",
+          "lead": "从第一个 C 程序起步，循序学习类型、表达式、函数、指针和数据组织；区分宿主运行、交叉编译与实板验证。",
+          "codeTitle": "first_program.c",
+          "codeLang": "c",
+          "code": "#include <stdio.h>\n\nint main(void)\n{\n    const int supply_mv = 3300;\n    printf(\"Supply: %d mV\\n\", supply_mv);\n    return 0;\n}",
+          "badgeK": "标准",
+          "badgeV": "C11",
+          "codeFoot": "示例在 Linux GCC 实测"
+        }
+      },
+      {
+        "slug": "arm-gnu",
+        "title": "Arm GNU 工具链",
+        "subtitle": "面向 Cortex-M 的命令行构建",
+        "mark": "ARM",
+        "tech": "GCC · Binutils · GNU Make",
+        "level": "入门 → 进阶",
+        "groups": [
+          "入门",
+          "构建基础"
+        ],
+        "description": "用 arm-none-eabi 工具链检查目标架构、编译中间产物、符号和重定位。",
+        "cover": {
+          "from": "#334155",
+          "to": "#0e7490"
+        },
+        "hero": {
+          "title": "读懂 Cortex-M 的每一步构建",
+          "accent": "每一步构建",
+          "lead": "用可复现的小例子，逐步检查从 C 源码到 ARM 目标文件的各个阶段。",
+          "codeTitle": "检查 Cortex-M 目标文件",
+          "codeLang": "bash",
+          "code": "arm-none-eabi-gcc -mcpu=cortex-m4 -mthumb -c quantize.c\narm-none-eabi-readelf -h quantize.o\narm-none-eabi-readelf -A quantize.o\narm-none-eabi-objdump -dr quantize.o",
+          "badgeK": "目标",
+          "badgeV": "arm-none-eabi",
+          "codeFoot": "ARM ELF 可重定位对象"
+        }
+      }
   ],
   "upcoming": [
     {
