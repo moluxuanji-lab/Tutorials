@@ -108,9 +108,56 @@
 
 第一次出队拿到 101，腾出下标 0；随后 105 正好写到下标 0，但它仍排在 104 后面。程序同时检查空队列与空目标指针；检查失败会返回非零。``CHECK`` 只给这段有 ``main`` 的宿主测试使用。
 
-练习：把容量改成 1，连续验证「空 → 入队 → 满，拒绝第二条 → 出队 → 空」，再重复两次。另一个练习是给调用者增加丢样计数：满时只计数，不更改 FIFO 里的内容。
-
 适用范围
 ------------------------------------------------------------------
 
 - 只验证主机上的单上下文实现。线程、DMA 或中断共享时，不能直接照搬这里对 ``head`` 或 ``count`` 的读改写。本章不假设并发安全，也不把 ``volatile`` 当成同步手段。
+
+容量为一的队列
+----------------------------------------------------------------
+
+把容量改成 1，连续验证「空 → 入队 → 满，拒绝第二条 → 出队 → 空」，再重复两次。另一个练习是给调用者增加丢样计数：满时只计数，不更改 FIFO 里的内容。
+
+将 ``sample_queue.c`` 另存为 ``queue_exercise.c``。把容量的定义改成下面这一行，然后替换 ``main``。丢样数由调用者维护；队列本身不需要改接口。
+
+.. code-block:: c
+
+   enum { QUEUE_CAP = 1 };
+
+新的 ``main`` 验证三轮空、满、出队；每轮试图入队的 999 都不能覆盖已保存的记录。
+
+.. code-block:: c
+
+   int main(void)
+   {
+       struct sample_queue q = {0};
+       struct sample got = {.light = 777u};
+       unsigned dropped = 0;
+
+       CHECK(!queue_pop(&q, &got) && got.light == 777u);
+       for (uint16_t value = 101u; value <= 103u; ++value) {
+           CHECK(queue_push(&q, (struct sample){.light = value}));
+           if (!queue_push(&q, (struct sample){.light = 999u})) {
+               ++dropped;
+           }
+           CHECK(dropped == (unsigned)(value - 100u) && q.count == 1u);
+           CHECK(queue_pop(&q, &got) && got.light == value);
+           CHECK(!queue_pop(&q, &got) && got.light == value);
+           printf("pop=%u dropped=%u\n", (unsigned)got.light, dropped);
+       }
+
+       return 0;
+   }
+
+.. code-block:: bash
+
+   gcc -std=c11 -Wall -Wextra -Wpedantic -Werror queue_exercise.c -o queue-exercise
+   ./queue-exercise
+
+验收输出：
+
+.. code-block:: text
+
+   pop=101 dropped=1
+   pop=102 dropped=2
+   pop=103 dropped=3

@@ -93,7 +93,27 @@ GNU 的 ``current`` 手册跟随开发版，不是你机器上的版本号。202
 
 ``start`` 从头运行并临时停在 ``main``，这时首行的局部结构体还未初始化。``next`` 执行初始化（包含整个函数调用），到下一源码行；这时再读 ``result``，预期可看到 ``{accepted = 3, total = 15}``。继续后程序打印并正常退出，最后退出调试器。保留操作系统默认的地址随机化不影响本例；不要把绝对地址或 PID 当作验收项。Windows 上可将自己编译的产物命名为 ``batch.exe``；Windows 验证用 ``-x`` 读取 GDB 命令文件，不照搬面向 Linux 的启动选项。
 
-练习
+替换输入后的调试
 ----------------------------------------
 
-把 ``readings`` 中的 1 改成 4，重新编译，再调试一次。说明变化发生在哪一步，验证预期是接受 4 条、总和 19。这个练习的起点是同一源码、同一目录的新二进制，不要把未重编的运行结果归因于 GDB。
+把 ``readings`` 里的 1 改成 4。用不同的文件名保留原版，后续各章仍用原版 ``batch``：
+
+.. code-block:: bash
+
+   sed 's/7u, 1u, 5u/7u, 4u, 5u/' batch.c > batch-exercise.c
+   gcc -std=c11 -Wall -Wextra -Wpedantic -Werror -g -O0 batch-exercise.c -o batch-exercise
+   ./batch-exercise
+   gdb -q -nx -iex 'set auto-load off' -iex 'set debuginfod enabled off' ./batch-exercise
+
+.. code-block:: gdb
+
+   set disable-randomization off
+   start
+   next
+   print result
+   continue
+   quit
+
+程序输出 ``accepted=4 total=19``。``next`` 执行完初始化后，``result``
+就已经是 ``{accepted = 4, total = 19}``；多出来的一条来自 4 通过了筛选条件，
+不是打印时才算出来的。

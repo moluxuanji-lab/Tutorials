@@ -68,4 +68,50 @@ Linux 在源文件目录里编译成功后运行：
 「数学和已变小」。如果换成有符号累加器，且数学结果超出了该有符号类型的范围，
 则是未定义行为，不能拿它来演示回绕。
 
+记录循环次数
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+保存为 ``loop_practice.c``。在每次进入循环体时更新 ``steps``，把手推的次数变成能观察的输出。最后一行只用无符号运算演示回绕。
+
+.. code-block:: c
+
+   #include <limits.h>
+   #include <stdio.h>
+
+   static unsigned sum_first(unsigned count, unsigned *steps)
+   {
+       unsigned sum = 0u;
+       *steps = 0u;
+       for (unsigned i = 0u; i < count; ++i) {
+           sum += i;
+           ++*steps;
+       }
+       return sum;
+   }
+
+   int main(void)
+   {
+       const unsigned counts[] = {0u, 1u, 5u};
+       for (size_t i = 0; i < sizeof counts / sizeof counts[0]; ++i) {
+           unsigned steps;
+           const unsigned sum = sum_first(counts[i], &steps);
+           printf("count=%u steps=%u sum=%u\n", counts[i], steps, sum);
+       }
+       printf("UINT_MAX + 1u = %u\n", UINT_MAX + 1u);
+       return 0;
+   }
+
+.. code-block:: bash
+
+   gcc -std=c11 -Wall -Wextra -Wpedantic -Werror loop_practice.c -o loop_practice && ./loop_practice
+
+预期输出：
+
+.. code-block:: text
+
+   count=0 steps=0 sum=0
+   count=1 steps=1 sum=0
+   count=5 steps=5 sum=10
+   UINT_MAX + 1u = 0
+
 本章示例在 Debian x86-64 / GCC 14.2.0 上实际编译运行，未验证 Windows 或实板。

@@ -107,7 +107,18 @@
 
 本章实测运行了这个宿主程序，并用 Arm GCC 14.2.1 / GNU Binutils 2.44 检查了上述目标文件。前者验证四个值，后者验证这组符号能在 Arm 对象间匹配。两者都没有验证复位入口、链接地址、栈或任何板上行为，不能作为烧录或实板通过的依据。
 
-练习与核对
+部分链接的核对
 ----------------------------------------
 
-只看 ``build/only-report.o`` 和 ``build/labels.o``，分别写下：还有哪些未定义符号、ELF 类型是什么、能否当作可执行镜像。前两个问题用命令输出回答，最后一个用“部分链接”的含义解释。
+用相同命令检查两个产物，不把“命令没有报错”当作引用已经解析：
+
+.. code-block:: bash
+
+   for obj in build/only-report.o build/labels.o; do
+       printf '\n%s\n' "$obj"
+       LC_ALL=C arm-none-eabi-readelf -h "$obj" | grep 'Type:'
+       arm-none-eabi-nm -u "$obj"
+   done
+
+两份都是 ``REL``。第一份仍列出 ``U bucket_index``，第二份的 ``nm -u``
+没有输出。没有未定义符号只说明这组引用能在对象中找到定义，两份都不是可执行镜像。

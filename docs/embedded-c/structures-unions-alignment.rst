@@ -103,3 +103,48 @@
 --------
 
 只验证了主机内存和输出，不宣称测试了目标 ABI。
+
+核对毫伏记录的编码
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+保留 ``records.c`` 的头文件、类型定义和 ``encode``，替换 ``main``。逐字节比较三组预期结果，不用主机的 ``sizeof`` 或内存布局作为判据。
+
+.. code-block:: c
+
+   int main(void)
+   {
+       const struct {
+           uint16_t millivolts;
+           uint8_t expected[3];
+       } cases[] = {
+           {0x0000u, {1u, 0x00u, 0x00u}},
+           {0x3456u, {1u, 0x34u, 0x56u}},
+           {0xffffu, {1u, 0xffu, 0xffu}}
+       };
+       for (size_t i = 0; i < sizeof cases / sizeof cases[0]; ++i) {
+           const struct record r = {.tag = MILLIVOLTS, .data.mv = cases[i].millivolts};
+           uint8_t out[3] = {0};
+
+           if (!encode(&r, out)) return 1;
+           for (size_t j = 0; j < sizeof out; ++j) {
+               if (out[j] != cases[i].expected[j]) return 1;
+           }
+           printf("%04X -> %02X %02X %02X\n", (unsigned)cases[i].millivolts,
+                  (unsigned)out[0], (unsigned)out[1], (unsigned)out[2]);
+       }
+       return 0;
+   }
+
+.. code-block:: bash
+
+   gcc -std=c11 -Wall -Wextra -Wpedantic -Werror records.c -o records && ./records
+
+预期输出：
+
+.. code-block:: text
+
+   0000 -> 01 00 00
+   3456 -> 01 34 56
+   FFFF -> 01 FF FF
+
+中间那行能抓住高、低字节写反的错误；只跑首尾两组抓不到。

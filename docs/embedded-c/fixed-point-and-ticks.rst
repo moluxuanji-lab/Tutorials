@@ -97,9 +97,47 @@
    tick: elapsed=4 pending
    tick: elapsed=5 expired
 
-练习：把等待阈值改为 1，令起点等于 ``UINT32_MAX``。验收：同一读数尚未到期，读到 0 时正好到期；不要通过让程序长时间睡眠来造这个用例。再把读数时间设置成等于起点，解释为什么仅看这两个数无法区分经过 0 tick 和完整一圈。
-
 适用范围
 ------------------------------------------------------------------
 
 - 实验要求提供 ``uint16_t`` 和 ``uint32_t``。实测的是主机计算与合成 tick，不是硬件精度、校准或实时性。
+
+回绕点前后一个 tick
+----------------------------------------------------------------
+
+把等待阈值改为 1，令起点等于 ``UINT32_MAX``。验收：同一读数尚未到期，读到 0 时正好到期；不要通过让程序长时间睡眠来造这个用例。再把读数时间设置成等于起点，解释为什么仅看这两个数无法区分经过 0 tick 和完整一圈。
+
+将 ``integer_measurement.c`` 另存为 ``tick_exercise.c``。保留 ADC 的检查，从 ``main`` 里的 ``const uint32_t start`` 开始替换计时部分；末尾原有 ``return 0;`` 保留。输入全是手工构造的时钟读数。
+
+.. code-block:: c
+
+   const uint32_t start = UINT32_MAX;
+   CHECK(tick_elapsed(start, start) == 0u);
+   CHECK(!tick_expired(start, start, 1u));
+   puts("same tick: pending");
+
+   CHECK(tick_elapsed(0u, start) == 1u);
+   CHECK(tick_expired(0u, start, 1u));
+   puts("wrapped to zero: expired");
+
+   const uint_least64_t whole_turn = UINT64_C(1) << 32;
+   const uint32_t after_turn = (uint32_t)((uint_least64_t)start + whole_turn);
+   CHECK(after_turn == start && tick_elapsed(after_turn, start) == 0u);
+   puts("full turn: indistinguishable from no tick");
+
+.. code-block:: bash
+
+   gcc -std=c11 -Wall -Wextra -Wpedantic -Werror tick_exercise.c -o tick-exercise
+   ./tick-exercise
+
+验收输出：
+
+.. code-block:: text
+
+   mV: 0 1 1650 3299 3300
+   range: rejected 4096
+   same tick: pending
+   wrapped to zero: expired
+   full turn: indistinguishable from no tick
+
+窄计数器只保留模 ``2^32`` 的结果；整圈和零间隔的读数完全一样。这就是为什么比较起点和当前时刻时必须满足不到整圈的前提。

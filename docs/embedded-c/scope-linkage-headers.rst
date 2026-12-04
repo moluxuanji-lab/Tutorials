@@ -95,3 +95,52 @@
 前两个命令分别编译，各自产生一个目标文件；链接时才把调用与对应的外部定义接起来。``-fno-common`` 有助于揭露误写在多个翻译单元里的暂定定义；它不会把 ``static`` 对象变成共享对象。
 
 练习：画出 ``client.c`` 可见的三个名字，再标出不能以这个名字访问的 ``count``。如果确实需要两个相互独立的计数器，应该把状态放入由调用者持有的对象并传给接口，而不是复制头文件里的全局变量。本例只有一个调用线程，不声称自增具有并发原子性。
+
+检查符号和独立计数器
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+``sample_count_abi``、``sample_count_add``、``sample_count_read`` 都由头文件向调用方声明。``count`` 在 ``sample_count.c`` 中具有内部链接，并未向调用方声明。下面先检查原模块对外可见的已定义符号，再把两个计数器各自保存的状态放到调用方。新程序保存为 ``counter_objects.c``。
+
+.. code-block:: c
+
+   #include <stdio.h>
+
+   struct counter {
+       unsigned value;
+   };
+
+   static void counter_add(struct counter *state)
+   {
+       ++state->value;
+   }
+
+   int main(void)
+   {
+       struct counter first = {0u};
+       struct counter second = {0u};
+
+       counter_add(&first);
+       counter_add(&first);
+       counter_add(&second);
+       if (first.value != 2u || second.value != 1u) return 1;
+       printf("first=%u second=%u\n", first.value, second.value);
+       return 0;
+   }
+
+.. code-block:: bash
+
+   gcc -std=c11 -Wall -Wextra -Wpedantic -Werror -fno-common -c sample_count.c -o sample_count.o &&
+   nm -g --defined-only sample_count.o | awk '{ print $NF }'
+   gcc -std=c11 -Wall -Wextra -Wpedantic -Werror counter_objects.c -o counter_objects &&
+   ./counter_objects
+
+预期输出：
+
+.. code-block:: text
+
+   sample_count_abi
+   sample_count_add
+   sample_count_read
+   first=2 second=1
+
+调用同一个 ``counter_add``，传入不同的 ``struct counter`` 对象，不需要复制全局变量。这里只在一个线程里调用。

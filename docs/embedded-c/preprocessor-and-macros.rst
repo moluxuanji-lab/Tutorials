@@ -92,3 +92,36 @@
 --------
 
 实验只比较主机生成的两个程序和一次预期诊断。
+
+比较默认构建和显式关闭
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+沿用 ``config_demo.c``，执行下面的 Shell 代码。先比较两份程序的实际输出，再用 ``-E`` 只做预处理，并检查日志那一行有没有保留。无需修改 C 文件。
+
+.. code-block:: bash
+
+   (
+       set -eu
+       export LC_ALL=C
+       gcc -std=c11 -Wall -Wextra -Wpedantic -Werror -Wundef config_demo.c -o default_trace
+       gcc -std=c11 -Wall -Wextra -Wpedantic -Werror -Wundef -DDEMO_TRACE=0 config_demo.c -o trace_off
+       ./default_trace > default_trace.txt
+       ./trace_off > trace_off.txt
+       diff -u default_trace.txt trace_off.txt
+       cat trace_off.txt
+
+       gcc -std=c11 -E -P -DDEMO_TRACE=0 config_demo.c -o trace_off.i
+       gcc -std=c11 -E -P -DDEMO_TRACE=1 config_demo.c -o trace_on.i
+       ! grep -Fq 'trace: sample complete' trace_off.i || exit 1
+       grep -Fq 'trace: sample complete' trace_on.i
+       printf '%s\n' 'trace line: absent with 0, present with 1'
+   )
+
+预期输出：
+
+.. code-block:: text
+
+   limited=10 reads=1
+   trace line: absent with 0, present with 1
+
+``DEMO_TRACE`` 定义为 0 时，宏存在，但是 ``#if (DEMO_TRACE)`` 判断为假。

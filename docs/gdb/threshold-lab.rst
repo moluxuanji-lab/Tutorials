@@ -52,4 +52,29 @@
      ./batch-fixed | grep -Fx 'accepted=3 total=15'
    )
 
-验收单至少记三条：失败输出、错误停点及参数/返回值、修复后输出。再想一个一般的测试方法：把输入阈值以下、恰好阈值、阈值以上分别作为断言，不依赖调试器。GDB 给出定位证据，程序测试防止问题回来。
+边界输入回归
+----------------------------------------
+
+从 ``batch-fixed.c`` 生成三个单输入变体。分别测试阈值以下、恰好阈值、阈值以上；
+这一步不启动调试器：
+
+.. code-block:: bash
+
+   (
+     set -eu
+     check_reading() {
+         local value=$1 expected=$2 name actual
+         name="batch-case-$value"
+         sed "s/{2u, 3u, 7u, 1u, 5u}/{${value}u}/" batch-fixed.c > "$name.c"
+         gcc -std=c11 -Wall -Wextra -Wpedantic -Werror -O2 "$name.c" -o "$name"
+         actual=$(./"$name")
+         printf 'input=%s: %s\n' "$value" "$actual"
+         test "$actual" = "$expected"
+     }
+     check_reading 2 'accepted=0 total=0'
+     check_reading 3 'accepted=1 total=3'
+     check_reading 4 'accepted=1 total=4'
+   )
+
+每条输出应与调用里给出的预期一致，否则这一组检查失败。把这三条与最初的失败
+输出、GDB 里的参数和返回值一起记录；前者验证修复，后者说明为什么漏计。

@@ -38,7 +38,25 @@ GDB 观察点
 
 普通 ``watch`` 关注表达式值变化，有些目标可借硬件触发，也可由软件逐步比较；支持、可观察大小和数量受目标与调试实现约束。软件方式可能比正常运行慢很多。``rwatch`` 和 ``awatch`` 分别针对读和访问，GNU GDB 的这两种命令要求硬件支持。本章不假设你的板卡支持，也不会为了演示修改系统策略。
 
-练习
+累计总和的观察点
 ----------------------------------------
 
-在同一模式下改为观察 ``&batch->total``；有效输入 3 使其第一次从 0 变为 3。再说明为什么它停的位置会和计数观察点不同。
+开启新的 GDB 会话，改为观察 ``total`` 所在的存储：
+
+.. code-block:: gdb
+
+   set disable-randomization off
+   break add_reading if value == 2
+   run
+   set $total_addr = &batch->total
+   watch -location *$total_addr
+   disable 1
+   continue
+   print *batch
+   delete 2
+   continue
+   quit
+
+第一次有效输入 3 使 ``total`` 从 0 变为 3，``print *batch`` 显示计数已经为 1。
+计数先写、总和后写，所以观察这两个字段会停在不同的位置。下一次运行时重新取地址，
+不要沿用旧指针。

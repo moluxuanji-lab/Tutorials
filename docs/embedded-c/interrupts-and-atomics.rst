@@ -107,9 +107,38 @@
 
    received 20000 samples in order
 
-练习：在创建线程之前，先单线程调用 ``try_get``，检查空槽返回 false，且不改变输出的哨兵值。再连续调用两次 ``try_put``，第二次应返回 false，第一次写的数据应还能取到。重置为空或把测试放入另一个 ``mailbox`` 对象，再做双线程实验。不要靠删除同步后“跑起来没报错”来证明正确。
-
 适用范围
 ----------------------------------------------------------------
 
 - 只验证 GCC/Linux 的线程运行结果，未验证 ISR 调用、阻塞行为、DMA 可见性或实时性。
+
+验证空槽和满槽
+----------------------------------------------------------------
+
+在创建线程之前，先单线程调用 ``try_get``，检查空槽返回 false，且不改变输出的哨兵值。再连续调用两次 ``try_put``，第二次应返回 false，第一次写的数据应还能取到。重置为空或把测试放入另一个 ``mailbox`` 对象，再做双线程实验。不要靠删除同步后“跑起来没报错”来证明正确。
+
+将 ``mailbox.c`` 另存为 ``mailbox_exercise.c``，把下面的代码放在 ``main`` 开头、``static struct mailbox box;`` 之前。新对象 ``probe`` 只由主线程访问；原来的双线程实验仍使用独立的静态邮箱。
+
+.. code-block:: c
+
+   struct mailbox probe;
+   atomic_init(&probe.full, 0u);
+   probe.value = 0;
+   unsigned observed = 77u;
+   if (try_get(&probe, &observed) || observed != 77u) return 1;
+   if (!try_put(&probe, 123u) || try_put(&probe, 456u)) return 1;
+   if (!try_get(&probe, &observed) || observed != 123u) return 1;
+   if (try_get(&probe, &observed) || observed != 123u) return 1;
+   puts("slot: empty preserves output; full preserves first sample");
+
+.. code-block:: bash
+
+   gcc -std=c11 -Wall -Wextra -Wpedantic -Werror -O2 -pthread mailbox_exercise.c -o mailbox-exercise
+   timeout 10s ./mailbox-exercise
+
+验收输出：
+
+.. code-block:: text
+
+   slot: empty preserves output; full preserves first sample
+   received 20000 samples in order

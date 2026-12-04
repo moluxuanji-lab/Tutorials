@@ -72,3 +72,50 @@ Linux 在源文件目录里编译成功后运行：
 解释为什么 ``-1L`` 如果直接转成 ``unsigned long`` 会变成 ``ULONG_MAX``，
 以及为什么本例不需要先做该转换就能拒绝负值。默认与两个变体均在
 Debian x86-64 / GCC 14.2.0 上实际编译运行，未验证 Windows 或实板。
+
+验证转换边界
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+保存为 ``range_practice.c``。依次用题目给出的三个输入检查转换；最后单独观察 ``-1L`` 的无符号转换，不把转换结果拿来判断原值是否为负。
+
+.. code-block:: c
+
+   #include <limits.h>
+   #include <stdint.h>
+   #include <stdio.h>
+
+   int main(void)
+   {
+       const long inputs[] = {70000L, 65535L, -1L};
+
+       for (size_t i = 0; i < sizeof inputs / sizeof inputs[0]; ++i) {
+           const long raw = inputs[i];
+           if (raw >= 0L && (unsigned long)raw <= UINT16_MAX) {
+               const uint16_t mv = (uint16_t)raw;
+               printf("%ld -> in range: %u\n", raw, (unsigned)mv);
+           } else {
+               printf("%ld -> out of range\n", raw);
+           }
+       }
+
+       if ((unsigned long)-1L != ULONG_MAX) {
+           return 1;
+       }
+       puts("-1L converted to ULONG_MAX");
+       return 0;
+   }
+
+.. code-block:: bash
+
+   gcc -std=c11 -Wall -Wextra -Wpedantic -Werror range_practice.c -o range_practice && ./range_practice
+
+预期输出：
+
+.. code-block:: text
+
+   70000 -> out of range
+   65535 -> in range: 65535
+   -1 -> out of range
+   -1L converted to ULONG_MAX
+
+转成无符号类型按 ``ULONG_MAX + 1`` 的数学意义取模；``-1L`` 对应最大值。范围检查里的 ``raw >= 0L`` 为假时，``&&`` 右边不会求值，因此无需转换就能拒绝负数。

@@ -108,11 +108,51 @@ volatile 不提供互斥、跨线程同步、对普通内存的屏障，也不�
 
 紧接着再读时，位 0 已清，不应增加写次数。反例读到两位都是 1，将它们一起写回，演示了位 1 是怎么被误清的。
 
-练习：在模型中把初值分别设为 0、仅 READY、仅 OVERRUN 和两者同时置位，断言只有 READY 置位时才写，另一位始终不动。若同一个事件位在软件读取后、清除前再次置位，单个粘滞位不保证能表示两次事件。真设备是否丢事件取决于它的锁存规则、FIFO 或计数器，不能从这个模型推断。
-
 适用范围
 ----------------------------------------------------------------
 
 - 本章只验一个有明文约定的模拟寄存器，不宣称已验证 Cortex-M、厂商寄存器、DMA 或中断行为。
 
 原子和中断边界在后续章节说明。
+
+四种状态位组合
+----------------------------------------------------------------
+
+在模型中把初值分别设为 0、仅 READY、仅 OVERRUN 和两者同时置位，断言只有 READY 置位时才写，另一位始终不动。若同一个事件位在软件读取后、清除前再次置位，单个粘滞位不保证能表示两次事件。真设备是否丢事件取决于它的锁存规则、FIFO 或计数器，不能从这个模型推断。
+
+将上面的 ``mmio_demo.c`` 另存为 ``mmio_exercise.c``，只替换 ``main``，保留读写模型。每一项重新初始化模拟状态，读一次；只有就绪位原来为 1 才写。此练习仅运行主机模型，不访问真实寄存器。
+
+.. code-block:: c
+
+   int main(void)
+   {
+       const uint32_t initial[] = {0, READY, OVERRUN, STATUS_MASK};
+       for (size_t i = 0; i < sizeof initial / sizeof initial[0]; ++i) {
+           struct fake_status state = { .state = initial[i] };
+           const bool had_ready = (initial[i] & READY) != 0;
+           const bool took_ready = take_ready(&state);
+           const uint32_t remaining = initial[i] & OVERRUN;
+           if (took_ready != had_ready || state.state != remaining ||
+               state.reads != 1u || state.writes != (unsigned)had_ready) {
+               return 1;
+           }
+           printf("initial=%lu after=%lu reads=%u writes=%u\n",
+                  (unsigned long)initial[i], (unsigned long)state.state,
+                  state.reads, state.writes);
+       }
+       return 0;
+   }
+
+.. code-block:: bash
+
+   gcc -std=c11 -Wall -Wextra -Wpedantic -Werror -O2 mmio_exercise.c -o mmio-exercise
+   ./mmio-exercise
+
+验收输出：
+
+.. code-block:: text
+
+   initial=0 after=0 reads=1 writes=0
+   initial=1 after=0 reads=1 writes=1
+   initial=2 after=2 reads=1 writes=0
+   initial=3 after=2 reads=1 writes=1

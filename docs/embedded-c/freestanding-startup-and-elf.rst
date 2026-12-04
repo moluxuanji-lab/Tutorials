@@ -88,9 +88,48 @@
    .data has distinct VMA and LMA
    .bss has no bytes in the ELF file
 
-要看证据细节，可执行 ``objdump -h image.elf`` 并比较 VMA/LMA 两列，或查看 ``image.map`` 中实际选中的输入段。练习：仅在实验脚本中去掉 ``.data`` 的 ``AT > ROM`` 后重新链接，确认 VMA/LMA 检查失败；恢复后应通过。ELF 入口与芯片的硬件复位向量不是一个概念，检查这三项也不等于验证启动成功。
+要看证据细节，可执行 ``objdump -h image.elf`` 并比较 VMA/LMA 两列，或查看 ``image.map`` 中实际选中的输入段。
 
 适用范围
 ----------------------------------------------------------------
 
 - 这里验证的是宿主工具生成的 ELF 和符号布局；真实启动、链接需求、栈、时钟、向量表都需针对目标另验。
+
+对照加载地址与运行地址
+----------------------------------------------------------------
+
+仅在实验脚本中去掉 ``.data`` 的 ``AT > ROM`` 后重新链接，确认 VMA/LMA 检查失败；恢复后应通过。ELF 入口与芯片的硬件复位向量不是一个概念，检查这三项也不等于验证启动成功。
+
+在 ``image.c`` 和 ``image.ld`` 所在目录运行下面的脚本。它从原脚本生成副本，只删副本中 ``.data`` 的 ``AT > ROM``。两个构建分别检查 VMA/LMA 是否不同；不执行产出的 ELF，也不烧录。
+
+.. code-block:: bash
+
+   (
+       set -eu
+       export LC_ALL=C
+       gcc -std=c11 -Wall -Wextra -Wpedantic -Werror -ffreestanding \
+           -fno-pie -fno-stack-protector -fno-asynchronous-unwind-tables \
+           -c image.c -o image_compare.o
+       sed '/^[[:space:]]*\.data[[:space:]]/s/ AT > ROM//' image.ld > image_without_at.ld
+       ld --build-id=none -T image.ld -o image_split.elf image_compare.o
+       ld --build-id=none -T image_without_at.ld -o image_flat.elf image_compare.o
+
+       check_layout() {
+           objdump -h "$1" | awk -v expected="$2" -v file="$1" '
+               $2 == ".data" {
+                   found = 1
+                   actual = ($4 == $5 ? "equal" : "different")
+                   print file ": VMA/LMA " actual
+               }
+               END { exit !(found && actual == expected) }'
+       }
+       check_layout image_split.elf different
+       check_layout image_flat.elf equal
+   )
+
+验收输出：
+
+.. code-block:: text
+
+   image_split.elf: VMA/LMA different
+   image_flat.elf: VMA/LMA equal

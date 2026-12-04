@@ -64,7 +64,22 @@ GCC 可以分别输出预处理结果、汇编和目标文件。本例保持源�
 - “指令更少” 不等于已经证明更快；没有运行或计时就不要给出延时、周期或节能结论。``-Wall -Wextra -Wpedantic -Werror`` 是这节课的编译纪律，不是功能正确性的证明。
 - 同一个 C 局部变量没有出现在反汇编里，并不意味着计算被漏掉。看优化版如何从输入寄存器得到返回值，再用测试覆盖边界。
 
-练习与核对
+体积优化对比
 ----------------------------------------
 
-用同一方法再生成一份 ``-Os`` 的对象，在记录里填写编译器版本、优化级别、符号大小，以及一处具体的指令差异或“一样”。如果字节数恰好相同，也要检查指令后再下结论。
+接着用本章的 ``cc_m4`` 函数生成 ``-Os`` 产物，并和 ``-O2`` 对照：
+
+.. code-block:: bash
+
+   cc_m4 -Os -E layout.c -o build/layout-Os.i
+   cc_m4 -Os -S build/layout-Os.i -o build/layout-Os.s
+   arm-none-eabi-gcc -mcpu=cortex-m4 -mthumb \
+       -c build/layout-Os.s -o build/layout-Os.o
+   for opt in O2 Os; do
+       printf '\n-%s\n' "$opt"
+       arm-none-eabi-nm -S --radix=d --defined-only "build/layout-$opt.o"
+       arm-none-eabi-objdump -d --disassemble=column_width "build/layout-$opt.o"
+   done
+
+在本章工具链上，两份函数都是 12 字节，且都用 ``add.w`` 配合移位计算乘五。
+记录实际符号大小和指令；仅凭大小相同不能判断指令相同，也不能得出测速结论。

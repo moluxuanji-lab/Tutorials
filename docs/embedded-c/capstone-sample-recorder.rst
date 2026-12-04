@@ -145,10 +145,76 @@
 
 手工追踪一次：``UINT32_MAX - 1`` 到 0 是 2 tick，到 1 是 3 tick，所以第一个任务在 1 才发生。两个成功样本保留了序号 5 和 6；队满时丢弃了已经编号的 7；读源失败不分配编号，恢复读到的 603 因而是序号 8。
 
-练习：显式测试序号从 ``UINT32_MAX`` 回绕到 0，再增加一个队列满后连续失败的用例。写出你的验收表：哪份数据已入队，哪份已编码交给调用者，哪些证据表明数据真的被接收。若移植到 RTOS 或实板，再另测调度时限、堆栈、断线、回调超时和并发保护，不用这份宿主报告替代。
-
 相关章节
 ----------------------------------------------------------------
 
 - `字节序与定长帧编解码 <byte-order-and-frames.html>`_ 给出完整线格式和两端代码。
 - `定点与回绕计时 <fixed-point-and-ticks.html>`_、`驱动接口与故障恢复 <driver-callback-state-machine.html>`_ 分开解释计时和回调边界。
+
+序号回绕和连续丢样
+----------------------------------------------------------------
+
+显式测试序号从 ``UINT32_MAX`` 回绕到 0，再增加一个队列满后连续失败的用例。写出你的验收表：哪份数据已入队，哪份已编码交给调用者，哪些证据表明数据真的被接收。若移植到 RTOS 或实板，再另测调度时限、堆栈、断线、回调超时和并发保护，不用这份宿主报告替代。
+
+将 ``recorder.c`` 另存为 ``recorder_exercise.c``，保留第 12 章的 ``wire.h`` 和 ``wire.c``。为了连测两次队满，把 ``fixture_read`` 里 ``script`` 的数据行换成下面这一行，五次采样都报告成功。
+
+.. code-block:: c
+
+   {true, 600}, {true, 601}, {true, 602}, {true, 607}, {true, 603}
+
+替换 ``main``。前两次采样把队列填满，后两次分别分配序号 1、2 后被拒绝。腾出空间后再采一次。
+
+.. code-block:: c
+
+   int main(void)
+   {
+       struct recorder r = { .sequence = UINT32_MAX };
+       struct fixture f = {0};
+       uint8_t packet[FRAME_WIRE_SIZE];
+       struct frame_sample got = {0};
+
+       REQUIRE(tick(&r, 3u, fixture_read, &f) == RECORDED);
+       REQUIRE(tick(&r, 6u, fixture_read, &f) == RECORDED);
+       REQUIRE(r.sequence == 1u && r.count == CAPACITY);
+       REQUIRE(tick(&r, 9u, fixture_read, &f) == DROPPED);
+       REQUIRE(tick(&r, 12u, fixture_read, &f) == DROPPED);
+       REQUIRE(r.sequence == 3u && r.count == CAPACITY && r.dropped == 2u);
+       puts("queued: max, 0; dropped: 1, 2");
+
+       REQUIRE(!encode_next(&r, packet, sizeof packet - 1) && r.count == CAPACITY);
+       REQUIRE(encode_next(&r, packet, sizeof packet));
+       REQUIRE(frame_decode(packet, sizeof packet, &got) == FRAME_OK);
+       REQUIRE(got.sequence == UINT32_MAX && got.millivolts == 600u);
+       printf("decoded: %lu/%u\n", (unsigned long)got.sequence, (unsigned)got.millivolts);
+
+       REQUIRE(encode_next(&r, packet, sizeof packet));
+       REQUIRE(frame_decode(packet, sizeof packet, &got) == FRAME_OK);
+       REQUIRE(got.sequence == 0u && got.millivolts == 601u);
+       printf("decoded: %lu/%u\n", (unsigned long)got.sequence, (unsigned)got.millivolts);
+       REQUIRE(!encode_next(&r, packet, sizeof packet));
+
+       REQUIRE(tick(&r, 15u, fixture_read, &f) == RECORDED);
+       REQUIRE(encode_next(&r, packet, sizeof packet));
+       REQUIRE(frame_decode(packet, sizeof packet, &got) == FRAME_OK);
+       REQUIRE(got.sequence == 3u && got.millivolts == 603u);
+       REQUIRE(!encode_next(&r, packet, sizeof packet) && r.dropped == 2u);
+       printf("decoded after recovery: %lu/%u\n",
+              (unsigned long)got.sequence, (unsigned)got.millivolts);
+       return 0;
+   }
+
+.. code-block:: bash
+
+   gcc -std=c11 -Wall -Wextra -Wpedantic -Werror -O2 wire.c recorder_exercise.c -o recorder-exercise
+   ./recorder-exercise
+
+验收输出：
+
+.. code-block:: text
+
+   queued: max, 0; dropped: 1, 2
+   decoded: 4294967295/600
+   decoded: 0/601
+   decoded after recovery: 3/603
+
+验收分三步：``RECORDED`` 只证明已入队；``encode_next`` 返回真才证明拿到了完整帧，短空间重试不应丢队；``frame_decode`` 成功且序号和值正确，才证明主机模拟接收方读到了该记录。实物链路还需从另一端收帧及核对两端日志。

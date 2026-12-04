@@ -111,7 +111,25 @@
 
 前一步已经生成相同配置的 ``.o``。第一行没有待执行的编译命令；第二行假定这个头文件刚刚变动，会打印重编 ``build/batch.o`` 的命令，但不修改文件。关键是 Makefile 的 ``-include``：光生成 ``.d`` 而构建系统不读取它，头文件依赖不会自动生效。另一方面，单纯改命令行 ``-D`` 的值不等于改了头文件；这份小 Makefile 并没有追踪编译选项，切换配置应使用不同构建目录或明确重建。
 
-练习与核对
+配置边界练习
 ----------------------------------------
 
-把覆盖值改为 32，再改为 33。合格的记录应分别是展开得到 32、超限被拒；再用 ``make -n -W`` 找到唯一需要重编的对象。不必修改项目已有文件的时间戳。本例已用 Arm GCC 14.2.1 和 GNU Make 4.4.1 实测，包括上述边界值；本章检查的是预处理、编译和增量构建，并未在板上执行。
+在定义过 ``cc_m4`` 的同一个 Bash 会话中执行：
+
+.. code-block:: bash
+
+   (
+     set -eu
+     cc_m4 -DREPORT_BATCH=32u -E -P batch.c -o build/limit.i
+     grep -F 'return 32u;' build/limit.i
+     if cc_m4 -DREPORT_BATCH=33u -E batch.c -o build/above-limit.i 2>build/above-limit.log; then
+         echo '错误：33 未被拒绝' >&2
+         exit 1
+     fi
+     grep -F 'REPORT_BATCH must be in 1..32' build/above-limit.log
+     make -n -W include/report_config.h build/batch.o
+   )
+
+依次应看到 ``return 32u;``、头文件的超限诊断，以及一条以 ``-o build/batch.o``
+结尾的重编命令；最后一步不实际写对象。本例已用 Arm GCC 14.2.1 和 GNU Make
+4.4.1 实测，只核对预处理、编译和增量构建，不验证目标板行为。

@@ -87,9 +87,45 @@
    range regression: input=4095 actual=0 expected=1
    debug info: sample_in_range in range_demo.c
 
-``addr2line`` 找到了函数对应的源码位置，不是自动定位到哪一个比较错了。结合诊断中的输入值检查实现，才能得出是 “<” 写成了边界排除。练习：用 ``-O2`` 重跑行为测试；不把优化后仍存在同名函数当成必须结果。若编译器把函数内联，结构会变，行为测试应保持同样结论。更进一步可在宿主开启 ``-fsanitize=undefined`` 增加运行时检查，但它不会自动认识 4095 的业务含义。
+``addr2line`` 找到了函数对应的源码位置，不是自动定位到哪一个比较错了。结合诊断中的输入值检查实现，才能得出是 “<” 写成了边界排除。
 
 适用范围
 ----------------------------------------------------------------
 
 - 日志仅来自本例可控的主机回归；调试固件还要对应构建版本、目标配置、链接脚本和可复现的设备输入。
+
+优化构建的回归验收
+----------------------------------------------------------------
+
+用 ``-O2`` 重跑行为测试；不把优化后仍存在同名函数当成必须结果。若编译器把函数内联，结构会变，行为测试应保持同样结论。更进一步可在宿主开启 ``-fsanitize=undefined`` 增加运行时检查，但它不会自动认识 4095 的业务含义。
+
+在 ``range_demo.c`` 所在目录执行以下脚本。用同一份 C 源码构建正反两种情况，分别检查通过和预期失败；不依赖符号表能单独找到函数。
+
+.. code-block:: bash
+
+   (
+       set -eu
+       export LC_ALL=C
+       build() {
+           gcc -std=c11 -O2 -Wall -Wextra -Wpedantic -Werror \
+               -fsanitize=undefined -fno-sanitize-recover=all "$@" range_demo.c
+       }
+       build -o range_opt_ok
+       ./range_opt_ok
+
+       build -DDEMO_EDGE_REGRESSION=1 -o range_opt_bad
+       status=0
+       ./range_opt_bad >range_opt.out 2>range_opt.log || status=$?
+       test "$status" -eq 1
+       test ! -s range_opt.out
+       grep -Fx 'range regression: input=4095 actual=0 expected=1' range_opt.log
+   )
+
+验收输出：
+
+.. code-block:: text
+
+   4 boundary cases passed
+   range regression: input=4095 actual=0 expected=1
+
+脚本同时开启了 UBSan（未定义行为检查），但 4095 被错判为非法属于业务逻辑错误，抓住它的是边界用例，不是 UBSan。

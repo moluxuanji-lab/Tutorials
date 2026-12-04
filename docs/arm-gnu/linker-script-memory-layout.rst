@@ -62,13 +62,18 @@ VMA 是运行时地址，LMA 是装载地址。在本实验中，``.text`` 两�
 
  ``MEMORY`` 给区域地址和容量，``SECTIONS`` 把输入段归到输出段；``AT> FLASH`` 单独选择装载区域。用 ``LOADADDR`` 取得初值所在地址。``KEEP`` 与 ``--gc-sections`` 配合保留向量表。显式输出节对齐配合 ``ASSERT``，检查装载区与运行区的边界、字复制/清零对齐以及静态栈余量；并不监测运行时栈。
 
-验收与练习
+运行节与调试节
 ----------------------------------------------------------------
 
-写完下一章的两个源文件并完成其第一次链接后，在同一目录执行：
+用下一章的两个源文件生成 ``build/demo.elf`` 后，在同一目录执行：
 
 .. code-block:: bash
 
-   arm-none-eabi-objdump -h build/demo.elf
+   arm-none-eabi-objdump -h -j .data -j .bss build/demo.elf
+   arm-none-eabi-readelf -SW build/demo.elf |
+       grep -E '[[:space:]](\.data|\.bss|\.debug_info)[[:space:]]'
 
-确认 ``.data`` 的 VMA 是 ``0x20000000``，LMA 在 Flash；观察 ``.bss`` 没有 ``CONTENTS`` 标志。不用 ``.bss`` 的 LMA 栏推导镜像字节。练习：解释为什么仅扩大 ELF 文件占用，不一定增加烧录负担。
+``.data`` 的 VMA 应是 ``0x20000000``、LMA 在教学 Flash 区，且有 ``CONTENTS``。
+``.bss`` 的类型为 ``NOBITS``，没有 ``CONTENTS``；不要用它的 LMA 栏推导镜像
+字节。``.debug_info`` 占 ELF 文件空间，但没有分配标志 ``A``，本例导出的烧录镜像
+不收这节。这就是 ELF 文件变大而镜像不一定变大的一个例子。

@@ -82,3 +82,24 @@ Cortex-M 复位与启动
 ----------------------------------------------------------------
 
 这份启动例程约定复制源地址、复制目的区间的首尾，以及清零区间的首尾均按四字节对齐。脚本用显式输出节对齐和链接断言同时约束这些地址；这样不依赖于全局对象碰巧是四字节类型。本实验只布置了 MSP 和 Reset 两格，未实现异常或中断处理，也未调用 CMSIS 模板常用的 SystemInit/库启动入口。反汇编可看到两段循环和 ``bl demo_main``；不证明板上结果变成 42。没有上板，也没跑仿真。
+
+复位向量的字节检查
+----------------------------------------------------------------
+
+在包含 ``startup.S`` 和 ``build`` 的练习目录导出向量表。Python 按小端解码，再把地址和反汇编对照：
+
+.. code-block:: bash
+
+   arm-none-eabi-objcopy -O binary -j .vectors build/demo.elf build/vectors.bin
+   python3 - <<'PYTHON'
+   from pathlib import Path
+   from struct import unpack
+
+   msp, reset = unpack("<II", Path("build/vectors.bin").read_bytes())
+   assert reset & 1, "reset vector must select Thumb state"
+   print(f"MSP=0x{msp:08x} reset_pc=0x{reset & ~1:08x}")
+   PYTHON
+   arm-none-eabi-objdump -d --disassemble=Reset_Handler build/demo.elf
+
+本例给出 ``MSP=0x20002000 reset_pc=0x08000008``，其中后一个地址应与反汇编里
+``Reset_Handler`` 的第一条指令对上。它核对的是镜像里的初始值，不是实测寄存器。

@@ -73,7 +73,31 @@
 制造一次编译成功但链接失败
 ----------------------------------------------------------------
 
-在新的练习目录把 ``layout.ld`` 的 RAM 区长度从 ``8K`` 改为 ``512`` 字节。运行 ``make all``，预期链接以 ``less than 512 bytes left for stack`` 失败；把 RAM 恢复到 ``8K`` 后再构建，应恢复通过。不要把失败构建留下的旧 BIN 当本次成果。
+在新副本中将教学 RAM 缩到 512 字节，仍保留 512 字节的栈余量要求：
+
+.. code-block:: bash
+
+   (
+     set -eu
+     work=$(mktemp -d ./link-failure.XXXXXX)
+     cp startup.S app.c Makefile "$work/"
+     sed 's/LENGTH = 8K/LENGTH = 512/' layout.ld > "$work/layout.ld"
+     if make -C "$work" -j4 all >"$work/link.log" 2>&1; then
+         echo '错误：RAM 不足时链接竟成功了' >&2
+         exit 1
+     fi
+     test -s "$work/build/startup.o"
+     test -s "$work/build/app.o"
+     grep -F 'less than 512 bytes left for stack' "$work/link.log"
+     test ! -e "$work/build/demo.bin"
+
+     cp layout.ld "$work/layout.ld"
+     make -C "$work" -j4 all
+     (cd "$work" && python3 ../check.py)
+   )
+
+两个对象都已经生成，但链接断言失败且没有 BIN。复原脚本后，最后一行应重新报告
+``PASS``。独立目录避免将以前留下的 BIN 误作失败构建的结果。
 
 最后给出准确结论
 ----------------------------------------------------------------

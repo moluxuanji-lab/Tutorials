@@ -83,10 +83,15 @@ PowerShell 里不要复制 Bash 的行末反斜杠。把编译命令写在同一
    arm-none-eabi-gcc -std=c11 -Wall -Wextra -Wpedantic -Werror -O2 \
      -ffreestanding -mcpu=cortex-m4 -mthumb -c quantize.c -o quantize-o2.o
    arm-none-eabi-objdump -dr quantize-o2.o
+   for obj in quantize.o quantize-o2.o; do
+       printf '\n%s\n' "$obj"
+       LC_ALL=C arm-none-eabi-readelf -h "$obj" | grep -E 'Type:|Machine:'
+       arm-none-eabi-nm "$obj"
+   done
 
-本次优化对象的函数中看到 ``lsrs`` 和 ``bx lr``，这不是验收必须出现的指令。
-编译器版本和选项可改变具体输出。验收时记录工具链版本、两份对象的架构与文件
-类型，并解释「选对目标并生成对象」与「代码可在板上运行」之间还差什么。
+两份都应看到 ``REL``、``ARM`` 和 ``T quantize``。本次优化后的函数体使用
+``lsrs`` 和 ``bx lr``，但不同版本不一定生成相同指令。目标文件还没有链接，
+也没有复位入口或板上运行结果；优化不改变这一点。
 
 验证范围：Debian x86-64 / GNU Arm GCC 14.2.1 / Binutils 2.44，已实际生成并
 检查默认及 ``-O2`` 目标对象。未验证 Windows、链接、执行或实板烧录。

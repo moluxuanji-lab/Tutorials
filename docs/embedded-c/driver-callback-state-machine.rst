@@ -215,9 +215,83 @@
 
 第二次采样跨过 tick 回绕。第 4 tick 还在等待，模拟设备下一次轮询本可给出结果；第 5 tick 已到期限，因此先取消而不再取值。``no stale value`` 的含义是取样接口返回失败且不改输出，并不表示调用者手里上一个值变成了 0。上层应按返回值判断数据有效性。
 
-练习：为 ``fake_start`` 增加一个能拒绝下一次请求的开关。验收：第一次失败可区分为 ``START_DENIED``，不调用取消，不交付旧样本；显式恢复后，下一次启动才能重新成功。若要连续调用两次 ``reader_take``，验证只有第一次成功。
-
 适用范围
 ------------------------------------------------------------------
 
 - 只验证了主机上的模拟 I/O。移植时应依据目标驱动核对操作何时完成、如何取消、晚到的中断或回调如何处理，以及接口可在哪个执行上下文调用。
+
+启动被拒绝后的恢复
+----------------------------------------------------------------
+
+为 ``fake_start`` 增加一个能拒绝下一次请求的开关。验收：第一次失败可区分为 ``START_DENIED``，不调用取消，不交付旧样本；显式恢复后，下一次启动才能重新成功。若要连续调用两次 ``reader_take``，验证只有第一次成功。
+
+将 ``reader_fsm.c`` 另存为 ``reader_exercise.c``。用下面代码替换 ``struct fake_io`` 和 ``fake_start``，保留 ``fake_poll``、``fake_cancel`` 和阅读器逻辑。新开关只拒绝一次，还没启动就不需要取消。
+
+.. code-block:: c
+
+   struct fake_io {
+       bool active;
+       bool fail;
+       unsigned busy_polls;
+       unsigned cancels;
+       uint16_t next;
+       bool reject_next;
+   };
+
+   static bool fake_start(void *ctx)
+   {
+       struct fake_io *f = ctx;
+       if (f->reject_next) {
+           f->reject_next = false;
+           return false;
+       }
+       if (f->active) {
+           return false;
+       }
+       f->active = true;
+       return true;
+   }
+
+替换 ``main``，令阅读器先保存一个旧值，然后让第一次启动失败。恢复后用两次取值确认新样本只能交付一次。
+
+.. code-block:: c
+
+   int main(void)
+   {
+       struct fake_io f = { .next = 1200u, .reject_next = true };
+       struct reader r = {
+           .io = { .ctx = &f, .start = fake_start, .poll = fake_poll, .cancel = fake_cancel },
+           .state = IDLE,
+           .value = 700u
+       };
+       uint16_t got = 999u;
+
+       CHECK(!reader_request(&r, 0u));
+       CHECK(r.state == FAULT && r.fault == START_DENIED);
+       CHECK(!f.active && f.cancels == 0u && !f.reject_next);
+       CHECK(!reader_take(&r, &got) && got == 999u);
+       CHECK(!reader_request(&r, 1u) && !f.active);
+       puts("start denied: no cancel and no sample");
+
+       CHECK(reader_recover(&r));
+       CHECK(reader_request(&r, 1u));
+       reader_step(&r, 2u);
+       CHECK(reader_take(&r, &got) && got == 1200u);
+       CHECK(!reader_take(&r, &got) && got == 1200u);
+       puts("recovered: delivered one sample");
+       return 0;
+   }
+
+.. code-block:: bash
+
+   gcc -std=c11 -Wall -Wextra -Wpedantic -Werror reader_exercise.c -o reader-exercise
+   ./reader-exercise
+
+验收输出：
+
+.. code-block:: text
+
+   start denied: no cancel and no sample
+   recovered: delivered one sample
+
+这里只驱动模拟回调。真实驱动的清理、恢复与超时行为仍需在目标环境验证。

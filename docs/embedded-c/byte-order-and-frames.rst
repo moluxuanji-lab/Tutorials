@@ -158,9 +158,63 @@
    seq=12345678 mV=600
    all truncations and wrong version rejected
 
-不能只测编码后接着解码：如果两边一起写反，往返还可能成功。固定字节向量会把共同的错误找出来。练习：依次改类型为 ``0x32``、长度为 ``00 05``，最后传入 11 字节的数组。分别断言返回 ``FRAME_KIND``、``FRAME_LENGTH``、``FRAME_LENGTH``，且接收结构体保持上一次值。
+不能只测编码后接着解码：如果两边一起写反，往返还可能成功。固定字节向量会把共同的错误找出来。
 
 适用范围
 ----------------------------------------------------------------
 
 - 本例只处理完整帧，不从字节流寻找帧头、不修复错误，也没有校验和或身份验证。不能据此断言传输链路或设备已验收。
+
+拒绝三种坏帧
+----------------------------------------------------------------
+
+依次改类型为 ``0x32``、长度为 ``00 05``，最后传入 11 字节的数组。分别断言返回 ``FRAME_KIND``、``FRAME_LENGTH``、``FRAME_LENGTH``，且接收结构体保持上一次值。
+
+保存为 ``frame_exercise.c``，与 ``wire.h``、``wire.c`` 放在同一目录。每次只制造一种错误，下一次测试前恢复上一项改动。不要同时链接原来的 ``frame_demo.c``，两个程序各有一个 ``main``。
+
+.. code-block:: c
+
+   #include "wire.h"
+   #include <stdio.h>
+
+   int main(void)
+   {
+       /* 十个有效字节加一个多余字节；三个测试各自独立。 */
+       uint8_t frame[FRAME_WIRE_SIZE + 1] = {
+           0x01, 0x31, 0x00, 0x06, 0x12, 0x34, 0x56, 0x78, 0x02, 0x58, 0xff
+       };
+       struct frame_sample last;
+       if (frame_decode(frame, FRAME_WIRE_SIZE, &last) != FRAME_OK ||
+           last.sequence != UINT32_C(0x12345678) || last.millivolts != 600u) {
+           return 1;
+       }
+
+       frame[1] = 0x32;
+       const enum frame_result bad_kind = frame_decode(frame, FRAME_WIRE_SIZE, &last);
+       if (bad_kind != FRAME_KIND || last.sequence != UINT32_C(0x12345678) ||
+           last.millivolts != 600u) return 1;
+       frame[1] = 0x31;
+
+       frame[3] = 0x05;
+       const enum frame_result bad_length = frame_decode(frame, FRAME_WIRE_SIZE, &last);
+       if (bad_length != FRAME_LENGTH || last.sequence != UINT32_C(0x12345678) ||
+           last.millivolts != 600u) return 1;
+       frame[3] = 0x06;
+
+       const enum frame_result extra_byte = frame_decode(frame, sizeof frame, &last);
+       if (extra_byte != FRAME_LENGTH || last.sequence != UINT32_C(0x12345678) ||
+           last.millivolts != 600u) return 1;
+       puts("bad kind, wrong length and extra byte rejected; sample unchanged");
+       return 0;
+   }
+
+.. code-block:: bash
+
+   gcc -std=c11 -Wall -Wextra -Wpedantic -Werror wire.c frame_exercise.c -o frame-exercise
+   ./frame-exercise
+
+验收输出：
+
+.. code-block:: text
+
+   bad kind, wrong length and extra byte rejected; sample unchanged

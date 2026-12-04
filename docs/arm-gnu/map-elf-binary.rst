@@ -25,7 +25,24 @@ map 给出段、输入文件和部分装载地址；readelf 的程序头展示 E
 
 该版本链接报告 Flash 96 B、RAM 8 B，BIN 正好 96 B。向量 8 B、代码和常量 84 B、初值 4 B；RAM 的 8 B 来自 DATA 和 BSS 各 4 B，不等于峰值 RAM，链接报告不计随后运行时栈。Flash 扣账包含 ``.data`` 的初值，RAM 扣账包含它的运行时空间。不同工具链、对象顺序、脚本空洞都可能改变数值。
 
-练习：找回 seed
+初值在镜像中的位置
 ----------------------------------------------------------------
 
-从 map 和符号表找 seed 的 RAM 地址，用 ``data LMA - BIN 起始 LMA + seed VMA - data VMA`` 算镜像偏移。参考偏移 92，结果是小端的 17。
+本例的 BIN 从 ``.vectors`` 的 LMA 开始。因此 ``.data`` 的 LMA 减去该起点，
+再加上 ``seed`` 在 ``.data`` 内的偏移，就是要读取的 BIN 位置：
+
+.. code-block:: bash
+
+   (
+     set -euo pipefail
+     sections=$(arm-none-eabi-objdump -h build/demo.elf)
+     read -r data_vma data_lma < <(awk '$2 == ".data" {print $4, $5}' <<<"$sections")
+     image_lma=$(awk '$2 == ".vectors" {print $5}' <<<"$sections")
+     seed_vma=$(arm-none-eabi-nm --defined-only build/demo.elf | awk '$3 == "seed" {print $1}')
+     offset=$((16#$data_lma - 16#$image_lma + 16#$seed_vma - 16#$data_vma))
+     printf 'seed offset=%d\n' "$offset"
+     od -An -v -tx1 -j "$offset" -N 4 build/demo.bin
+   )
+
+本例偏移为 92，四个字节是 ``11 00 00 00``，按小端解读等于 17。
+换布局时重新计算，不把本例的偏移或起始 LMA 套到别的镜像上。

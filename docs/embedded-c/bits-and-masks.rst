@@ -99,3 +99,49 @@
 --------
 
 这里只验证数据变换，不将普通变量读改写等同于外设寄存器操作。
+
+检查所有档位和位号边界
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+保留 ``fields.c`` 的头文件、宏和三个辅助函数，替换 ``main``。每次都从同一个初始值开始，使每个档位的试验互不影响。
+
+.. code-block:: c
+
+   int main(void)
+   {
+       const uint32_t before = UINT32_C(0x800000BD);
+       for (unsigned mode = 0u; mode <= 7u; ++mode) {
+           uint32_t word = before;
+           if (!set_mode(&word, mode) || read_mode(word) != mode ||
+               (((unsigned long)word ^ (unsigned long)before) & ~MODE_MASK) != 0UL) {
+               return 1;
+           }
+       }
+       puts("modes 0..7: read back; outside bits unchanged");
+
+       uint32_t word = before;
+       if (set_mode(&word, 8u) || word != before) return 1;
+       puts("mode 8: rejected; word unchanged");
+
+       bool top = false;
+       if (!read_flag(word, 31u, &top) || !top ||
+           read_flag(word, 32u, &top) || !top) {
+           return 1;
+       }
+       puts("bit 31 is set; position 32 rejected");
+       return 0;
+   }
+
+.. code-block:: bash
+
+   gcc -std=c11 -Wall -Wextra -Wpedantic -Werror fields.c -o fields && ./fields
+
+预期输出：
+
+.. code-block:: text
+
+   modes 0..7: read back; outside bits unchanged
+   mode 8: rejected; word unchanged
+   bit 31 is set; position 32 rejected
+
+7/8 是三位字段的值边界，31/32 则是整个 32 位字的下标边界。

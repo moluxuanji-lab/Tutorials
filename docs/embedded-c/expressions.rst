@@ -58,3 +58,48 @@ Linux 在源文件目录里编译成功后运行：
 输入 ``0u`` 和 ``16u`` 时，输出相同，但走过的求值路径不同。用这一区别解释
 为什么不能只看程序输出就断定右操作数是否执行。三个输入均在
 Debian x86-64 / GCC 14.2.0 上实际编译运行，未验证 Windows 或实板。
+
+记录右操作数是否运行
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+保存为 ``short_circuit_practice.c``。把除法放进 ``divide_above``，进入函数时递增计数。这里仍然由左侧的非零检查保护除法。
+
+.. code-block:: c
+
+   #include <stdbool.h>
+   #include <stdio.h>
+
+   static bool divide_above(unsigned denominator, unsigned *calls)
+   {
+       ++*calls;
+       return 72u / denominator > 5u;
+   }
+
+   int main(void)
+   {
+       const unsigned inputs[] = {0u, 8u, 16u};
+
+       for (size_t i = 0; i < sizeof inputs / sizeof inputs[0]; ++i) {
+           const unsigned denominator = inputs[i];
+           unsigned calls = 0u;
+           const bool above = denominator != 0u && divide_above(denominator, &calls);
+
+           printf("%u: %s; division calls=%u\n",
+                  denominator, above ? "above" : "skip", calls);
+       }
+       return 0;
+   }
+
+.. code-block:: bash
+
+   gcc -std=c11 -Wall -Wextra -Wpedantic -Werror short_circuit_practice.c -o short_circuit_practice && ./short_circuit_practice
+
+预期输出：
+
+.. code-block:: text
+
+   0: skip; division calls=0
+   8: above; division calls=1
+   16: skip; division calls=1
+
+两个 ``skip`` 意义不同：0 没有做除法；16 做了除法，只是整数商 4 没有超过 5。

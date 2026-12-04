@@ -91,5 +91,38 @@ C 运行时按标准约定调用 ``main``，标准库提供本章用到的 ``pri
 #. 查看 ``ticks.o`` 的 ``Type`` 与 ``Machine``，解释为何此处未生成可执行文件，
    以及为何 ``-ffreestanding`` 没有改变目标架构。
 
+改值和检查目标文件
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+把下面的程序另存为 ``first_practice.c``；``ticks.c`` 沿用上面的代码。先运行宿主程序，再检查重新生成的目标文件。
+
+.. code-block:: c
+
+   #include <stdio.h>
+
+   int main(void)
+   {
+       const int supply_mv = 5000;
+       printf("Supply: %d mV\n", supply_mv);
+       return 0;
+   }
+
+.. code-block:: bash
+
+   gcc -std=c11 -Wall -Wextra -Wpedantic -Werror first_practice.c -o first_practice &&
+   ./first_practice &&
+   gcc -std=c11 -Wall -Wextra -Wpedantic -Werror -ffreestanding -c ticks.c -o ticks.o &&
+   LC_ALL=C readelf -h ticks.o | awk '/Type:|Machine:/ { sub(/^[[:space:]]+/, ""); print }'
+
+预期输出：
+
+.. code-block:: text
+
+   Supply: 5000 mV
+   Type:                              REL (Relocatable file)
+   Machine:                           Advanced Micro Devices X86-64
+
+这里的 ``-c`` 停在编译和汇编之后，没有链接；``REL`` 表示可重定位目标文件。``-ffreestanding`` 改变编译器对执行环境的假设，不改变所用工具链的目标。``Machine`` 这一行是在 x86-64 Linux 上的观测值。
+
 验证范围：Debian x86-64 / GCC 14.2.0 上，首例与改值练习均实际编译运行；
 独立环境示例已编译并检查目标文件。未验证 Windows、ARM 或实板。

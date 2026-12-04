@@ -86,3 +86,50 @@ C 字符串一直到第一个 ``'\0'`` 为止。数组 ``char a[] = "AB"`` 有�
 --------
 
 本例是主机上的内存实验，无硬件或字符编码转换。
+
+四字符标签的容量边界
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+最少需要 5 字节：4 个字符加 1 个终止符。保留 ``label.c`` 的头文件和 ``copy_label``，替换 ``main``。两个失败用例分别验证长度不足与内容非法，不能只看返回值，还要检查目标缓冲区是否保持原样。
+
+.. code-block:: c
+
+   int main(void)
+   {
+       const char raw[] = {'A', 'I', 'N', '0'};
+       const char with_zero[] = {'A', '\0', 'N', '0'};
+       char label[5] = "old";
+
+       if (!copy_label(label, sizeof label, raw, sizeof raw) ||
+           strcmp(label, "AIN0") != 0) {
+           return 1;
+       }
+       printf("capacity=%zu text=%s\n", sizeof label, label);
+
+       if (copy_label(label, sizeof label - 1u, raw, sizeof raw) ||
+           strcmp(label, "AIN0") != 0) {
+           return 1;
+       }
+       puts("capacity=4 rejected; previous label kept");
+
+       if (copy_label(label, sizeof label, with_zero, sizeof with_zero) ||
+           strcmp(label, "AIN0") != 0) {
+           return 1;
+       }
+       puts("embedded NUL rejected; previous label kept");
+       return 0;
+   }
+
+.. code-block:: bash
+
+   gcc -std=c11 -Wall -Wextra -Wpedantic -Werror label.c -o label && ./label
+
+预期输出：
+
+.. code-block:: text
+
+   capacity=5 text=AIN0
+   capacity=4 rejected; previous label kept
+   embedded NUL rejected; previous label kept
+
+标签最后的字符 ``'0'`` 不是零字节 ``'\0'``。

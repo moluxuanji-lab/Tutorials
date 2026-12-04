@@ -54,3 +54,26 @@ Makefile 集中记录构建命令和依赖关系。下面把前几章的命令�
 ----------------------------------------------------------------
 
 记录 GCC、Binutils、GNU Make 版本。这里核对同一路径下重复构建的 BIN 哈希，不承诺不同安装目录、版本或宿主机器的 ELF 哈希相同。调试信息可能保留构建路径；修改命令行参数后，应用独立构建目录或强制重建，不指望 Make 感知未列出的环境变化。
+
+缺失映射文件的恢复
+----------------------------------------------------------------
+
+在本章的练习目录里，先把生成的 map 改名留存，只请求恢复缺失的 map：
+
+.. code-block:: bash
+
+   (
+     set -eu
+     before=$(sha256sum build/demo.bin)
+     mv build/demo.map build/demo-before.map
+     make build/demo.map
+     test -s build/demo.map
+     make all
+     test "$before" = "$(sha256sum build/demo.bin)"
+     make -q all build/demo.map
+     echo 'map restored; BIN unchanged'
+   )
+
+恢复 map 会重新运行链接器，同时更新 ELF；下一次 ``make all`` 会因此重新导出 BIN。
+本章输出 ``map restored; BIN unchanged``，表明 map 已恢复且 BIN 哈希不变。
+这不要求两份 map 的文本逐字相同。

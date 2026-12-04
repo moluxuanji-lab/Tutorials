@@ -76,3 +76,43 @@ Linux 在源文件目录里编译成功后运行：
 有效对象。解释为什么第二次仍是同样的值，并指出 ``NULL`` 检查无法代替
 调用方维护对象生命周期。本章示例在 Debian x86-64 / GCC 14.2.0 上实际编译运行，
 未验证 Windows 或实板。
+
+验证交换和两个空指针分支
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+保留 ``ch5.c`` 的头文件和 ``swap_long``，把原来的 ``main`` 换成下面这段。分别验证左、右实参为空时，都不会改动有效对象。
+
+.. code-block:: c
+
+   int main(void)
+   {
+       long x = 9L;
+       long y = 21L;
+
+       swap_long(&x, &y);
+       if (x != 21L || y != 9L) return 1;
+       printf("swap: x=%ld y=%ld\n", x, y);
+
+       swap_long(&x, NULL);
+       if (x != 21L || y != 9L) return 1;
+       puts("right NULL: unchanged");
+
+       swap_long(NULL, &y);
+       if (x != 21L || y != 9L) return 1;
+       puts("left NULL: unchanged");
+       return 0;
+   }
+
+.. code-block:: bash
+
+   gcc -std=c11 -Wall -Wextra -Wpedantic -Werror ch5.c -o ch5 && ./ch5
+
+预期输出：
+
+.. code-block:: text
+
+   swap: x=21 y=9
+   right NULL: unchanged
+   left NULL: unchanged
+
+有空实参就直接返回，没有解引用。这里的 ``&x`` 和 ``&y`` 指向仍活着的对象；不能把悬空指针当成探测用例。

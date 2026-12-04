@@ -40,7 +40,24 @@ GDB 可以从命令文件读取断点和打印指令，批量运行同一组检�
 
 ``-x`` 读取命令文件，``--batch`` 执行完退出，``--return-child-result`` 要求结合被调程序的退出状态判断。管道末尾的 ``tee`` 成功不能掩盖 GDB 出错，所以 Bash 用 ``pipefail``；最后再独立检查五次读数、边界点和正常输出。不要用绝对地址或行号硬匹配日志。
 
-练习
+单次边界命中
 ----------------------------------------
 
-把断点换成 ``break add_reading if value == 3``，并把断点动作次数的预期改为 1。它能验证边界路径，但少了其余四条的证据。对功能验收，优先写普通程序测试；调试记录用于解释“不符合时实际走到哪了”。
+在同一目录从 ``trace.gdb`` 另存一份命令文件，只改变断点条件：
+
+.. code-block:: bash
+
+   (
+     set -euo pipefail
+     sed 's/^break add_reading$/break add_reading if value == 3/' \
+         trace.gdb > trace-boundary.gdb
+     gdb -q -nx --batch --return-child-result \
+         -iex 'set auto-load off' -iex 'set debuginfod enabled off' \
+         -x trace-boundary.gdb ./batch | tee trace-boundary.log
+     test "$(grep -c '^READING value=' trace-boundary.log)" -eq 1
+     grep -Fxq 'READING value=3 before=0' trace-boundary.log
+     grep -Fxq 'accepted=3 total=15' trace-boundary.log
+   )
+
+日志只出现一条 ``READING value=3 before=0``，程序汇总仍为 ``accepted=3 total=15``。
+这只给出边界那次调用的证据，其余四次没有被记录；它不能替代普通功能测试。

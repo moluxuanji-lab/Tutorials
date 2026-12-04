@@ -38,7 +38,25 @@ GDB 停在 ``should_keep`` 时，当前帧能看到参数值 3。要检查对应
 
 ``ptype`` 显示类型；``print`` 用 C 语义解释表达式；``x/5uw`` 从指定地址读 5 个 4 字节字，以无符号十进制打印。先看 sizeof：这是已验证的 x86-64 上与本例 ``unsigned`` 宽度相符的格式，不把 C 的所有平台都当成 32 位 unsigned。可输出稳定的 ``2 3 7 1 5``；行首绝对地址和每行显示几个值都不是固定结果。只读取这份自有程序中本章创建的数组。
 
-练习
+读取循环下标和累计值
 ----------------------------------------
 
-换成 ``value == 7`` 的条件断点，记下调用者里 ``i``、当前元素和已累计总和。预期依次是 2、7、3。若开启优化后缺少某些帧，不要使用固定的 ``frame 2`` 猜是哪一帧。
+仍用 ``-g -O0`` 的原版程序，新开会话，将停点换到值为 7 的一轮：
+
+.. code-block:: gdb
+
+   set disable-randomization off
+   break should_keep if value == 7
+   run
+   bt
+   frame 2
+   print i
+   print readings[i]
+   print result.total
+   frame 0
+   continue
+   quit
+
+``bt`` 应显示 ``process_batch`` 在第 2 帧，再进入该帧。三个 ``print`` 的值依次是
+2、7、3：下标 2 是第三条读数，当前的 7 还没加进去。若优化改变了调用栈，
+以 ``bt`` 中的函数名为准，不照搬编号。

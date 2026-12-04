@@ -43,7 +43,30 @@ GDB 调试符号与编译优化
 
 第一回查询没有 ``main`` 的行号，仍可能看见函数名；这不是“完全没有任何符号”。加入 debuglink 后，GDB 在本例从同一目录的 ``batch.debug`` 读回调试信息，源码行恢复；可执行文件照常运行。调试文件必须取自同一次构建；文件同名不能证明匹配。
 
-练习
+函数符号与行号的对比
 ----------------------------------------
 
-比较三个结果的证据：哪次看到行号，哪次只有函数名，哪次能按实验预期打印。发布版本若出现 ``<optimized out>``，先核对版本、停点和可用的调试信息，不要给该变量填一个猜测值。
+沿用本章刚生成的 ``batch-O0`` 和 ``batch.debug``。另做一份副本，在加载调试文件的
+前后分别检查同一个 ``main``：
+
+.. code-block:: bash
+
+   (
+     set -eu
+     export LC_ALL=C
+     inspect_main() {
+         gdb -q -nx -batch -iex 'set auto-load off' -iex 'set debuginfod enabled off' \
+             -ex 'info address main' -ex 'info line main' "$1"
+     }
+     strip --strip-debug -o batch-practice-noline batch-O0
+     inspect_main ./batch-O0
+     inspect_main ./batch-practice-noline
+     ./batch-practice-noline
+     objcopy --add-gnu-debuglink=batch.debug batch-practice-noline
+     inspect_main ./batch-practice-noline
+     ./batch-practice-noline
+   )
+
+三个查询都能报告 ``main`` 的地址，但只有第一个和第三个有 ``batch.c`` 的行号。
+剥离前后程序的运算不变；副本加链接前、加链接后都打印 ``accepted=3 total=15``。
+照此区分“符号还在”“有源码行”和“运行结果正确”。

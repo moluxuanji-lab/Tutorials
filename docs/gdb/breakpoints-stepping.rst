@@ -45,7 +45,20 @@ GDB 断点与单步
 
 ``print value`` 得到 3，``finish`` 显示该函数返回 1。``info break`` 列出条件和命中状态。要针对一次运行去除检查，可以按列表中的编号用 ``disable 编号`` 暂时关闭，或用 ``delete 编号`` 删除；这里无需删除也能退出，因为剩余读数没有另一个 3。
 
-练习
+第三个读数的断点
 ----------------------------------------
 
-把条件改为 ``value == 7``，确认这次停在第三个输入，返回仍为 1。进阶：在 ``add_reading`` 处用下一章的栈帧命令确认是哪一次循环调用了它。不要用指令地址或调试器自增的结果编号当作固定输出。
+用原版 ``batch`` 打开一个新的 GDB 会话，检查值为 7 的那次调用：
+
+.. code-block:: gdb
+
+   set disable-randomization off
+   break should_keep if value == 7
+   run
+   print value
+   finish
+   continue
+   quit
+
+``print`` 显示 7，``finish`` 显示返回 1，继续后仍打印 ``accepted=3 total=15``。
+不要把指令地址或 GDB 的结果编号当成固定输出。第 4 章再用栈帧确认这是第几次循环。
