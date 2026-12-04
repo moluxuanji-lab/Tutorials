@@ -15,3 +15,9 @@ fnOS 从自己的虚拟系统盘启动，文件放在另一块虚拟数据盘上
    hyper-v-install
    web-storage
    local-access
+   shared-files
+   phone-photos
+   backup-restore
+   fn-connect
+   app-center
+   jellyfin
