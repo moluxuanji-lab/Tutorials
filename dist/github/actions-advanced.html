@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GitHub Actions 进阶 · GitHub</title>
+<meta name="description" content="矩阵构建、依赖缓存、制品传递、密钥与最小权限、条件依赖、并发控制、可复用工作流与环境审批。">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<script>(function(){try{var t=localStorage.getItem("pst-theme");if(!t){t=window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
+</head>
+<body class="page-doc" data-page="actions-advanced" data-base="../">
+<header class="site-header"><div class="header-inner"><button class="icon-btn menu-btn" type="button" aria-label="打开目录" data-menu-toggle><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><a class="brand" href="../index.html" aria-label="Tutorials 教程库 首页"><span class="brand-mark"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 7 4 5-4 5M12 17h7"/></svg></span><span class="brand-text">Tutorials<span class="brand-sub">教程库</span></span><span class="brand-badge">GH</span></a><nav class="header-nav"><a href="index.html">课程首页</a><a href="../index.html">全部教程</a><a href="quiz.html">实战应用</a></nav><div class="header-actions"><button class="search-trigger" type="button" data-open-search><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.4-3.4"/></svg><span class="search-trigger__text">搜索教程</span><kbd class="search-trigger__kbd">Ctrl K</kbd></button><button class="icon-btn theme-btn" type="button" aria-label="切换主题" data-theme-toggle><svg class="icon-sun" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.4M12 19.6V22M2 12h2.4M19.6 12H22M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M19.1 4.9l-1.7 1.7M6.6 17.4l-1.7 1.7"/></svg><svg class="icon-moon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M20.5 14.4A8.6 8.6 0 0 1 9.6 3.5a8.6 8.6 0 1 0 10.9 10.9Z"/></svg></button></div></div><div class="scroll-progress" aria-hidden="true"><span class="scroll-progress__bar"></span></div></header><div class="drawer-backdrop" data-menu-close></div>
+<div class="layout">
+<aside class="sidebar" id="sidebar">
+<div class="sidebar-inner"><div class="side-course"><a class="side-back" href="../index.html">← 全部教程</a><a class="side-course__card" href="index.html"><span class="side-course__mark" style="background:linear-gradient(135deg,#24292f,#2da44e)">GH</span><span class="side-course__meta"><span class="side-course__name">GitHub</span><span class="side-course__desc">16 章 · 入门 → 进阶</span></span></a></div><div class="side-group"><p class="side-label">入门</p><ul class="side-list"><li><a class="side-link" href="tutorial.html"><span class="side-num">01</span><span class="side-text">GitHub 教程</span></a></li><li><a class="side-link" href="account.html"><span class="side-num">02</span><span class="side-text">GitHub 账号与安全设置</span></a></li><li><a class="side-link" href="repository.html"><span class="side-num">03</span><span class="side-text">创建仓库与初始化</span></a></li></ul></div><div class="side-group"><p class="side-label">日常协作</p><ul class="side-list"><li><a class="side-link" href="remote.html"><span class="side-num">04</span><span class="side-text">本地与远程：克隆、推送、拉取</span></a></li><li><a class="side-link" href="pull-request.html"><span class="side-num">05</span><span class="side-text">Pull Request：协作的核心</span></a></li><li><a class="side-link" href="fork.html"><span class="side-num">06</span><span class="side-text">Fork 与开源贡献</span></a></li><li><a class="side-link" href="issue.html"><span class="side-num">07</span><span class="side-text">Issue：任务、缺陷与讨论</span></a></li></ul></div><div class="side-group"><p class="side-label">内容与自动化</p><ul class="side-list"><li><a class="side-link" href="markdown.html"><span class="side-num">08</span><span class="side-text">Markdown 与 README 写作</span></a></li><li><a class="side-link" href="actions-basic.html"><span class="side-num">09</span><span class="side-text">GitHub Actions 基础</span></a></li><li><a class="side-link is-active" href="actions-advanced.html"><span class="side-num">10</span><span class="side-text">GitHub Actions 进阶</span></a></li><li><a class="side-link" href="pages.html"><span class="side-num">11</span><span class="side-text">GitHub Pages：免费托管静态站点</span></a></li><li><a class="side-link" href="release.html"><span class="side-num">12</span><span class="side-text">Release：把版本发布出去</span></a></li></ul></div><div class="side-group"><p class="side-label">管理与安全</p><ul class="side-list"><li><a class="side-link" href="projects.html"><span class="side-num">13</span><span class="side-text">Projects：跨仓库的项目管理</span></a></li><li><a class="side-link" href="cli.html"><span class="side-num">14</span><span class="side-text">GitHub CLI：把手上的活搬到终端</span></a></li><li><a class="side-link" href="security.html"><span class="side-num">15</span><span class="side-text">安全与仓库治理</span></a></li></ul></div><div class="side-group"><p class="side-label">实战与测验</p><ul class="side-list"><li><a class="side-link" href="quiz.html"><span class="side-num">16</span><span class="side-text">综合实战与测验</span></a></li></ul></div><div class="side-group"><p class="side-label">其他教程</p><ul class="side-list"><li><a class="side-link" href="../powershell/index.html"><span class="side-num">PS</span><span class="side-text">PowerShell</span></a></li><li><a class="side-link" href="../python/index.html"><span class="side-num">PY</span><span class="side-text">Python</span></a></li><li><a class="side-link" href="../cmake/index.html"><span class="side-num">CM</span><span class="side-text">CMake</span></a></li><li><a class="side-link" href="../git/index.html"><span class="side-num">GT</span><span class="side-text">Git</span></a></li></ul></div></div></aside>
+<main class="main" id="main">
+<article class="doc"><nav class="breadcrumb" aria-label="面包屑"><a href="../index.html">教程库</a><span>/</span><a href="index.html">GitHub</a><span>/</span><span>内容与自动化</span></nav><h1 class="doc-title">GitHub Actions 进阶</h1><p class="doc-lead">矩阵构建、依赖缓存、制品传递、密钥与最小权限、条件依赖、并发控制、可复用工作流与环境审批。</p><div class="doc-meta"><span>第 10 章</span><span class="doc-meta__dot"></span><span>约 11 分钟</span><span class="doc-meta__dot"></span><span>共 16 章</span></div><div class="doc-body">
+<p>基础 workflow 能跑通之后，真实项目还要解决四个问题：<strong>多环境验证、速度、跨 job 传递、安全</strong>。本章按这四条线展开。</p>
+<h2 id="sec-1" class="doc-heading">一、矩阵构建</h2>
+<p>一份配置跑多个操作系统与语言版本：</p>
+<figure class="codeblock" data-lang="yaml"><div class="codeblock__bar"><span class="codeblock__lang">YAML</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-yaml"><span class="tok-param">name</span>: Matrix
+
+<span class="tok-param">on</span>: [push, pull_request]
+
+<span class="tok-param">jobs</span>:
+  <span class="tok-param">test</span>:
+    <span class="tok-param">runs-on</span>: <span class="tok-var">${{ matrix.os }}</span>
+    <span class="tok-param">strategy</span>:
+      <span class="tok-param">fail-fast</span>: <span class="tok-keyword">false</span>
+      <span class="tok-param">matrix</span>:
+        <span class="tok-param">os</span>: [ubuntu-latest, windows-latest, macos-latest]
+        <span class="tok-param">node</span>: [<span class="tok-num">18</span>, <span class="tok-num">20</span>, <span class="tok-num">22</span>]
+        <span class="tok-param">exclude</span>:
+          - <span class="tok-param">os</span>: macos-latest
+            <span class="tok-param">node</span>: <span class="tok-num">18</span>
+    <span class="tok-param">steps</span>:
+      - <span class="tok-param">uses</span>: actions/checkout@v6
+      - <span class="tok-param">uses</span>: actions/setup-node@v4
+        <span class="tok-param">with</span>:
+          <span class="tok-param">node-version</span>: <span class="tok-var">${{ matrix.node }}</span>
+      - <span class="tok-param">run</span>: npm ci
+      - <span class="tok-param">run</span>: npm test</code></pre></figure>
+<p><code>fail-fast: false</code> 表示某个组合失败时不取消其他组合——排查兼容性问题时非常有用。<code>exclude</code> 排除不必要的组合，<code>include</code> 可以追加额外变量。矩阵组合数 = 各维度乘积，注意别把额度烧光。</p>
+<h2 id="sec-2" class="doc-heading">二、依赖缓存</h2>
+<p><code>actions/cache</code> 缓存依赖目录，键通常包含锁文件哈希：</p>
+<figure class="codeblock" data-lang="yaml"><div class="codeblock__bar"><span class="codeblock__lang">YAML</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-yaml">- <span class="tok-param">name</span>: Cache npm
+  <span class="tok-param">uses</span>: actions/cache@v4
+  <span class="tok-param">with</span>:
+    <span class="tok-param">path</span>: ~/.npm
+    <span class="tok-param">key</span>: <span class="tok-var">${{ runner.os }}</span>-npm-<span class="tok-var">${{ hashFiles('**/package-lock.json') }}</span>
+    <span class="tok-param">restore-keys</span>: |
+      <span class="tok-var">${{ runner.os }}</span>-npm-</code></pre></figure>
+<p>命中缓存时日志会显示 <code>Cache restored from key</code>，未命中则显示 <code>Cache not found</code>。键设计原则：<strong>操作系统 + 工具 + 锁文件哈希</strong>；锁文件变化时自动换新缓存。</p>
+<p>多数 setup action 已内置缓存，例如 <code>actions/setup-node@v4</code> 的 <code>cache: npm</code>、<code>actions/setup-python@v5</code> 的 <code>cache: pip</code>，优先用它们，少写一层 <code>actions/cache</code>。</p>
+<h2 id="sec-3" class="doc-heading">三、制品：跨 job 传文件</h2>
+<p>job 之间默认不共享文件系统。构建产物用 artifact 上传，下游 job 下载：</p>
+<figure class="codeblock" data-lang="yaml"><div class="codeblock__bar"><span class="codeblock__lang">YAML</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-yaml"><span class="tok-param">jobs</span>:
+  <span class="tok-param">build</span>:
+    <span class="tok-param">runs-on</span>: ubuntu-latest
+    <span class="tok-param">steps</span>:
+      - <span class="tok-param">uses</span>: actions/checkout@v6
+      - <span class="tok-param">run</span>: npm ci &amp;&amp; npm run build
+      - <span class="tok-param">uses</span>: actions/upload-artifact@v4
+        <span class="tok-param">with</span>:
+          <span class="tok-param">name</span>: dist
+          <span class="tok-param">path</span>: dist/
+          <span class="tok-param">retention-days</span>: <span class="tok-num">7</span>
+
+  <span class="tok-param">deploy</span>:
+    <span class="tok-param">needs</span>: build
+    <span class="tok-param">runs-on</span>: ubuntu-latest
+    <span class="tok-param">steps</span>:
+      - <span class="tok-param">uses</span>: actions/download-artifact@v4
+        <span class="tok-param">with</span>:
+          <span class="tok-param">name</span>: dist
+          <span class="tok-param">path</span>: dist/
+      - <span class="tok-param">run</span>: ls -la dist</code></pre></figure>
+<p><code>upload-artifact@v4</code> 起，同一 workflow 内 artifact 名称必须唯一，不能像 v3 那样多个 job 往同名 artifact 追加。需要合并时用 <code>merge-multiple: true</code> 或分别命名。</p>
+<h2 id="sec-4" class="doc-heading">四、密钥、变量与 GITHUB_TOKEN</h2>
+<p><strong>Secrets</strong> 放在 <strong>Settings → Secrets and variables → Actions</strong>，加密保存，日志自动打码。引用方式：</p>
+<figure class="codeblock" data-lang="yaml"><div class="codeblock__bar"><span class="codeblock__lang">YAML</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-yaml">- <span class="tok-param">name</span>: Deploy
+  <span class="tok-param">run</span>: ./deploy.sh
+  <span class="tok-param">env</span>:
+    <span class="tok-param">API_TOKEN</span>: <span class="tok-var">${{ secrets.API_TOKEN }}</span></code></pre></figure>
+<p><strong>Variables</strong>（<code>vars</code>）保存非敏感配置，如区域、版本号，不需要加密。</p>
+<p><strong>GITHUB_TOKEN</strong> 是每次运行自动生成的临时令牌，生命周期结束即失效。它的权限由 workflow 的 <code>permissions</code> 决定：</p>
+<figure class="codeblock" data-lang="yaml"><div class="codeblock__bar"><span class="codeblock__lang">YAML</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-yaml"><span class="tok-param">permissions</span>:
+  <span class="tok-param">contents</span>: read
+  <span class="tok-param">pull-requests</span>: write
+  <span class="tok-param">issues</span>: write</code></pre></figure>
+<p>不写 <code>permissions</code> 时使用仓库默认设置（可能偏宽）。<strong>最小权限</strong>是硬原则：只读代码就只给 <code>contents: read</code>；要评论 PR 才加 <code>pull-requests: write</code>。</p>
+<div class="admonition admonition--warning"><div class="admonition__icon"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M10.3 4.3 2.6 18a2 2 0 0 0 1.7 3h15.4a2 2 0 0 0 1.7-3L13.7 4.3a2 2 0 0 0-3.4 0Z"/><path d="M12 10v4M12 17h.01"/></svg></div><div class="admonition__body"><p class="admonition__title">注意</p><p>来自 fork 的 PR 默认拿不到 secrets，<code>GITHUB_TOKEN</code> 也是只读的。不要为了“让 fork PR 能部署”而改用 <code>pull_request_target</code> 并检出 PR 代码——这等于把密钥交给不可信代码，是已被反复利用的供应链攻击入口。</p></div></div>
+<h2 id="sec-5" class="doc-heading">五、条件、依赖与输出</h2>
+<p><code>needs</code> 控制 job 顺序，<code>if</code> 控制是否执行，<code>outputs</code> 在 job 间传值：</p>
+<figure class="codeblock" data-lang="yaml"><div class="codeblock__bar"><span class="codeblock__lang">YAML</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-yaml"><span class="tok-param">jobs</span>:
+  <span class="tok-param">build</span>:
+    <span class="tok-param">runs-on</span>: ubuntu-latest
+    <span class="tok-param">outputs</span>:
+      <span class="tok-param">version</span>: <span class="tok-var">${{ steps.meta.outputs.version }}</span>
+    <span class="tok-param">steps</span>:
+      - <span class="tok-param">id</span>: meta
+        <span class="tok-param">run</span>: echo <span class="tok-string">&quot;version=1.4.2&quot;</span> &gt;&gt; <span class="tok-string">&quot;$GITHUB_OUTPUT&quot;</span>
+
+  <span class="tok-param">publish</span>:
+    <span class="tok-param">needs</span>: build
+    <span class="tok-param">if</span>: github.ref == <span class="tok-string">'refs/heads/main'</span>
+    <span class="tok-param">runs-on</span>: ubuntu-latest
+    <span class="tok-param">steps</span>:
+      - <span class="tok-param">run</span>: echo <span class="tok-string">&quot;Publishing <span class="tok-var">${{ needs.build.outputs.version }}</span>&quot;</span></code></pre></figure>
+<p><code>$GITHUB_OUTPUT</code> 是 step 输出文件，每行一个 <code>key=value</code>；多行值用分隔符语法。step 级条件写作 <code>if: ${{ ... }}</code>，job 级通常可省略表达式括号。</p>
+<h2 id="sec-6" class="doc-heading">六、并发控制</h2>
+<p>同一分支连续推送时，旧运行应被取消，避免浪费额度与部署竞态：</p>
+<figure class="codeblock" data-lang="yaml"><div class="codeblock__bar"><span class="codeblock__lang">YAML</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-yaml"><span class="tok-param">concurrency</span>:
+  <span class="tok-param">group</span>: ci-<span class="tok-var">${{ github.ref }}</span>
+  <span class="tok-param">cancel-in-progress</span>: <span class="tok-keyword">true</span></code></pre></figure>
+<p>部署场景则相反——宁可排队也不要取消：</p>
+<figure class="codeblock" data-lang="yaml"><div class="codeblock__bar"><span class="codeblock__lang">YAML</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-yaml"><span class="tok-param">concurrency</span>:
+  <span class="tok-param">group</span>: deploy-production
+  <span class="tok-param">cancel-in-progress</span>: <span class="tok-keyword">false</span></code></pre></figure>
+<h2 id="sec-7" class="doc-heading">七、可复用工作流</h2>
+<p>把一段 workflow 抽成“被调用”的模板，放在 <code>.github/workflows/</code> 下：</p>
+<figure class="codeblock" data-lang="yaml"><div class="codeblock__bar"><span class="codeblock__lang">YAML</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-yaml"><span class="tok-comment"># .github/workflows/reusable-test.yml</span>
+<span class="tok-param">on</span>:
+  <span class="tok-param">workflow_call</span>:
+    <span class="tok-param">inputs</span>:
+      <span class="tok-param">node-version</span>:
+        <span class="tok-param">required</span>: <span class="tok-keyword">false</span>
+        <span class="tok-param">type</span>: string
+        <span class="tok-param">default</span>: <span class="tok-string">'20'</span>
+    <span class="tok-param">secrets</span>:
+      <span class="tok-param">npm-token</span>:
+        <span class="tok-param">required</span>: <span class="tok-keyword">false</span>
+
+<span class="tok-param">jobs</span>:
+  <span class="tok-param">test</span>:
+    <span class="tok-param">runs-on</span>: ubuntu-latest
+    <span class="tok-param">steps</span>:
+      - <span class="tok-param">uses</span>: actions/checkout@v6
+      - <span class="tok-param">uses</span>: actions/setup-node@v4
+        <span class="tok-param">with</span>:
+          <span class="tok-param">node-version</span>: <span class="tok-var">${{ inputs.node-version }}</span>
+      - <span class="tok-param">run</span>: npm ci
+      - <span class="tok-param">run</span>: npm test</code></pre></figure>
+<p>调用方：</p>
+<figure class="codeblock" data-lang="yaml"><div class="codeblock__bar"><span class="codeblock__lang">YAML</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-yaml"><span class="tok-param">jobs</span>:
+  <span class="tok-param">unit</span>:
+    <span class="tok-param">uses</span>: ./.github/workflows/reusable-test.yml
+    <span class="tok-param">with</span>:
+      <span class="tok-param">node-version</span>: <span class="tok-string">'22'</span>
+    <span class="tok-param">secrets</span>:
+      <span class="tok-param">npm-token</span>: <span class="tok-var">${{ secrets.NPM_TOKEN }}</span></code></pre></figure>
+<p>可复用工作流的调用链最多四层（顶层调用方 + 三层可复用工作流）；<code>secrets: inherit</code> 可以把调用方的密钥整体传下去，但会削弱权限边界，谨慎使用。</p>
+<h2 id="sec-8" class="doc-heading">八、环境与审批</h2>
+<p><strong>Environments</strong>（Settings → Environments）给部署加保护：必需评审人、等待时间、只允许特定分支、环境级密钥。</p>
+<figure class="codeblock" data-lang="yaml"><div class="codeblock__bar"><span class="codeblock__lang">YAML</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-yaml"><span class="tok-param">jobs</span>:
+  <span class="tok-param">deploy</span>:
+    <span class="tok-param">runs-on</span>: ubuntu-latest
+    <span class="tok-param">environment</span>:
+      <span class="tok-param">name</span>: production
+      <span class="tok-param">url</span>: https://example.com
+    <span class="tok-param">steps</span>:
+      - <span class="tok-param">run</span>: ./deploy.sh
+        <span class="tok-param">env</span>:
+          <span class="tok-param">DEPLOY_KEY</span>: <span class="tok-var">${{ secrets.DEPLOY_KEY }}</span></code></pre></figure>
+<p>生产环境配置 Required reviewers 后，job 会停在等待状态，批准后才继续。环境级 secrets 只在对应 job 中可见，比仓库级密钥更细。</p>
+<h2 id="sec-9" class="doc-heading">九、自托管 Runner</h2>
+<p>公共 Runner 有额度与时长限制，内网部署或特殊硬件可以自建 Runner：<strong>Settings → Actions → Runners → New self-hosted runner</strong>，按页面命令下载并注册。workflow 中用标签选择：</p>
+<figure class="codeblock" data-lang="yaml"><div class="codeblock__bar"><span class="codeblock__lang">YAML</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-yaml"><span class="tok-param">runs-on</span>: [self-hosted, linux, x64, gpu]</code></pre></figure>
+<p>自托管 Runner 的安全责任在你自己：它会执行仓库里的任意 workflow 代码，务必只给可信仓库使用，及时更新，隔离敏感网络。</p>
+<div class="admonition admonition--tip"><div class="admonition__icon"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3Z"/></svg></div><div class="admonition__body"><p class="admonition__title">提示</p><p>进阶配置的排查顺序：先看 <strong>Actions</strong> 运行图（job 依赖是否正确），再看失败 job 的 step 日志，最后检查 <code>permissions</code>、secrets 是否在该上下文可见。多数“本地能跑、CI 失败”源于环境差异与权限，而不是代码本身。</p></div></div></div><nav class="pager" aria-label="翻页"><a class="pager-link pager-link--prev" href="actions-basic.html"><span class="pager-dir">← 上一章</span><span class="pager-title">GitHub Actions 基础</span></a><a class="pager-link pager-link--next" href="pages.html"><span class="pager-dir">下一章 →</span><span class="pager-title">GitHub Pages：免费托管静态站点</span></a></nav></article><footer class="site-footer"><div class="site-footer__inner"><div class="site-footer__brand"><span class="brand-mark brand-mark--sm"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 7 4 5-4 5M12 17h7"/></svg></span>Tutorials 教程库</div><p class="site-footer__note">内容参考 GitHub Docs 与 GitHub CLI 官方文档整理，以 reStructuredText 编写，静态构建发布。</p><div class="site-footer__links"><a href="../index.html">教程库首页</a><a href="index.html">课程首页</a><a href="quiz.html">实战应用</a></div></div></footer>
+</main>
+<aside class="toc" aria-label="本页目录"><div class="toc-inner"><p class="toc-title">本页目录</p><nav class="toc-nav"><a class="toc-link toc-link--h2" href="#sec-1">一、矩阵构建</a><a class="toc-link toc-link--h2" href="#sec-2">二、依赖缓存</a><a class="toc-link toc-link--h2" href="#sec-3">三、制品：跨 job 传文件</a><a class="toc-link toc-link--h2" href="#sec-4">四、密钥、变量与 GITHUB_TOKEN</a><a class="toc-link toc-link--h2" href="#sec-5">五、条件、依赖与输出</a><a class="toc-link toc-link--h2" href="#sec-6">六、并发控制</a><a class="toc-link toc-link--h2" href="#sec-7">七、可复用工作流</a><a class="toc-link toc-link--h2" href="#sec-8">八、环境与审批</a><a class="toc-link toc-link--h2" href="#sec-9">九、自托管 Runner</a></nav></div></aside></div>
+<div class="search-modal" id="search-modal" hidden><div class="search-backdrop" data-close-search></div><div class="search-panel" role="dialog" aria-modal="true" aria-label="搜索教程"><div class="search-field"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.4-3.4"/></svg><input id="search-input" type="search" placeholder="搜索命令、概念或章节，例如 print" autocomplete="off" spellcheck="false" aria-label="搜索教程"><kbd>Esc</kbd></div><div class="search-results" id="search-results"><div class="search-empty"><p>输入关键词开始搜索</p><span>试试 “列表” 、 “生成器” 或 “Get-Process”</span></div></div><div class="search-foot"><span><kbd>↑</kbd><kbd>↓</kbd> 选择</span><span><kbd>↵</kbd> 打开</span><span><kbd>Esc</kbd> 关闭</span><span class="search-foot__brand">Tutorials 教程库</span></div></div></div>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

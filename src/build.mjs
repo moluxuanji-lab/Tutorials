@@ -181,7 +181,7 @@ function footerHtml(course) {
     '</div>' +
     '<p class="site-footer__note">' +
     (course
-      ? '内容整理自菜鸟教程 ' + escapeAttr(course.title) + ' 系列教程，以 reStructuredText 编写，静态构建发布。'
+      ? escapeAttr(course.source || '内容整理自菜鸟教程 ' + course.title + ' 系列教程') + '，以 reStructuredText 编写，静态构建发布。'
       : '以 reStructuredText 编写，静态构建发布，课程持续更新中。') +
     '</p>' +
     '<div class="site-footer__links">' +

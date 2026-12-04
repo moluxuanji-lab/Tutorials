@@ -93,6 +93,29 @@
         "badgeV": "commit",
         "codeFoot": "版本控制已就绪"
       }
+    },
+    {
+      "slug": "github",
+      "title": "GitHub",
+      "subtitle": "代码托管与协作平台",
+      "mark": "GH",
+      "tech": "GitHub · gh 2.105",
+      "level": "入门 → 进阶",
+      "groups": ["入门", "日常协作", "内容与自动化", "管理与安全", "实战与测验"],
+      "description": "从账号安全、仓库与远程协作，到 Pull Request、Issue、Actions、Pages、Releases、Projects 与安全治理，用 16 章可复制示例系统掌握 GitHub 协作流程。",
+      "source": "内容参考 GitHub Docs 与 GitHub CLI 官方文档整理",
+      "cover": { "from": "#24292f", "to": "#2da44e" },
+      "hero": {
+        "title": "从零开始掌握 GitHub",
+        "accent": "掌握 GitHub",
+        "lead": "从账号与仓库、分支与 Pull Request，到 Actions、Pages、Releases 与安全治理，16 个章节带你走完一条真实的开源协作链路。",
+        "codeTitle": "gh — GitHub CLI 2.105",
+        "codeLang": "bash",
+        "code": "# 从分支到 Pull Request\ngit switch -c feature/login\ngit commit -am \"Add login\"\ngit push -u origin feature/login\ngh pr create --fill --base main",
+        "badgeK": "Pull Request",
+        "badgeV": "review & merge",
+        "codeFoot": "协作流程已就绪"
+      }
     }
   ],
   "upcoming": [

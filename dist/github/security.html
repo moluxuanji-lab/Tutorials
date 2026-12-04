@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>安全与仓库治理 · GitHub</title>
+<meta name="description" content="用 Rulesets 保护分支与标签，配置 Dependabot、Secret Scanning、Code Scanning、环境审批与漏洞披露。">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<script>(function(){try{var t=localStorage.getItem("pst-theme");if(!t){t=window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
+</head>
+<body class="page-doc" data-page="security" data-base="../">
+<header class="site-header"><div class="header-inner"><button class="icon-btn menu-btn" type="button" aria-label="打开目录" data-menu-toggle><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><a class="brand" href="../index.html" aria-label="Tutorials 教程库 首页"><span class="brand-mark"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 7 4 5-4 5M12 17h7"/></svg></span><span class="brand-text">Tutorials<span class="brand-sub">教程库</span></span><span class="brand-badge">GH</span></a><nav class="header-nav"><a href="index.html">课程首页</a><a href="../index.html">全部教程</a><a href="quiz.html">实战应用</a></nav><div class="header-actions"><button class="search-trigger" type="button" data-open-search><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.4-3.4"/></svg><span class="search-trigger__text">搜索教程</span><kbd class="search-trigger__kbd">Ctrl K</kbd></button><button class="icon-btn theme-btn" type="button" aria-label="切换主题" data-theme-toggle><svg class="icon-sun" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.4M12 19.6V22M2 12h2.4M19.6 12H22M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M19.1 4.9l-1.7 1.7M6.6 17.4l-1.7 1.7"/></svg><svg class="icon-moon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M20.5 14.4A8.6 8.6 0 0 1 9.6 3.5a8.6 8.6 0 1 0 10.9 10.9Z"/></svg></button></div></div><div class="scroll-progress" aria-hidden="true"><span class="scroll-progress__bar"></span></div></header><div class="drawer-backdrop" data-menu-close></div>
+<div class="layout">
+<aside class="sidebar" id="sidebar">
+<div class="sidebar-inner"><div class="side-course"><a class="side-back" href="../index.html">← 全部教程</a><a class="side-course__card" href="index.html"><span class="side-course__mark" style="background:linear-gradient(135deg,#24292f,#2da44e)">GH</span><span class="side-course__meta"><span class="side-course__name">GitHub</span><span class="side-course__desc">16 章 · 入门 → 进阶</span></span></a></div><div class="side-group"><p class="side-label">入门</p><ul class="side-list"><li><a class="side-link" href="tutorial.html"><span class="side-num">01</span><span class="side-text">GitHub 教程</span></a></li><li><a class="side-link" href="account.html"><span class="side-num">02</span><span class="side-text">GitHub 账号与安全设置</span></a></li><li><a class="side-link" href="repository.html"><span class="side-num">03</span><span class="side-text">创建仓库与初始化</span></a></li></ul></div><div class="side-group"><p class="side-label">日常协作</p><ul class="side-list"><li><a class="side-link" href="remote.html"><span class="side-num">04</span><span class="side-text">本地与远程：克隆、推送、拉取</span></a></li><li><a class="side-link" href="pull-request.html"><span class="side-num">05</span><span class="side-text">Pull Request：协作的核心</span></a></li><li><a class="side-link" href="fork.html"><span class="side-num">06</span><span class="side-text">Fork 与开源贡献</span></a></li><li><a class="side-link" href="issue.html"><span class="side-num">07</span><span class="side-text">Issue：任务、缺陷与讨论</span></a></li></ul></div><div class="side-group"><p class="side-label">内容与自动化</p><ul class="side-list"><li><a class="side-link" href="markdown.html"><span class="side-num">08</span><span class="side-text">Markdown 与 README 写作</span></a></li><li><a class="side-link" href="actions-basic.html"><span class="side-num">09</span><span class="side-text">GitHub Actions 基础</span></a></li><li><a class="side-link" href="actions-advanced.html"><span class="side-num">10</span><span class="side-text">GitHub Actions 进阶</span></a></li><li><a class="side-link" href="pages.html"><span class="side-num">11</span><span class="side-text">GitHub Pages：免费托管静态站点</span></a></li><li><a class="side-link" href="release.html"><span class="side-num">12</span><span class="side-text">Release：把版本发布出去</span></a></li></ul></div><div class="side-group"><p class="side-label">管理与安全</p><ul class="side-list"><li><a class="side-link" href="projects.html"><span class="side-num">13</span><span class="side-text">Projects：跨仓库的项目管理</span></a></li><li><a class="side-link" href="cli.html"><span class="side-num">14</span><span class="side-text">GitHub CLI：把手上的活搬到终端</span></a></li><li><a class="side-link is-active" href="security.html"><span class="side-num">15</span><span class="side-text">安全与仓库治理</span></a></li></ul></div><div class="side-group"><p class="side-label">实战与测验</p><ul class="side-list"><li><a class="side-link" href="quiz.html"><span class="side-num">16</span><span class="side-text">综合实战与测验</span></a></li></ul></div><div class="side-group"><p class="side-label">其他教程</p><ul class="side-list"><li><a class="side-link" href="../powershell/index.html"><span class="side-num">PS</span><span class="side-text">PowerShell</span></a></li><li><a class="side-link" href="../python/index.html"><span class="side-num">PY</span><span class="side-text">Python</span></a></li><li><a class="side-link" href="../cmake/index.html"><span class="side-num">CM</span><span class="side-text">CMake</span></a></li><li><a class="side-link" href="../git/index.html"><span class="side-num">GT</span><span class="side-text">Git</span></a></li></ul></div></div></aside>
+<main class="main" id="main">
+<article class="doc"><nav class="breadcrumb" aria-label="面包屑"><a href="../index.html">教程库</a><span>/</span><a href="index.html">GitHub</a><span>/</span><span>管理与安全</span></nav><h1 class="doc-title">安全与仓库治理</h1><p class="doc-lead">用 Rulesets 保护分支与标签，配置 Dependabot、Secret Scanning、Code Scanning、环境审批与漏洞披露。</p><div class="doc-meta"><span>第 15 章</span><span class="doc-meta__dot"></span><span>约 10 分钟</span><span class="doc-meta__dot"></span><span>共 16 章</span></div><div class="doc-body">
+<p>仓库一旦有人协作，安全问题就从“个人习惯”变成“平台策略”：谁能推、能不能强推、合并前必须通过什么检查、依赖有漏洞怎么办、密钥泄露了怎么拦。本章按这条链路讲。</p>
+<h2 id="sec-1" class="doc-heading">一、账号层：先守住入口</h2>
+<ul><li><p>强制 2FA，恢复码离线保存；</p></li><li><p>SSH 密钥一机一把，离职/换机及时删除；</p></li><li><p>PAT 最小权限、最短有效期，优先 fine-grained；</p></li><li><p>定期检查 <strong>Settings → Sessions</strong> 与 <strong>Security log</strong>；</p></li><li><p>组织开启 <strong>IP allow list</strong>、限制 PAT 类型、要求 SSO。</p></li></ul>
+<p>账号被盗后，攻击者第一件事往往是加 SSH key、建 PAT、改仓库可见性。上面这些设置能显著缩小窗口。</p>
+<h2 id="sec-2" class="doc-heading">二、Rulesets：分支与标签的规则集</h2>
+<p><strong>Settings → Rules → Rulesets</strong> 可以给分支、标签或推送设置规则。相比旧的分支保护，Rulesets 支持多条规则叠加、按目标模式匹配、配置 bypass 列表，并且能同时作用于多个分支。</p>
+<p>一个典型的 <code>main</code> 保护规则：</p>
+<div class="table-wrap"><table><caption>常用规则</caption><thead><tr><th>规则</th><th>作用</th></tr></thead><tbody><tr><td>Restrict deletions</td><td>禁止删除受保护分支</td></tr><tr><td>Block force pushes</td><td>禁止强推，保护历史</td></tr><tr><td>Require a pull request before merging</td><td>所有改动必须走 PR</td></tr><tr><td>Require approvals</td><td>至少 N 人批准</td></tr><tr><td>Dismiss stale approvals</td><td>新提交后旧批准失效</td></tr><tr><td>Require review from Code Owners</td><td><code>CODEOWNERS</code> 指定的所有者必须审</td></tr><tr><td>Require status checks to pass</td><td>指定 CI 检查必须通过</td></tr><tr><td>Require branches to be up to date</td><td>合并前必须先同步目标分支</td></tr><tr><td>Require signed commits</td><td>提交必须有 GPG/SSH/S-MIME 签名</td></tr><tr><td>Require linear history</td><td>禁止合并提交，只允许 squash/rebase</td></tr><tr><td>Require conversation resolution</td><td>所有评论必须标记已解决</td></tr><tr><td>Require deployments to succeed</td><td>部署环境成功后才能合并</td></tr></tbody></table></div>
+<p><strong>Bypass list</strong> 允许特定账号、团队或 GitHub App 跳过规则。给自动化机器人与管理员开 bypass 很常见，但范围要尽可能小；bypass 是“后门”，不是日常通道。</p>
+<p><strong>Push rulesets</strong> 还能限制文件路径、文件扩展名与最大文件大小，例如禁止提交 <code>*.pem</code>、禁止超过 10 MB 的文件。<strong>Tag rulesets</strong> 可以保护发布标签不被移动或删除。</p>
+<div class="admonition admonition--note"><div class="admonition__icon"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg></div><div class="admonition__body"><p class="admonition__title">说明</p><p>一个仓库最多 75 条 ruleset。多条规则同时匹配时，GitHub 取<strong>最严格</strong>的组合，而不是后者覆盖前者；排查“为什么推不上去”时要看所有命中的规则。</p></div></div>
+<h2 id="sec-3" class="doc-heading">三、CODEOWNERS</h2>
+<p><code>.github/CODEOWNERS</code> 指定目录或文件的负责人，配合 “Require review from Code Owners” 使用：</p>
+<figure class="codeblock" data-lang="text"><div class="codeblock__bar"><span class="codeblock__lang">输出</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-text"># 默认负责人
+*                       @org/maintainers
+
+# 指定目录
+/docs/                  @org/docs-team
+/src/api/               @alice @bob
+
+# 按扩展名
+*.sql                   @org/dba</code></pre></figure>
+<p>规则从下往上匹配，最后命中的模式优先；一个文件可以有多组 owner，需要全部批准或其中一人批准取决于仓库设置。</p>
+<h2 id="sec-4" class="doc-heading">四、Dependabot：依赖漏洞与版本更新</h2>
+<p>Dependabot 有三块能力，入口都在 <strong>Settings → Security</strong> 或 <strong>Insights → Dependency graph</strong>：</p>
+<div class="table-wrap"><table><caption>三种能力</caption><thead><tr><th>能力</th><th>做什么</th><th>触发</th></tr></thead><tbody><tr><td>Dependabot alerts</td><td>发现依赖中的已知漏洞并告警</td><td>依赖图检测到受影响的版本</td></tr><tr><td>Dependabot security updates</td><td>自动提 PR 升级到安全版本</td><td>告警产生后</td></tr><tr><td>Dependabot version updates</td><td>按配置定期升级依赖</td><td><code>dependabot.yml</code> 定时</td></tr></tbody></table></div>
+<p>版本更新配置放在 <code>.github/dependabot.yml</code>：</p>
+<figure class="codeblock" data-lang="yaml"><div class="codeblock__bar"><span class="codeblock__lang">YAML</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-yaml"><span class="tok-param">version</span>: <span class="tok-num">2</span>
+<span class="tok-param">updates</span>:
+  - <span class="tok-param">package-ecosystem</span>: npm
+    <span class="tok-param">directory</span>: <span class="tok-string">&quot;/&quot;</span>
+    <span class="tok-param">schedule</span>:
+      <span class="tok-param">interval</span>: weekly
+    <span class="tok-param">open-pull-requests-limit</span>: <span class="tok-num">5</span>
+    <span class="tok-param">groups</span>:
+      <span class="tok-param">dev-dependencies</span>:
+        <span class="tok-param">dependency-type</span>: development
+        <span class="tok-param">update-types</span>:
+          - minor
+          - patch
+
+  - <span class="tok-param">package-ecosystem</span>: github-actions
+    <span class="tok-param">directory</span>: <span class="tok-string">&quot;/&quot;</span>
+    <span class="tok-param">schedule</span>:
+      <span class="tok-param">interval</span>: weekly</code></pre></figure>
+<p><code>groups</code> 把同类更新合并成一个 PR，避免 PR 洪水。Dependabot 只在<strong>默认分支</strong>上扫描与提 PR；归档仓库不扫描；告警只针对 GitHub 已审核的公告数据库。</p>
+<div class="admonition admonition--warning"><div class="admonition__icon"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M10.3 4.3 2.6 18a2 2 0 0 0 1.7 3h15.4a2 2 0 0 0 1.7-3L13.7 4.3a2 2 0 0 0-3.4 0Z"/><path d="M12 10v4M12 17h.01"/></svg></div><div class="admonition__body"><p class="admonition__title">注意</p><p>自动升级 PR 也要过 CI。不要给 Dependabot PR 配置“无条件自动合并”，尤其是 major 版本升级——依赖的破坏性变更不会被 SemVer 完全表达。</p></div></div>
+<h2 id="sec-5" class="doc-heading">五、Secret Scanning 与 Push Protection</h2>
+<p><strong>Secret scanning</strong> 扫描仓库历史与新增提交中的密钥格式（云厂商 AK、GitHub PAT、私钥等），命中后通知维护者。<strong>Push protection</strong> 在推送时直接拦截，让泄露发生在“进仓库之前”。</p>
+<ul><li><p>公开仓库默认启用 secret scanning 与 push protection（由 GitHub 免费提供）；</p></li><li><p>私有仓库需要 GitHub Secret Protection（付费）；</p></li><li><p>可以在 <strong>Settings → Code security</strong> 查看开关与自定义模式；</p></li><li><p>被拦截时按提示删除提交里的密钥，或证明是测试用的假密钥后申请 bypass；</p></li><li><p><strong>密钥一旦推送过，即使删除提交也要立刻轮换</strong>——历史、缓存、fork 都可能留有副本。</p></li></ul>
+<h2 id="sec-6" class="doc-heading">六、Code Scanning</h2>
+<p>Code scanning 用 CodeQL 或第三方工具静态分析代码，发现注入、路径穿越、硬编码凭据等问题。最简单的开启方式：</p>
+<p><strong>Settings → Code security → Code scanning → Set up → Default</strong>，选择语言后 GitHub 会自动生成并运行 CodeQL workflow。</p>
+<p>也可以手写：</p>
+<figure class="codeblock" data-lang="yaml"><div class="codeblock__bar"><span class="codeblock__lang">YAML</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-yaml"><span class="tok-param">name</span>: CodeQL
+
+<span class="tok-param">on</span>:
+  <span class="tok-param">push</span>:
+    <span class="tok-param">branches</span>: [main]
+  <span class="tok-param">pull_request</span>:
+    <span class="tok-param">branches</span>: [main]
+  <span class="tok-param">schedule</span>:
+    - <span class="tok-param">cron</span>: <span class="tok-string">'0 2 * * 1'</span>
+
+<span class="tok-param">permissions</span>:
+  <span class="tok-param">security-events</span>: write
+  <span class="tok-param">contents</span>: read
+
+<span class="tok-param">jobs</span>:
+  <span class="tok-param">analyze</span>:
+    <span class="tok-param">runs-on</span>: ubuntu-latest
+    <span class="tok-param">strategy</span>:
+      <span class="tok-param">matrix</span>:
+        <span class="tok-param">language</span>: [javascript-typescript]
+    <span class="tok-param">steps</span>:
+      - <span class="tok-param">uses</span>: actions/checkout@v6
+      - <span class="tok-param">uses</span>: github/codeql-action/init@v3
+        <span class="tok-param">with</span>:
+          <span class="tok-param">languages</span>: <span class="tok-var">${{ matrix.language }}</span>
+      - <span class="tok-param">uses</span>: github/codeql-action/analyze@v3</code></pre></figure>
+<p>扫描结果出现在 <strong>Security → Code scanning alerts</strong>，可以指派、标记误报、修复后自动关闭。</p>
+<h2 id="sec-7" class="doc-heading">七、环境、部署密钥与 OIDC</h2>
+<ul><li><p><strong>Environments</strong>：生产部署加 Required reviewers、等待计时器、只允许受保护分支；环境级 secrets 只在该 job 可见。</p></li><li><p><strong>Deploy keys</strong>：给单个仓库的只读/读写 SSH 密钥，适合服务器拉代码；一仓一钥，不要复用。</p></li><li><p><strong>OIDC</strong>：让 Actions 直接向云厂商换取短期凭据，避免长期 AK 存在 secrets 里。AWS、Azure、GCP 都支持，配置信任策略时限定 <code>repo:OWNER/REPO:ref:refs/heads/main</code>。</p></li><li><p><strong>GitHub Apps</strong>：比 PAT 更适合组织级自动化，权限细、可审计、可随时撤销。</p></li></ul>
+<h2 id="sec-8" class="doc-heading">八、漏洞披露与安全策略</h2>
+<ul><li><p>根目录放 <code>SECURITY.md</code>，写清楚如何私下报告漏洞、响应时限与支持版本。</p></li><li><p>开启 <strong>Private vulnerability reporting</strong>，让研究者能在仓库内私下提交报告，而不是公开 Issue。</p></li><li><p>使用 <strong>Security advisories</strong> 发布已修复漏洞的公告，可申请 CVE。</p></li><li><p>组织可启用 <strong>Security overview</strong>，跨仓库查看告警与覆盖率。</p></li></ul>
+<div class="admonition admonition--tip"><div class="admonition__icon"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3Z"/></svg></div><div class="admonition__body"><p class="admonition__title">提示</p><p>安全检查的顺序建议：先开 2FA 与 push protection（挡住最常见的泄露），再配 Rulesets（挡住误推与强推），然后开 Dependabot 与 Code scanning（持续发现），最后用 Environments 与 OIDC 管住部署。不要一开始就堆满规则，否则团队会想办法绕过。</p></div></div></div><nav class="pager" aria-label="翻页"><a class="pager-link pager-link--prev" href="cli.html"><span class="pager-dir">← 上一章</span><span class="pager-title">GitHub CLI：把手上的活搬到终端</span></a><a class="pager-link pager-link--next" href="quiz.html"><span class="pager-dir">下一章 →</span><span class="pager-title">综合实战与测验</span></a></nav></article><footer class="site-footer"><div class="site-footer__inner"><div class="site-footer__brand"><span class="brand-mark brand-mark--sm"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 7 4 5-4 5M12 17h7"/></svg></span>Tutorials 教程库</div><p class="site-footer__note">内容参考 GitHub Docs 与 GitHub CLI 官方文档整理，以 reStructuredText 编写，静态构建发布。</p><div class="site-footer__links"><a href="../index.html">教程库首页</a><a href="index.html">课程首页</a><a href="quiz.html">实战应用</a></div></div></footer>
+</main>
+<aside class="toc" aria-label="本页目录"><div class="toc-inner"><p class="toc-title">本页目录</p><nav class="toc-nav"><a class="toc-link toc-link--h2" href="#sec-1">一、账号层：先守住入口</a><a class="toc-link toc-link--h2" href="#sec-2">二、Rulesets：分支与标签的规则集</a><a class="toc-link toc-link--h2" href="#sec-3">三、CODEOWNERS</a><a class="toc-link toc-link--h2" href="#sec-4">四、Dependabot：依赖漏洞与版本更新</a><a class="toc-link toc-link--h2" href="#sec-5">五、Secret Scanning 与 Push Protection</a><a class="toc-link toc-link--h2" href="#sec-6">六、Code Scanning</a><a class="toc-link toc-link--h2" href="#sec-7">七、环境、部署密钥与 OIDC</a><a class="toc-link toc-link--h2" href="#sec-8">八、漏洞披露与安全策略</a></nav></div></aside></div>
+<div class="search-modal" id="search-modal" hidden><div class="search-backdrop" data-close-search></div><div class="search-panel" role="dialog" aria-modal="true" aria-label="搜索教程"><div class="search-field"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.4-3.4"/></svg><input id="search-input" type="search" placeholder="搜索命令、概念或章节，例如 print" autocomplete="off" spellcheck="false" aria-label="搜索教程"><kbd>Esc</kbd></div><div class="search-results" id="search-results"><div class="search-empty"><p>输入关键词开始搜索</p><span>试试 “列表” 、 “生成器” 或 “Get-Process”</span></div></div><div class="search-foot"><span><kbd>↑</kbd><kbd>↓</kbd> 选择</span><span><kbd>↵</kbd> 打开</span><span><kbd>Esc</kbd> 关闭</span><span class="search-foot__brand">Tutorials 教程库</span></div></div></div>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

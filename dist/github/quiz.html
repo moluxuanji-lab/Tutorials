@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>综合实战与测验 · GitHub</title>
+<meta name="description" content="把分支、PR、Actions、Pages 与 Release 串成一条完整链路，并用 20 道题检验掌握程度。">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<script>(function(){try{var t=localStorage.getItem("pst-theme");if(!t){t=window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
+</head>
+<body class="page-doc" data-page="quiz" data-base="../">
+<header class="site-header"><div class="header-inner"><button class="icon-btn menu-btn" type="button" aria-label="打开目录" data-menu-toggle><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><a class="brand" href="../index.html" aria-label="Tutorials 教程库 首页"><span class="brand-mark"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 7 4 5-4 5M12 17h7"/></svg></span><span class="brand-text">Tutorials<span class="brand-sub">教程库</span></span><span class="brand-badge">GH</span></a><nav class="header-nav"><a href="index.html">课程首页</a><a href="../index.html">全部教程</a><a href="quiz.html" class="is-active">实战应用</a></nav><div class="header-actions"><button class="search-trigger" type="button" data-open-search><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.4-3.4"/></svg><span class="search-trigger__text">搜索教程</span><kbd class="search-trigger__kbd">Ctrl K</kbd></button><button class="icon-btn theme-btn" type="button" aria-label="切换主题" data-theme-toggle><svg class="icon-sun" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.4M12 19.6V22M2 12h2.4M19.6 12H22M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M19.1 4.9l-1.7 1.7M6.6 17.4l-1.7 1.7"/></svg><svg class="icon-moon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M20.5 14.4A8.6 8.6 0 0 1 9.6 3.5a8.6 8.6 0 1 0 10.9 10.9Z"/></svg></button></div></div><div class="scroll-progress" aria-hidden="true"><span class="scroll-progress__bar"></span></div></header><div class="drawer-backdrop" data-menu-close></div>
+<div class="layout">
+<aside class="sidebar" id="sidebar">
+<div class="sidebar-inner"><div class="side-course"><a class="side-back" href="../index.html">← 全部教程</a><a class="side-course__card" href="index.html"><span class="side-course__mark" style="background:linear-gradient(135deg,#24292f,#2da44e)">GH</span><span class="side-course__meta"><span class="side-course__name">GitHub</span><span class="side-course__desc">16 章 · 入门 → 进阶</span></span></a></div><div class="side-group"><p class="side-label">入门</p><ul class="side-list"><li><a class="side-link" href="tutorial.html"><span class="side-num">01</span><span class="side-text">GitHub 教程</span></a></li><li><a class="side-link" href="account.html"><span class="side-num">02</span><span class="side-text">GitHub 账号与安全设置</span></a></li><li><a class="side-link" href="repository.html"><span class="side-num">03</span><span class="side-text">创建仓库与初始化</span></a></li></ul></div><div class="side-group"><p class="side-label">日常协作</p><ul class="side-list"><li><a class="side-link" href="remote.html"><span class="side-num">04</span><span class="side-text">本地与远程：克隆、推送、拉取</span></a></li><li><a class="side-link" href="pull-request.html"><span class="side-num">05</span><span class="side-text">Pull Request：协作的核心</span></a></li><li><a class="side-link" href="fork.html"><span class="side-num">06</span><span class="side-text">Fork 与开源贡献</span></a></li><li><a class="side-link" href="issue.html"><span class="side-num">07</span><span class="side-text">Issue：任务、缺陷与讨论</span></a></li></ul></div><div class="side-group"><p class="side-label">内容与自动化</p><ul class="side-list"><li><a class="side-link" href="markdown.html"><span class="side-num">08</span><span class="side-text">Markdown 与 README 写作</span></a></li><li><a class="side-link" href="actions-basic.html"><span class="side-num">09</span><span class="side-text">GitHub Actions 基础</span></a></li><li><a class="side-link" href="actions-advanced.html"><span class="side-num">10</span><span class="side-text">GitHub Actions 进阶</span></a></li><li><a class="side-link" href="pages.html"><span class="side-num">11</span><span class="side-text">GitHub Pages：免费托管静态站点</span></a></li><li><a class="side-link" href="release.html"><span class="side-num">12</span><span class="side-text">Release：把版本发布出去</span></a></li></ul></div><div class="side-group"><p class="side-label">管理与安全</p><ul class="side-list"><li><a class="side-link" href="projects.html"><span class="side-num">13</span><span class="side-text">Projects：跨仓库的项目管理</span></a></li><li><a class="side-link" href="cli.html"><span class="side-num">14</span><span class="side-text">GitHub CLI：把手上的活搬到终端</span></a></li><li><a class="side-link" href="security.html"><span class="side-num">15</span><span class="side-text">安全与仓库治理</span></a></li></ul></div><div class="side-group"><p class="side-label">实战与测验</p><ul class="side-list"><li><a class="side-link is-active" href="quiz.html"><span class="side-num">16</span><span class="side-text">综合实战与测验</span></a></li></ul></div><div class="side-group"><p class="side-label">其他教程</p><ul class="side-list"><li><a class="side-link" href="../powershell/index.html"><span class="side-num">PS</span><span class="side-text">PowerShell</span></a></li><li><a class="side-link" href="../python/index.html"><span class="side-num">PY</span><span class="side-text">Python</span></a></li><li><a class="side-link" href="../cmake/index.html"><span class="side-num">CM</span><span class="side-text">CMake</span></a></li><li><a class="side-link" href="../git/index.html"><span class="side-num">GT</span><span class="side-text">Git</span></a></li></ul></div></div></aside>
+<main class="main" id="main">
+<article class="doc"><nav class="breadcrumb" aria-label="面包屑"><a href="../index.html">教程库</a><span>/</span><a href="index.html">GitHub</a><span>/</span><span>实战与测验</span></nav><h1 class="doc-title">综合实战与测验</h1><p class="doc-lead">把分支、PR、Actions、Pages 与 Release 串成一条完整链路，并用 20 道题检验掌握程度。</p><div class="doc-meta"><span>第 16 章</span><span class="doc-meta__dot"></span><span>约 13 分钟</span><span class="doc-meta__dot"></span><span>共 16 章</span></div><div class="doc-body">
+<h2 id="sec-1" class="doc-heading">一、综合实战：从分支到发布</h2>
+<p>假设你要为 <code>hello-github</code> 仓库加一个登录页，并让它自动测试、自动发布。完整链路如下：</p>
+<p><strong>1、准备仓库与分支</strong></p>
+<figure class="codeblock" data-lang="bash"><div class="codeblock__bar"><span class="codeblock__lang">Shell</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-bash">gh repo clone YOURNAME/hello<span class="tok-param">-github</span>
+cd hello<span class="tok-param">-github</span>
+git switch <span class="tok-param">-c</span> feature/login
+<span class="tok-comment"># 编写 login.html、login.js 与测试</span>
+git add .
+git commit <span class="tok-param">-m</span> <span class="tok-string">&quot;Add login page with tests&quot;</span>
+git push <span class="tok-param">-u</span> origin feature/login</code></pre></figure>
+<p><strong>2、创建 PR 并观察 Checks</strong></p>
+<figure class="codeblock" data-lang="bash"><div class="codeblock__bar"><span class="codeblock__lang">Shell</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-bash">gh pr create <span class="tok-param">--base</span> main <span class="tok-param">--head</span> feature/login <span class="tok-param">--fill</span>
+gh pr checks <span class="tok-param">--watch</span></code></pre></figure>
+<p>在网页 PR 的 <strong>Files changed</strong> 里自查 diff，确认没有把 <code>.env</code>、<code>node_modules</code> 提交进去。</p>
+<p><strong>3、配置 CI</strong></p>
+<p><code>.github/workflows/ci.yml</code> 使用第 9 章的配置；推送后 Actions 自动运行，PR 的 Checks 出现 <code>test</code>。若失败，点 <strong>Details</strong> 看日志，修复后继续在同一分支提交。</p>
+<p><strong>4、评审与合并</strong></p>
+<p>请一位协作者 <strong>Approve</strong>，或自己在网页完成评审流程；然后：</p>
+<figure class="codeblock" data-lang="bash"><div class="codeblock__bar"><span class="codeblock__lang">Shell</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-bash">gh pr merge <span class="tok-param">--squash</span> <span class="tok-param">--delete-branch</span></code></pre></figure>
+<p>合并后本地同步：</p>
+<figure class="codeblock" data-lang="bash"><div class="codeblock__bar"><span class="codeblock__lang">Shell</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-bash">git switch main
+git pull
+git branch <span class="tok-param">-d</span> feature/login</code></pre></figure>
+<p><strong>5、发布 Pages</strong></p>
+<p>按第 11 章配置 Pages workflow，把构建产物发布到 <code>https://YOURNAME.github.io/hello-github/</code>。确认首页、样式、图片都能加载。</p>
+<p><strong>6、打 tag 并发布 Release</strong></p>
+<figure class="codeblock" data-lang="bash"><div class="codeblock__bar"><span class="codeblock__lang">Shell</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-bash">git tag <span class="tok-param">-a</span> v1.0.0 <span class="tok-param">-m</span> <span class="tok-string">&quot;First release&quot;</span>
+git push origin v1.0.0
+gh release create v1.0.0 <span class="tok-param">--generate-notes</span> <span class="tok-param">--title</span> <span class="tok-string">&quot;v1.0.0&quot;</span></code></pre></figure>
+<p>检查 Release 页面是否自动附带源码 zip/tar，附件与说明是否完整。</p>
+<p><strong>7、收尾检查</strong></p>
+<ul><li><p>Actions 最近一次运行是绿色；</p></li><li><p>Pages 页面可访问，HTTPS 正常；</p></li><li><p>Release 的 tag 指向正确提交；</p></li><li><p>Issue 若被 PR 引用，已自动关闭；</p></li><li><p>临时分支、临时文件已清理。</p></li></ul>
+<h2 id="sec-2" class="doc-heading">二、命令速查</h2>
+<div class="table-wrap"><table><caption>一条链路对应的命令</caption><thead><tr><th>阶段</th><th>命令</th></tr></thead><tbody><tr><td>克隆</td><td><code>gh repo clone OWNER/REPO</code></td></tr><tr><td>开分支</td><td><code>git switch -c feature/login</code></td></tr><tr><td>提交</td><td><code>git add . &amp;&amp; git commit -m \...\</code></td></tr><tr><td>推送</td><td><code>git push -u origin feature/login</code></td></tr><tr><td>建 PR</td><td><code>gh pr create --fill</code></td></tr><tr><td>看检查</td><td><code>gh pr checks --watch</code></td></tr><tr><td>合并</td><td><code>gh pr merge --squash --delete-branch</code></td></tr><tr><td>同步</td><td><code>git switch main &amp;&amp; git pull</code></td></tr><tr><td>打标签</td><td><code>git tag -a v1.0.0 -m \...\ &amp;&amp; git push origin v1.0.0</code></td></tr><tr><td>发布</td><td><code>gh release create v1.0.0 --generate-notes</code></td></tr></tbody></table></div>
+<h2 id="sec-3" class="doc-heading">三、测验（20 题）</h2>
+<p><strong>1、关于 Git 与 GitHub，下列说法正确的是：</strong></p>
+<p>A. Git 是托管平台，GitHub 是版本控制工具 B. Git 管本地版本历史，GitHub 提供托管与协作 C. 没有 GitHub 就无法使用 Git D. GitHub 只能托管公开仓库</p>
+<p><strong>2、验证 SSH 密钥是否配置成功，应执行：</strong></p>
+<p>A. <code>ssh github.com</code> B. <code>ssh -T git@github.com</code> C. <code>git ssh --test</code> D. <code>gh ssh login</code></p>
+<p><strong>3、HTTPS 方式推送时提示输入密码，应输入：</strong></p>
+<p>A. GitHub 账号密码 B. 邮箱验证码 C. 个人访问令牌（PAT） D. 仓库名</p>
+<p>**4、把本地默认分支从 <code>master</code> 改名为 <code>main</code>，正确命令是：**</p>
+<p>A. <code>git rename master main</code> B. <code>git branch -m master main</code> C. <code>git checkout -b main master</code> D. <code>git remote rename master main</code></p>
+<p><strong>5、新分支首次推送并建立跟踪关系，应使用：</strong></p>
+<p>A. <code>git push</code> B. <code>git push -u origin feature/login</code> C. <code>git push --tags</code> D. <code>git pull origin feature/login</code></p>
+<p><strong>6、没有原仓库写权限时，向开源项目贡献代码的标准方式是：</strong></p>
+<p>A. 直接在主分支提交 B. Fork 后在自己的副本改，再向原仓库发 PR C. 让管理员给 Admin 权限 D. 下载 ZIP 后邮件发送</p>
+<p><strong>7、创建 PR 时，base 与 compare 分别表示：</strong></p>
+<p>A. base 是来源分支，compare 是目标分支 B. base 是目标分支，compare 是来源分支 C. 两者都是目标分支 D. 两者都是来源分支</p>
+<p><strong>8、GitHub 的 “Create a merge commit” 等价于本地：</strong></p>
+<p>A. <code>git merge --ff-only</code> B. <code>git merge --no-ff</code> C. <code>git rebase</code> D. <code>git cherry-pick</code></p>
+<p><strong>9、使用 Squash and merge 后，功能分支上的多个提交会：</strong></p>
+<p>A. 原样保留 B. 合并成一个新提交，原提交 SHA 不再出现在主线 C. 被自动删除且无法恢复 D. 变成 tag</p>
+<p><strong>10、Draft Pull Request 的特点是：</strong></p>
+<p>A. 可以立即合并 B. 不能合并，适合先讨论方向 C. 不显示 diff D. 不需要分支</p>
+<p><strong>11、PR 描述中写哪一句会在合并后自动关闭 12 号 Issue：</strong></p>
+<p>A. <code>See #12</code> B. <code>Refs #12</code> C. <code>Fixes #12</code> D. <code>Issue 12</code></p>
+<p><strong>12、GitHub 警报（Alert）的正确写法是：</strong></p>
+<p>A. <code>&gt; [!NOTE] 内容</code> B. <code>&gt; [!INFO] 内容</code> C. <code>&lt;!-- NOTE --&gt;</code> D. <code>!! NOTE 内容</code></p>
+<p><strong>13、GitHub Actions 的 workflow 文件应放在：</strong></p>
+<p>A. <code>.github/actions/</code> B. <code>.github/workflows/</code> C. <code>workflows/</code> D. <code>.actions/</code></p>
+<p>**14、在 workflow 的 step 中，<code>uses</code> 与 <code>run</code> 的区别是：**</p>
+<p>A. <code>uses</code> 执行 shell，<code>run</code> 调用 Action B. <code>uses</code> 调用现成 Action，<code>run</code> 执行 shell 命令 C. 两者完全等价 D. <code>run</code> 只能执行 Python</p>
+<p>**15、矩阵构建中 <code>fail-fast: false</code> 的作用是：**</p>
+<p>A. 失败时立即取消所有组合 B. 某个组合失败时不取消其他组合 C. 跳过所有失败步骤 D. 只运行第一个组合</p>
+<p><strong>16、跨 job 传递构建产物，应使用：</strong></p>
+<p>A. <code>actions/cache</code> B. <code>actions/upload-artifact</code> 与 <code>download-artifact</code> C. <code>git stash</code> D. <code>secrets</code></p>
+<p>**17、仓库名为 <code>demo</code>、owner 为 <code>alice</code> 的项目站地址是：**</p>
+<p>A. <code>https://alice.github.io</code> B. <code>https://alice.github.io/demo</code> C. <code>https://demo.github.io/alice</code> D. <code>https://github.io/alice/demo</code></p>
+<p><strong>18、关于 Release 附件，下列说法正确的是：</strong></p>
+<p>A. 单文件最大 2 GiB，最多 1000 个附件 B. 单文件最大 100 MB，最多 10 个 C. 不能上传二进制 D. 附件不会随 Release 删除</p>
+<p><strong>19、同一仓库多条 Ruleset 同时匹配时，GitHub 的行为是：</strong></p>
+<p>A. 最后一条覆盖前面的 B. 取最严格的组合 C. 随机选一条 D. 全部忽略</p>
+<p><strong>20、Dependabot 版本更新默认扫描：</strong></p>
+<p>A. 所有分支 B. 仅默认分支 C. 仅 PR 分支 D. 仅 tag</p>
+<h2 id="sec-4" class="doc-heading">四、答案与解析</h2>
+<div class="table-wrap"><table><caption>答案</caption><thead><tr><th>题号</th><th>答案</th><th>题号</th><th>答案</th></tr></thead><tbody><tr><td>1</td><td>B</td><td>11</td><td>C</td></tr><tr><td>2</td><td>B</td><td>12</td><td>A</td></tr><tr><td>3</td><td>C</td><td>13</td><td>B</td></tr><tr><td>4</td><td>B</td><td>14</td><td>B</td></tr><tr><td>5</td><td>B</td><td>15</td><td>B</td></tr><tr><td>6</td><td>B</td><td>16</td><td>B</td></tr><tr><td>7</td><td>B</td><td>17</td><td>B</td></tr><tr><td>8</td><td>B</td><td>18</td><td>A</td></tr><tr><td>9</td><td>B</td><td>19</td><td>B</td></tr><tr><td>10</td><td>B</td><td>20</td><td>B</td></tr></tbody></table></div>
+<p><strong>1、B。</strong> Git 是本地分布式版本控制系统，GitHub 是托管与协作平台；Git 可完全离线使用，GitHub 也支持私有仓库。</p>
+<p><strong>2、B。</strong> <code>ssh -T git@github.com</code> 只做认证测试，不分配 shell；成功输出 “Hi USERNAME! You've successfully authenticated…”。</p>
+<p><strong>3、C。</strong> GitHub 已移除 HTTPS 密码认证，密码位置要填 PAT；SSH 方式则用密钥。</p>
+<p><strong>4、B。</strong> <code>git branch -m</code> 重命名分支；改名后还要推新分支并在 GitHub 设置默认分支，再删旧分支。</p>
+<p><strong>5、B。</strong> <code>-u</code> 即 <code>--set-upstream</code>，把本地分支与 <code>origin/feature/login</code> 绑定，之后可直接 <code>git push</code>。</p>
+<p><strong>6、B。</strong> Fork 创建自己账号下的副本，不需要原仓库写权限；改完后跨仓库发 PR。</p>
+<p><strong>7、B。</strong> base 是目标分支（要合入哪里），compare 是来源分支（改动来自哪里）。</p>
+<p><strong>8、B。</strong> <code>--no-ff</code> 强制生成合并提交，即使可以快进；GitHub 的 merge commit 同样保留分支拓扑。</p>
+<p><strong>9、B。</strong> Squash 把多个提交压成一个新提交，原提交不在主线历史中；原分支若保留，提交仍可通过分支或 PR 引用找回。</p>
+<p><strong>10、B。</strong> 草稿 PR 用于早期反馈，不能合并；准备好后点 “Ready for review”。</p>
+<p><strong>11、C。</strong> <code>Fixes</code> / <code>Closes</code> / <code>Resolves</code> 等关键词会在合并到默认分支后自动关闭 Issue；<code>Refs</code> 只引用不关闭。</p>
+<p><strong>12、A。</strong> GitHub 支持 NOTE、TIP、IMPORTANT、WARNING、CAUTION 五种警报，写在引用块内。</p>
+<p><strong>13、B。</strong> workflow 必须位于仓库根目录的 <code>.github/workflows/</code>，子目录中的 YAML 不会被识别。</p>
+<p><strong>14、B。</strong> <code>uses</code> 引用 Action（如 <code>actions/checkout@v6</code>），<code>run</code> 执行 shell 命令。</p>
+<p><strong>15、B。</strong> <code>fail-fast: false</code> 让其他矩阵组合继续跑完，便于一次看到所有兼容性问题。</p>
+<p><strong>16、B。</strong> artifact 用于 job 之间传文件；cache 用于加速依赖下载，不保证跨 job 取用。</p>
+<p><strong>17、B。</strong> 项目站地址是 <code>https://&lt;owner&gt;.github.io/&lt;repo&gt;</code>；用户站才是 <code>https://&lt;owner&gt;.github.io</code>。</p>
+<p><strong>18、A。</strong> 单附件上限 2 GiB，单 Release 最多 1000 个附件；删除 Release 会连带删除附件。</p>
+<p><strong>19、B。</strong> 多条 Ruleset 叠加时取最严格组合，而不是覆盖；排查推送失败要看全部命中规则。</p>
+<p><strong>20、B。</strong> Dependabot 只在默认分支扫描并提 PR；归档仓库不扫描。</p>
+<div class="admonition admonition--tip"><div class="admonition__icon"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3Z"/></svg></div><div class="admonition__body"><p class="admonition__title">提示</p><p>做完测验后，回到自己的仓库实际走一遍“分支 → PR → Checks → 合并 → Pages → Release”。能独立跑通这条链路，才算真正掌握了 GitHub 的日常协作。</p></div></div></div><nav class="pager" aria-label="翻页"><a class="pager-link pager-link--prev" href="security.html"><span class="pager-dir">← 上一章</span><span class="pager-title">安全与仓库治理</span></a><span class="pager-link pager-link--empty"></span></nav></article><footer class="site-footer"><div class="site-footer__inner"><div class="site-footer__brand"><span class="brand-mark brand-mark--sm"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 7 4 5-4 5M12 17h7"/></svg></span>Tutorials 教程库</div><p class="site-footer__note">内容参考 GitHub Docs 与 GitHub CLI 官方文档整理，以 reStructuredText 编写，静态构建发布。</p><div class="site-footer__links"><a href="../index.html">教程库首页</a><a href="index.html">课程首页</a><a href="quiz.html">实战应用</a></div></div></footer>
+</main>
+<aside class="toc" aria-label="本页目录"><div class="toc-inner"><p class="toc-title">本页目录</p><nav class="toc-nav"><a class="toc-link toc-link--h2" href="#sec-1">一、综合实战：从分支到发布</a><a class="toc-link toc-link--h2" href="#sec-2">二、命令速查</a><a class="toc-link toc-link--h2" href="#sec-3">三、测验（20 题）</a><a class="toc-link toc-link--h2" href="#sec-4">四、答案与解析</a></nav></div></aside></div>
+<div class="search-modal" id="search-modal" hidden><div class="search-backdrop" data-close-search></div><div class="search-panel" role="dialog" aria-modal="true" aria-label="搜索教程"><div class="search-field"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.4-3.4"/></svg><input id="search-input" type="search" placeholder="搜索命令、概念或章节，例如 print" autocomplete="off" spellcheck="false" aria-label="搜索教程"><kbd>Esc</kbd></div><div class="search-results" id="search-results"><div class="search-empty"><p>输入关键词开始搜索</p><span>试试 “列表” 、 “生成器” 或 “Get-Process”</span></div></div><div class="search-foot"><span><kbd>↑</kbd><kbd>↓</kbd> 选择</span><span><kbd>↵</kbd> 打开</span><span><kbd>Esc</kbd> 关闭</span><span class="search-foot__brand">Tutorials 教程库</span></div></div></div>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

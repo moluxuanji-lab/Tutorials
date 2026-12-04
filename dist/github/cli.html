@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GitHub CLI：把手上的活搬到终端 · GitHub</title>
+<meta name="description" content="安装并登录 gh，用命令行管理仓库、Issue、PR、Actions 与 Release，掌握 gh api 与别名。">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<script>(function(){try{var t=localStorage.getItem("pst-theme");if(!t){t=window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
+</head>
+<body class="page-doc" data-page="cli" data-base="../">
+<header class="site-header"><div class="header-inner"><button class="icon-btn menu-btn" type="button" aria-label="打开目录" data-menu-toggle><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><a class="brand" href="../index.html" aria-label="Tutorials 教程库 首页"><span class="brand-mark"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 7 4 5-4 5M12 17h7"/></svg></span><span class="brand-text">Tutorials<span class="brand-sub">教程库</span></span><span class="brand-badge">GH</span></a><nav class="header-nav"><a href="index.html">课程首页</a><a href="../index.html">全部教程</a><a href="quiz.html">实战应用</a></nav><div class="header-actions"><button class="search-trigger" type="button" data-open-search><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.4-3.4"/></svg><span class="search-trigger__text">搜索教程</span><kbd class="search-trigger__kbd">Ctrl K</kbd></button><button class="icon-btn theme-btn" type="button" aria-label="切换主题" data-theme-toggle><svg class="icon-sun" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.4M12 19.6V22M2 12h2.4M19.6 12H22M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M19.1 4.9l-1.7 1.7M6.6 17.4l-1.7 1.7"/></svg><svg class="icon-moon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M20.5 14.4A8.6 8.6 0 0 1 9.6 3.5a8.6 8.6 0 1 0 10.9 10.9Z"/></svg></button></div></div><div class="scroll-progress" aria-hidden="true"><span class="scroll-progress__bar"></span></div></header><div class="drawer-backdrop" data-menu-close></div>
+<div class="layout">
+<aside class="sidebar" id="sidebar">
+<div class="sidebar-inner"><div class="side-course"><a class="side-back" href="../index.html">← 全部教程</a><a class="side-course__card" href="index.html"><span class="side-course__mark" style="background:linear-gradient(135deg,#24292f,#2da44e)">GH</span><span class="side-course__meta"><span class="side-course__name">GitHub</span><span class="side-course__desc">16 章 · 入门 → 进阶</span></span></a></div><div class="side-group"><p class="side-label">入门</p><ul class="side-list"><li><a class="side-link" href="tutorial.html"><span class="side-num">01</span><span class="side-text">GitHub 教程</span></a></li><li><a class="side-link" href="account.html"><span class="side-num">02</span><span class="side-text">GitHub 账号与安全设置</span></a></li><li><a class="side-link" href="repository.html"><span class="side-num">03</span><span class="side-text">创建仓库与初始化</span></a></li></ul></div><div class="side-group"><p class="side-label">日常协作</p><ul class="side-list"><li><a class="side-link" href="remote.html"><span class="side-num">04</span><span class="side-text">本地与远程：克隆、推送、拉取</span></a></li><li><a class="side-link" href="pull-request.html"><span class="side-num">05</span><span class="side-text">Pull Request：协作的核心</span></a></li><li><a class="side-link" href="fork.html"><span class="side-num">06</span><span class="side-text">Fork 与开源贡献</span></a></li><li><a class="side-link" href="issue.html"><span class="side-num">07</span><span class="side-text">Issue：任务、缺陷与讨论</span></a></li></ul></div><div class="side-group"><p class="side-label">内容与自动化</p><ul class="side-list"><li><a class="side-link" href="markdown.html"><span class="side-num">08</span><span class="side-text">Markdown 与 README 写作</span></a></li><li><a class="side-link" href="actions-basic.html"><span class="side-num">09</span><span class="side-text">GitHub Actions 基础</span></a></li><li><a class="side-link" href="actions-advanced.html"><span class="side-num">10</span><span class="side-text">GitHub Actions 进阶</span></a></li><li><a class="side-link" href="pages.html"><span class="side-num">11</span><span class="side-text">GitHub Pages：免费托管静态站点</span></a></li><li><a class="side-link" href="release.html"><span class="side-num">12</span><span class="side-text">Release：把版本发布出去</span></a></li></ul></div><div class="side-group"><p class="side-label">管理与安全</p><ul class="side-list"><li><a class="side-link" href="projects.html"><span class="side-num">13</span><span class="side-text">Projects：跨仓库的项目管理</span></a></li><li><a class="side-link is-active" href="cli.html"><span class="side-num">14</span><span class="side-text">GitHub CLI：把手上的活搬到终端</span></a></li><li><a class="side-link" href="security.html"><span class="side-num">15</span><span class="side-text">安全与仓库治理</span></a></li></ul></div><div class="side-group"><p class="side-label">实战与测验</p><ul class="side-list"><li><a class="side-link" href="quiz.html"><span class="side-num">16</span><span class="side-text">综合实战与测验</span></a></li></ul></div><div class="side-group"><p class="side-label">其他教程</p><ul class="side-list"><li><a class="side-link" href="../powershell/index.html"><span class="side-num">PS</span><span class="side-text">PowerShell</span></a></li><li><a class="side-link" href="../python/index.html"><span class="side-num">PY</span><span class="side-text">Python</span></a></li><li><a class="side-link" href="../cmake/index.html"><span class="side-num">CM</span><span class="side-text">CMake</span></a></li><li><a class="side-link" href="../git/index.html"><span class="side-num">GT</span><span class="side-text">Git</span></a></li></ul></div></div></aside>
+<main class="main" id="main">
+<article class="doc"><nav class="breadcrumb" aria-label="面包屑"><a href="../index.html">教程库</a><span>/</span><a href="index.html">GitHub</a><span>/</span><span>管理与安全</span></nav><h1 class="doc-title">GitHub CLI：把手上的活搬到终端</h1><p class="doc-lead">安装并登录 gh，用命令行管理仓库、Issue、PR、Actions 与 Release，掌握 gh api 与别名。</p><div class="doc-meta"><span>第 14 章</span><span class="doc-meta__dot"></span><span>约 9 分钟</span><span class="doc-meta__dot"></span><span>共 16 章</span></div><div class="doc-body">
+<p>GitHub CLI（<code>gh</code>）把网页上的常用操作搬到终端：创建仓库、提 PR、看 CI 日志、发 Release、调 API。它和 <code>git</code> 分工明确——<code>git</code> 管本地版本历史，<code>gh</code> 管 GitHub 平台对象。</p>
+<h2 id="sec-1" class="doc-heading">一、安装与认证</h2>
+<figure class="codeblock" data-lang="bash"><div class="codeblock__bar"><span class="codeblock__lang">Shell</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-bash"><span class="tok-comment"># Windows（winget）</span>
+winget <span class="tok-keyword">install</span> <span class="tok-param">--id</span> GitHub.cli
+
+<span class="tok-comment"># macOS（Homebrew）</span>
+<span class="tok-keyword">brew</span> <span class="tok-keyword">install</span> gh
+
+<span class="tok-comment"># Debian / Ubuntu</span>
+<span class="tok-keyword">sudo</span> <span class="tok-keyword">apt</span> <span class="tok-keyword">install</span> gh
+
+<span class="tok-comment"># 其他方式见官方文档</span>
+gh <span class="tok-param">--version</span></code></pre></figure>
+<p>登录与检查状态：</p>
+<figure class="codeblock" data-lang="bash"><div class="codeblock__bar"><span class="codeblock__lang">Shell</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-bash">gh auth login          <span class="tok-comment"># 选择 GitHub.com → HTTPS/SSH → 浏览器或令牌</span>
+gh auth status         <span class="tok-comment"># 当前账号、协议、令牌权限</span>
+gh auth logout
+gh auth refresh <span class="tok-param">-s</span> project   <span class="tok-comment"># 给现有令牌追加 scope</span></code></pre></figure>
+<p><code>gh auth login</code> 支持交互式浏览器授权，也支持粘贴 PAT。CI 里通常直接设环境变量：</p>
+<figure class="codeblock" data-lang="bash"><div class="codeblock__bar"><span class="codeblock__lang">Shell</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-bash">export GH_TOKEN=ghp_xxx
+gh pr list</code></pre></figure>
+<h2 id="sec-2" class="doc-heading">二、仓库操作</h2>
+<figure class="codeblock" data-lang="bash"><div class="codeblock__bar"><span class="codeblock__lang">Shell</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-bash">gh repo create my<span class="tok-param">-app</span> <span class="tok-param">--public</span> <span class="tok-param">--clone</span>
+gh repo create my<span class="tok-param">-app</span> <span class="tok-param">--private</span> <span class="tok-param">--source</span>=. <span class="tok-param">--remote</span>=origin <span class="tok-param">--push</span>
+gh repo clone OWNER/REPO
+gh repo fork OWNER/REPO <span class="tok-param">--clone</span>
+gh repo view OWNER/REPO <span class="tok-param">--web</span>
+gh repo list OWNER <span class="tok-param">--limit</span> 20
+gh repo edit <span class="tok-param">--description</span> <span class="tok-string">&quot;演示项目&quot;</span> <span class="tok-param">--add-topic</span> demo,cli
+gh repo delete OWNER/REPO <span class="tok-param">--confirm</span> OWNER/REPO</code></pre></figure>
+<p><code>gh repo create</code> 的 <code>--source</code> 把当前目录作为源，<code>--push</code> 直接推上去；没有 <code>--clone</code> 时不会在本地创建目录。删除仓库是高危操作，必须带 <code>--confirm</code> 且名称完全匹配。</p>
+<h2 id="sec-3" class="doc-heading">三、Issue 与 PR</h2>
+<figure class="codeblock" data-lang="bash"><div class="codeblock__bar"><span class="codeblock__lang">Shell</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-bash">gh issue create <span class="tok-param">--title</span> <span class="tok-string">&quot;...&quot;</span> <span class="tok-param">--body</span> <span class="tok-string">&quot;...&quot;</span> <span class="tok-param">--label</span> bug
+gh issue list <span class="tok-param">--state</span> open <span class="tok-param">--assignee</span> @me
+gh issue view 42 <span class="tok-param">--web</span>
+gh issue comment 42 <span class="tok-param">--body</span> <span class="tok-string">&quot;已复现&quot;</span>
+gh issue close 42
+
+gh pr create <span class="tok-param">--base</span> main <span class="tok-param">--head</span> feature/login <span class="tok-param">--fill</span>
+gh pr list <span class="tok-param">--state</span> open
+gh pr view 7 <span class="tok-param">--web</span>
+gh pr diff 7
+gh pr checks 7
+gh pr checkout 7
+gh pr review 7 <span class="tok-param">--approve</span>
+gh pr review 7 <span class="tok-param">--request-changes</span> <span class="tok-param">--body</span> <span class="tok-string">&quot;请补测试&quot;</span>
+gh pr merge 7 <span class="tok-param">--squash</span> <span class="tok-param">--delete-branch</span>
+gh pr merge 7 <span class="tok-param">--auto</span> <span class="tok-param">--merge</span>     <span class="tok-comment"># 开启自动合并，等检查通过</span></code></pre></figure>
+<p><code>gh pr merge</code> 的三种方式分别对应 <code>--merge</code>、<code>--squash</code>、<code>--rebase</code>；<code>--admin</code> 可绕过分支保护（仅限有管理员权限的账号，慎用）。</p>
+<h2 id="sec-4" class="doc-heading">四、Actions 与 Release</h2>
+<figure class="codeblock" data-lang="bash"><div class="codeblock__bar"><span class="codeblock__lang">Shell</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-bash">gh workflow list
+gh workflow view ci.yml
+gh workflow run ci.yml <span class="tok-param">--ref</span> main
+gh workflow run deploy.yml <span class="tok-op">-f</span> environment=staging
+
+gh run list <span class="tok-param">--workflow</span>=ci.yml <span class="tok-param">--limit</span> 5
+gh run view 123456789
+gh run view 123456789 <span class="tok-param">--log</span>
+gh run watch 123456789
+gh run rerun 123456789 <span class="tok-param">--failed</span>
+
+gh release create v1.4.2 <span class="tok-param">--generate-notes</span>
+gh release list
+gh release view v1.4.2
+gh release download v1.4.2 <span class="tok-param">--pattern</span> <span class="tok-string">&quot;*.zip&quot;</span></code></pre></figure>
+<p><code>gh run watch</code> 会实时刷新运行状态，适合本地等 CI；<code>--log</code> 把完整日志打到终端，排查失败 step 很快。</p>
+<h2 id="sec-5" class="doc-heading">五、gh api：直接调用 REST/GraphQL</h2>
+<p><code>gh api</code> 自动带上认证，省去手写 header：</p>
+<figure class="codeblock" data-lang="bash"><div class="codeblock__bar"><span class="codeblock__lang">Shell</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-bash">gh api repos/OWNER/REPO
+gh api repos/OWNER/REPO/issues <span class="tok-param">--field</span> title=<span class="tok-string">&quot;New issue&quot;</span> <span class="tok-param">--field</span> body=<span class="tok-string">&quot;...&quot;</span>
+gh api repos/OWNER/REPO/pulls/7 <span class="tok-param">--jq</span> <span class="tok-string">'.state'</span>
+gh api graphql <span class="tok-op">-f</span> query='
+  query {
+    viewer { login }
+  }'</code></pre></figure>
+<p>常用参数：</p>
+<div class="table-wrap"><table><caption>gh api 参数</caption><thead><tr><th>参数</th><th>作用</th></tr></thead><tbody><tr><td><code>--jq</code> / <code>-q</code></td><td>用 jq 表达式筛选输出</td></tr><tr><td><code>--field</code> / <code>-f</code></td><td>添加字符串字段（POST/PATCH）</td></tr><tr><td><code>--raw-field</code></td><td>不转义的原始字段</td></tr><tr><td><code>--method</code> / <code>-X</code></td><td>指定 HTTP 方法</td></tr><tr><td><code>--paginate</code></td><td>自动翻页，合并结果</td></tr><tr><td><code>--cache</code></td><td>缓存响应，减少重复请求</td></tr></tbody></table></div>
+<p>分页示例：</p>
+<figure class="codeblock" data-lang="bash"><div class="codeblock__bar"><span class="codeblock__lang">Shell</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-bash">gh api <span class="tok-param">--paginate</span> repos/OWNER/REPO/issues <span class="tok-param">--jq</span> <span class="tok-string">'.[].title'</span></code></pre></figure>
+<h2 id="sec-6" class="doc-heading">六、别名与扩展</h2>
+<figure class="codeblock" data-lang="bash"><div class="codeblock__bar"><span class="codeblock__lang">Shell</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-bash">gh alias set pv <span class="tok-string">'pr view'</span>
+gh alias set bugs <span class="tok-string">'issue list --label bug'</span>
+gh alias list
+gh pv 7                 <span class="tok-comment"># 等价于 gh pr view 7</span>
+
+gh extension <span class="tok-keyword">install</span> owner/gh<span class="tok-param">-extension</span>
+gh extension list
+gh extension upgrade <span class="tok-param">--all</span></code></pre></figure>
+<p><code>gh config</code> 可以设置默认编辑器、协议、分页行为：</p>
+<figure class="codeblock" data-lang="bash"><div class="codeblock__bar"><span class="codeblock__lang">Shell</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-bash">gh config set editor <span class="tok-string">&quot;code --wait&quot;</span>
+gh config set git_protocol ssh
+gh config list</code></pre></figure>
+<h2 id="sec-7" class="doc-heading">七、常用命令速查</h2>
+<div class="table-wrap"><table><caption>gh 高频命令</caption><thead><tr><th>命令</th><th>作用</th></tr></thead><tbody><tr><td><code>gh auth status</code></td><td>查看登录状态</td></tr><tr><td><code>gh repo create</code></td><td>创建仓库</td></tr><tr><td><code>gh repo clone</code></td><td>克隆仓库</td></tr><tr><td><code>gh pr create</code></td><td>创建 PR</td></tr><tr><td><code>gh pr checkout</code></td><td>把 PR 拉到本地</td></tr><tr><td><code>gh pr checks</code></td><td>查看 CI 检查</td></tr><tr><td><code>gh pr merge</code></td><td>合并 PR</td></tr><tr><td><code>gh issue create</code></td><td>创建 Issue</td></tr><tr><td><code>gh workflow run</code></td><td>手动触发 workflow</td></tr><tr><td><code>gh run watch</code></td><td>实时查看运行</td></tr><tr><td><code>gh release create</code></td><td>创建 Release</td></tr><tr><td><code>gh api</code></td><td>调用 API</td></tr></tbody></table></div>
+<div class="admonition admonition--tip"><div class="admonition__icon"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3Z"/></svg></div><div class="admonition__body"><p class="admonition__title">提示</p><p>记不住参数时，<code>gh &lt;命令&gt; --help</code> 永远是最新、最准确的说明；本教程核对的是 <code>gh 2.105</code> 的参数集，升级后个别参数可能增删。</p></div></div></div><nav class="pager" aria-label="翻页"><a class="pager-link pager-link--prev" href="projects.html"><span class="pager-dir">← 上一章</span><span class="pager-title">Projects：跨仓库的项目管理</span></a><a class="pager-link pager-link--next" href="security.html"><span class="pager-dir">下一章 →</span><span class="pager-title">安全与仓库治理</span></a></nav></article><footer class="site-footer"><div class="site-footer__inner"><div class="site-footer__brand"><span class="brand-mark brand-mark--sm"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 7 4 5-4 5M12 17h7"/></svg></span>Tutorials 教程库</div><p class="site-footer__note">内容参考 GitHub Docs 与 GitHub CLI 官方文档整理，以 reStructuredText 编写，静态构建发布。</p><div class="site-footer__links"><a href="../index.html">教程库首页</a><a href="index.html">课程首页</a><a href="quiz.html">实战应用</a></div></div></footer>
+</main>
+<aside class="toc" aria-label="本页目录"><div class="toc-inner"><p class="toc-title">本页目录</p><nav class="toc-nav"><a class="toc-link toc-link--h2" href="#sec-1">一、安装与认证</a><a class="toc-link toc-link--h2" href="#sec-2">二、仓库操作</a><a class="toc-link toc-link--h2" href="#sec-3">三、Issue 与 PR</a><a class="toc-link toc-link--h2" href="#sec-4">四、Actions 与 Release</a><a class="toc-link toc-link--h2" href="#sec-5">五、gh api：直接调用 REST/GraphQL</a><a class="toc-link toc-link--h2" href="#sec-6">六、别名与扩展</a><a class="toc-link toc-link--h2" href="#sec-7">七、常用命令速查</a></nav></div></aside></div>
+<div class="search-modal" id="search-modal" hidden><div class="search-backdrop" data-close-search></div><div class="search-panel" role="dialog" aria-modal="true" aria-label="搜索教程"><div class="search-field"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.4-3.4"/></svg><input id="search-input" type="search" placeholder="搜索命令、概念或章节，例如 print" autocomplete="off" spellcheck="false" aria-label="搜索教程"><kbd>Esc</kbd></div><div class="search-results" id="search-results"><div class="search-empty"><p>输入关键词开始搜索</p><span>试试 “列表” 、 “生成器” 或 “Get-Process”</span></div></div><div class="search-foot"><span><kbd>↑</kbd><kbd>↓</kbd> 选择</span><span><kbd>↵</kbd> 打开</span><span><kbd>Esc</kbd> 关闭</span><span class="search-foot__brand">Tutorials 教程库</span></div></div></div>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Issue：任务、缺陷与讨论 · GitHub</title>
+<meta name="description" content="用 Issue 管理需求与缺陷，掌握标签、里程碑、指派、模板、自动关闭与搜索语法。">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<script>(function(){try{var t=localStorage.getItem("pst-theme");if(!t){t=window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
+</head>
+<body class="page-doc" data-page="issue" data-base="../">
+<header class="site-header"><div class="header-inner"><button class="icon-btn menu-btn" type="button" aria-label="打开目录" data-menu-toggle><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><a class="brand" href="../index.html" aria-label="Tutorials 教程库 首页"><span class="brand-mark"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 7 4 5-4 5M12 17h7"/></svg></span><span class="brand-text">Tutorials<span class="brand-sub">教程库</span></span><span class="brand-badge">GH</span></a><nav class="header-nav"><a href="index.html">课程首页</a><a href="../index.html">全部教程</a><a href="quiz.html">实战应用</a></nav><div class="header-actions"><button class="search-trigger" type="button" data-open-search><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.4-3.4"/></svg><span class="search-trigger__text">搜索教程</span><kbd class="search-trigger__kbd">Ctrl K</kbd></button><button class="icon-btn theme-btn" type="button" aria-label="切换主题" data-theme-toggle><svg class="icon-sun" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.4M12 19.6V22M2 12h2.4M19.6 12H22M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M19.1 4.9l-1.7 1.7M6.6 17.4l-1.7 1.7"/></svg><svg class="icon-moon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M20.5 14.4A8.6 8.6 0 0 1 9.6 3.5a8.6 8.6 0 1 0 10.9 10.9Z"/></svg></button></div></div><div class="scroll-progress" aria-hidden="true"><span class="scroll-progress__bar"></span></div></header><div class="drawer-backdrop" data-menu-close></div>
+<div class="layout">
+<aside class="sidebar" id="sidebar">
+<div class="sidebar-inner"><div class="side-course"><a class="side-back" href="../index.html">← 全部教程</a><a class="side-course__card" href="index.html"><span class="side-course__mark" style="background:linear-gradient(135deg,#24292f,#2da44e)">GH</span><span class="side-course__meta"><span class="side-course__name">GitHub</span><span class="side-course__desc">16 章 · 入门 → 进阶</span></span></a></div><div class="side-group"><p class="side-label">入门</p><ul class="side-list"><li><a class="side-link" href="tutorial.html"><span class="side-num">01</span><span class="side-text">GitHub 教程</span></a></li><li><a class="side-link" href="account.html"><span class="side-num">02</span><span class="side-text">GitHub 账号与安全设置</span></a></li><li><a class="side-link" href="repository.html"><span class="side-num">03</span><span class="side-text">创建仓库与初始化</span></a></li></ul></div><div class="side-group"><p class="side-label">日常协作</p><ul class="side-list"><li><a class="side-link" href="remote.html"><span class="side-num">04</span><span class="side-text">本地与远程：克隆、推送、拉取</span></a></li><li><a class="side-link" href="pull-request.html"><span class="side-num">05</span><span class="side-text">Pull Request：协作的核心</span></a></li><li><a class="side-link" href="fork.html"><span class="side-num">06</span><span class="side-text">Fork 与开源贡献</span></a></li><li><a class="side-link is-active" href="issue.html"><span class="side-num">07</span><span class="side-text">Issue：任务、缺陷与讨论</span></a></li></ul></div><div class="side-group"><p class="side-label">内容与自动化</p><ul class="side-list"><li><a class="side-link" href="markdown.html"><span class="side-num">08</span><span class="side-text">Markdown 与 README 写作</span></a></li><li><a class="side-link" href="actions-basic.html"><span class="side-num">09</span><span class="side-text">GitHub Actions 基础</span></a></li><li><a class="side-link" href="actions-advanced.html"><span class="side-num">10</span><span class="side-text">GitHub Actions 进阶</span></a></li><li><a class="side-link" href="pages.html"><span class="side-num">11</span><span class="side-text">GitHub Pages：免费托管静态站点</span></a></li><li><a class="side-link" href="release.html"><span class="side-num">12</span><span class="side-text">Release：把版本发布出去</span></a></li></ul></div><div class="side-group"><p class="side-label">管理与安全</p><ul class="side-list"><li><a class="side-link" href="projects.html"><span class="side-num">13</span><span class="side-text">Projects：跨仓库的项目管理</span></a></li><li><a class="side-link" href="cli.html"><span class="side-num">14</span><span class="side-text">GitHub CLI：把手上的活搬到终端</span></a></li><li><a class="side-link" href="security.html"><span class="side-num">15</span><span class="side-text">安全与仓库治理</span></a></li></ul></div><div class="side-group"><p class="side-label">实战与测验</p><ul class="side-list"><li><a class="side-link" href="quiz.html"><span class="side-num">16</span><span class="side-text">综合实战与测验</span></a></li></ul></div><div class="side-group"><p class="side-label">其他教程</p><ul class="side-list"><li><a class="side-link" href="../powershell/index.html"><span class="side-num">PS</span><span class="side-text">PowerShell</span></a></li><li><a class="side-link" href="../python/index.html"><span class="side-num">PY</span><span class="side-text">Python</span></a></li><li><a class="side-link" href="../cmake/index.html"><span class="side-num">CM</span><span class="side-text">CMake</span></a></li><li><a class="side-link" href="../git/index.html"><span class="side-num">GT</span><span class="side-text">Git</span></a></li></ul></div></div></aside>
+<main class="main" id="main">
+<article class="doc"><nav class="breadcrumb" aria-label="面包屑"><a href="../index.html">教程库</a><span>/</span><a href="index.html">GitHub</a><span>/</span><span>日常协作</span></nav><h1 class="doc-title">Issue：任务、缺陷与讨论</h1><p class="doc-lead">用 Issue 管理需求与缺陷，掌握标签、里程碑、指派、模板、自动关闭与搜索语法。</p><div class="doc-meta"><span>第 07 章</span><span class="doc-meta__dot"></span><span>约 7 分钟</span><span class="doc-meta__dot"></span><span>共 16 章</span></div><div class="doc-body">
+<p>Issue 是 GitHub 上最轻量的任务单元：一个缺陷、一条需求、一次重构、一个疑问，都可以是一条 Issue。它和 PR 的区别是——PR 一定关联代码改动，Issue 可以先于代码存在，用来记录“要做什么、为什么”。</p>
+<h2 id="sec-1" class="doc-heading">一、Issue、Discussions 与 PR 的分工</h2>
+<div class="table-wrap"><table><caption>三者怎么选</caption><thead><tr><th>场景</th><th>用哪个</th><th>原因</th></tr></thead><tbody><tr><td>确定的缺陷或任务，需要跟进状态</td><td>Issue</td><td>可指派、可标签、可挂里程碑、可被 PR 关闭</td></tr><tr><td>开放式讨论、问答、公告</td><td>Discussions</td><td>支持分类、投票、标记最佳答案，不强调“完成”</td></tr><tr><td>已经有代码改动，请求合并</td><td>Pull Request</td><td>带 diff、评审与 Checks</td></tr></tbody></table></div>
+<p>仓库 <strong>Settings → General → Features</strong> 可以开启或关闭 Issues、Discussions、Projects、Wiki。多数项目会同时开启 Issues 与 Discussions：前者跟踪工作，后者承载社区交流。</p>
+<h2 id="sec-2" class="doc-heading">二、创建一条好 Issue</h2>
+<ol><li><p>进入仓库 <strong>Issues → New issue</strong>。</p></li><li><p>写一个能检索到的标题，例如“登录页在 Safari 下布局错位”，而不是“有个 bug”。</p></li><li><p>正文包含：环境（浏览器/系统/版本）、复现步骤、期望结果、实际结果、截图或日志、可能的排查方向。</p></li><li><p>右侧设置 <strong>Assignees</strong>、<strong>Labels</strong>、<strong>Milestone</strong>、<strong>Projects</strong>。</p></li><li><p>提交后可继续编辑；每条评论都会进入时间线，支持 <code>@mention</code> 通知相关人。</p></li></ol>
+<p>命令行创建：</p>
+<figure class="codeblock" data-lang="bash"><div class="codeblock__bar"><span class="codeblock__lang">Shell</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-bash">gh issue create <span class="tok-param">--title</span> <span class="tok-string">&quot;Login page broken on Safari&quot;</span> \
+  <span class="tok-param">--body</span> <span class="tok-string">&quot;Steps: ...\nExpected: ...\nActual: ...&quot;</span> \
+  <span class="tok-param">--label</span> bug <span class="tok-param">--assignee</span> @me <span class="tok-param">--milestone</span> <span class="tok-string">&quot;v1.2&quot;</span>
+
+gh issue list <span class="tok-param">--state</span> open <span class="tok-param">--label</span> bug
+gh issue view 42
+gh issue close 42 <span class="tok-param">--comment</span> <span class="tok-string">&quot;Fixed in #43&quot;</span>
+gh issue reopen 42</code></pre></figure>
+<h2 id="sec-3" class="doc-heading">三、标签、里程碑与指派</h2>
+<ul><li><p><strong>Labels</strong>：给 Issue 分类，例如 <code>bug</code>、<code>enhancement</code>、<code>documentation</code>、<code>good first issue</code>、<code>help wanted</code>。标签颜色与描述在 <strong>Issues → Labels</strong> 管理。</p></li><li><p><strong>Milestones</strong>：把一批 Issue/PR 归到某个版本或截止日期，页面会显示完成百分比。</p></li><li><p><strong>Assignees</strong>：明确负责人，最多可指派多人；不指派不等于没人负责，团队最好约定规则。</p></li><li><p><strong>Projects</strong>：把 Issue 放进看板或表格，做跨仓库排期（详见“Projects 项目管理”一章）。</p></li><li><p><strong>Issue types</strong>（组织版）：用 Task、Bug、Feature 等类型做更结构化的分类。</p></li></ul>
+<h2 id="sec-4" class="doc-heading">四、Issue 模板</h2>
+<p>在仓库的 <code>.github/ISSUE_TEMPLATE</code> 目录放模板，新建 Issue 时会出现选择界面。一个 Bug 模板示例：</p>
+<figure class="codeblock" data-lang="markdown"><div class="codeblock__bar"><span class="codeblock__lang">markdown</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-markdown">---
+name: Bug report
+about: 报告一个可复现的缺陷
+title: &quot;[Bug] &quot;
+labels: bug
+assignees: &quot;&quot;
+---
+
+**描述**
+简要说明问题。
+
+**复现步骤**
+1.
+2.
+
+**期望结果**
+
+**实际结果**
+
+**环境**
+- OS:
+- Browser:
+- Version:</code></pre></figure>
+<p>文件名以 <code>.md</code> 结尾即可；顶部的 YAML front matter 决定模板名称、默认标题前缀、默认标签与指派。也可以使用 <strong>Issue Forms</strong>（<code>.yml</code>）做表单式字段校验，适合需要强制填写版本号、复现步骤的项目。</p>
+<div class="admonition admonition--tip"><div class="admonition__icon"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3Z"/></svg></div><div class="admonition__body"><p class="admonition__title">提示</p><p><code>config.yml</code> 可以关闭空白 Issue，或把 Discussions 链接放进模板选择页：</p><figure class="codeblock" data-lang="yaml"><div class="codeblock__bar"><span class="codeblock__lang">YAML</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-yaml"><span class="tok-param">blank_issues_enabled</span>: <span class="tok-keyword">false</span>
+<span class="tok-param">contact_links</span>:
+  - <span class="tok-param">name</span>: 使用问题
+    <span class="tok-param">url</span>: https://github.com/OWNER/REPO/discussions
+    <span class="tok-param">about</span>: 请先在 Discussions 提问</code></pre></figure></div></div>
+<h2 id="sec-5" class="doc-heading">五、引用与自动关闭</h2>
+<p>在 PR 描述或提交信息里引用 Issue，合并后会自动关闭：</p>
+<figure class="codeblock" data-lang="text"><div class="codeblock__bar"><span class="codeblock__lang">输出</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-text">Closes #12
+Fixes #34, #35
+Resolves owner/repo#56</code></pre></figure>
+<p>支持的关键词包括 <code>close</code>、<code>closes</code>、<code>closed</code>、<code>fix</code>、<code>fixes</code>、<code>fixed</code>、<code>resolve</code>、<code>resolves</code>、<code>resolved</code>，大小写不敏感；同一行写多个编号需要用逗号分隔。只是提一下而不想关闭，用 <code>Refs #12</code> 或 <code>#12</code> 即可。</p>
+<h2 id="sec-6" class="doc-heading">六、搜索与筛选</h2>
+<p>Issue 页面顶部搜索框支持限定词，组合起来非常强：</p>
+<figure class="codeblock" data-lang="text"><div class="codeblock__bar"><span class="codeblock__lang">输出</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-text">is:issue is:open label:bug
+is:issue is:closed milestone:&quot;v1.2&quot;
+assignee:@me is:open
+author:octocat comments:&gt;10
+label:bug no:assignee
+created:&gt;=2026-01-01 sort:comments-desc</code></pre></figure>
+<p>常用限定词：</p>
+<div class="table-wrap"><table><caption>Issue 搜索限定词</caption><thead><tr><th>限定词</th><th>作用</th></tr></thead><tbody><tr><td><code>is:issue</code> / <code>is:pr</code></td><td>只看 Issue 或只看 PR</td></tr><tr><td><code>is:open</code> / <code>is:closed</code></td><td>按状态过滤</td></tr><tr><td><code>label:bug</code></td><td>按标签过滤，多个标签可叠加</td></tr><tr><td><code>assignee:@me</code></td><td>指派给我的</td></tr><tr><td><code>author:USER</code></td><td>按创建者过滤</td></tr><tr><td><code>milestone:v1.2</code></td><td>按里程碑过滤</td></tr><tr><td><code>no:assignee</code></td><td>没有负责人的</td></tr><tr><td><code>comments:&gt;10</code></td><td>评论数大于 10</td></tr><tr><td><code>created:&gt;=2026-01-01</code></td><td>按创建时间过滤</td></tr></tbody></table></div>
+<p>组织或全局搜索同样适用，加上 <code>repo:OWNER/REPO</code> 可以跨仓库查找。</p>
+<div class="admonition admonition--warning"><div class="admonition__icon"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M10.3 4.3 2.6 18a2 2 0 0 0 1.7 3h15.4a2 2 0 0 0 1.7-3L13.7 4.3a2 2 0 0 0-3.4 0Z"/><path d="M12 10v4M12 17h.01"/></svg></div><div class="admonition__body"><p class="admonition__title">注意</p><p>Issue 的自动关闭只在<strong>默认分支</strong>上的合并生效。如果 PR 合入的是其他分支，Issue 不会自动关闭；此时在 PR 里手动说明，合并到默认分支后再关。</p></div></div></div><nav class="pager" aria-label="翻页"><a class="pager-link pager-link--prev" href="fork.html"><span class="pager-dir">← 上一章</span><span class="pager-title">Fork 与开源贡献</span></a><a class="pager-link pager-link--next" href="markdown.html"><span class="pager-dir">下一章 →</span><span class="pager-title">Markdown 与 README 写作</span></a></nav></article><footer class="site-footer"><div class="site-footer__inner"><div class="site-footer__brand"><span class="brand-mark brand-mark--sm"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 7 4 5-4 5M12 17h7"/></svg></span>Tutorials 教程库</div><p class="site-footer__note">内容参考 GitHub Docs 与 GitHub CLI 官方文档整理，以 reStructuredText 编写，静态构建发布。</p><div class="site-footer__links"><a href="../index.html">教程库首页</a><a href="index.html">课程首页</a><a href="quiz.html">实战应用</a></div></div></footer>
+</main>
+<aside class="toc" aria-label="本页目录"><div class="toc-inner"><p class="toc-title">本页目录</p><nav class="toc-nav"><a class="toc-link toc-link--h2" href="#sec-1">一、Issue、Discussions 与 PR 的分工</a><a class="toc-link toc-link--h2" href="#sec-2">二、创建一条好 Issue</a><a class="toc-link toc-link--h2" href="#sec-3">三、标签、里程碑与指派</a><a class="toc-link toc-link--h2" href="#sec-4">四、Issue 模板</a><a class="toc-link toc-link--h2" href="#sec-5">五、引用与自动关闭</a><a class="toc-link toc-link--h2" href="#sec-6">六、搜索与筛选</a></nav></div></aside></div>
+<div class="search-modal" id="search-modal" hidden><div class="search-backdrop" data-close-search></div><div class="search-panel" role="dialog" aria-modal="true" aria-label="搜索教程"><div class="search-field"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.4-3.4"/></svg><input id="search-input" type="search" placeholder="搜索命令、概念或章节，例如 print" autocomplete="off" spellcheck="false" aria-label="搜索教程"><kbd>Esc</kbd></div><div class="search-results" id="search-results"><div class="search-empty"><p>输入关键词开始搜索</p><span>试试 “列表” 、 “生成器” 或 “Get-Process”</span></div></div><div class="search-foot"><span><kbd>↑</kbd><kbd>↓</kbd> 选择</span><span><kbd>↵</kbd> 打开</span><span><kbd>Esc</kbd> 关闭</span><span class="search-foot__brand">Tutorials 教程库</span></div></div></div>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>

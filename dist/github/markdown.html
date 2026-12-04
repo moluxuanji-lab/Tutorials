@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Markdown 与 README 写作 · GitHub</title>
+<meta name="description" content="掌握 GitHub Flavored Markdown 的常用语法、任务列表、代码块、表格、警报、Mermaid 与 README 组织方式。">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<script>(function(){try{var t=localStorage.getItem("pst-theme");if(!t){t=window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
+</head>
+<body class="page-doc" data-page="markdown" data-base="../">
+<header class="site-header"><div class="header-inner"><button class="icon-btn menu-btn" type="button" aria-label="打开目录" data-menu-toggle><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><a class="brand" href="../index.html" aria-label="Tutorials 教程库 首页"><span class="brand-mark"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 7 4 5-4 5M12 17h7"/></svg></span><span class="brand-text">Tutorials<span class="brand-sub">教程库</span></span><span class="brand-badge">GH</span></a><nav class="header-nav"><a href="index.html">课程首页</a><a href="../index.html">全部教程</a><a href="quiz.html">实战应用</a></nav><div class="header-actions"><button class="search-trigger" type="button" data-open-search><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.4-3.4"/></svg><span class="search-trigger__text">搜索教程</span><kbd class="search-trigger__kbd">Ctrl K</kbd></button><button class="icon-btn theme-btn" type="button" aria-label="切换主题" data-theme-toggle><svg class="icon-sun" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.4M12 19.6V22M2 12h2.4M19.6 12H22M4.9 4.9l1.7 1.7M17.4 17.4l1.7 1.7M19.1 4.9l-1.7 1.7M6.6 17.4l-1.7 1.7"/></svg><svg class="icon-moon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M20.5 14.4A8.6 8.6 0 0 1 9.6 3.5a8.6 8.6 0 1 0 10.9 10.9Z"/></svg></button></div></div><div class="scroll-progress" aria-hidden="true"><span class="scroll-progress__bar"></span></div></header><div class="drawer-backdrop" data-menu-close></div>
+<div class="layout">
+<aside class="sidebar" id="sidebar">
+<div class="sidebar-inner"><div class="side-course"><a class="side-back" href="../index.html">← 全部教程</a><a class="side-course__card" href="index.html"><span class="side-course__mark" style="background:linear-gradient(135deg,#24292f,#2da44e)">GH</span><span class="side-course__meta"><span class="side-course__name">GitHub</span><span class="side-course__desc">16 章 · 入门 → 进阶</span></span></a></div><div class="side-group"><p class="side-label">入门</p><ul class="side-list"><li><a class="side-link" href="tutorial.html"><span class="side-num">01</span><span class="side-text">GitHub 教程</span></a></li><li><a class="side-link" href="account.html"><span class="side-num">02</span><span class="side-text">GitHub 账号与安全设置</span></a></li><li><a class="side-link" href="repository.html"><span class="side-num">03</span><span class="side-text">创建仓库与初始化</span></a></li></ul></div><div class="side-group"><p class="side-label">日常协作</p><ul class="side-list"><li><a class="side-link" href="remote.html"><span class="side-num">04</span><span class="side-text">本地与远程：克隆、推送、拉取</span></a></li><li><a class="side-link" href="pull-request.html"><span class="side-num">05</span><span class="side-text">Pull Request：协作的核心</span></a></li><li><a class="side-link" href="fork.html"><span class="side-num">06</span><span class="side-text">Fork 与开源贡献</span></a></li><li><a class="side-link" href="issue.html"><span class="side-num">07</span><span class="side-text">Issue：任务、缺陷与讨论</span></a></li></ul></div><div class="side-group"><p class="side-label">内容与自动化</p><ul class="side-list"><li><a class="side-link is-active" href="markdown.html"><span class="side-num">08</span><span class="side-text">Markdown 与 README 写作</span></a></li><li><a class="side-link" href="actions-basic.html"><span class="side-num">09</span><span class="side-text">GitHub Actions 基础</span></a></li><li><a class="side-link" href="actions-advanced.html"><span class="side-num">10</span><span class="side-text">GitHub Actions 进阶</span></a></li><li><a class="side-link" href="pages.html"><span class="side-num">11</span><span class="side-text">GitHub Pages：免费托管静态站点</span></a></li><li><a class="side-link" href="release.html"><span class="side-num">12</span><span class="side-text">Release：把版本发布出去</span></a></li></ul></div><div class="side-group"><p class="side-label">管理与安全</p><ul class="side-list"><li><a class="side-link" href="projects.html"><span class="side-num">13</span><span class="side-text">Projects：跨仓库的项目管理</span></a></li><li><a class="side-link" href="cli.html"><span class="side-num">14</span><span class="side-text">GitHub CLI：把手上的活搬到终端</span></a></li><li><a class="side-link" href="security.html"><span class="side-num">15</span><span class="side-text">安全与仓库治理</span></a></li></ul></div><div class="side-group"><p class="side-label">实战与测验</p><ul class="side-list"><li><a class="side-link" href="quiz.html"><span class="side-num">16</span><span class="side-text">综合实战与测验</span></a></li></ul></div><div class="side-group"><p class="side-label">其他教程</p><ul class="side-list"><li><a class="side-link" href="../powershell/index.html"><span class="side-num">PS</span><span class="side-text">PowerShell</span></a></li><li><a class="side-link" href="../python/index.html"><span class="side-num">PY</span><span class="side-text">Python</span></a></li><li><a class="side-link" href="../cmake/index.html"><span class="side-num">CM</span><span class="side-text">CMake</span></a></li><li><a class="side-link" href="../git/index.html"><span class="side-num">GT</span><span class="side-text">Git</span></a></li></ul></div></div></aside>
+<main class="main" id="main">
+<article class="doc"><nav class="breadcrumb" aria-label="面包屑"><a href="../index.html">教程库</a><span>/</span><a href="index.html">GitHub</a><span>/</span><span>内容与自动化</span></nav><h1 class="doc-title">Markdown 与 README 写作</h1><p class="doc-lead">掌握 GitHub Flavored Markdown 的常用语法、任务列表、代码块、表格、警报、Mermaid 与 README 组织方式。</p><div class="doc-meta"><span>第 08 章</span><span class="doc-meta__dot"></span><span>约 6 分钟</span><span class="doc-meta__dot"></span><span>共 16 章</span></div><div class="doc-body">
+<p>GitHub 使用 <strong>GitHub Flavored Markdown（GFM）</strong> 渲染 <code>.md</code> 文件：在标准 Markdown 之上增加了表格、任务列表、删除线、自动链接、警报、脚注、数学公式与 Mermaid 图。Issue、PR 描述、评论、Wiki、README 都用同一套语法。</p>
+<h2 id="sec-1" class="doc-heading">一、基础语法</h2>
+<figure class="codeblock" data-lang="markdown"><div class="codeblock__bar"><span class="codeblock__lang">markdown</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-markdown"># 一级标题
+## 二级标题
+
+普通段落，**加粗**，*斜体*，~~删除线~~，`行内代码`。
+
+- 无序列表
+- 第二项
+  - 嵌套项
+
+1. 有序列表
+2. 第二项
+
+&gt; 引用段落
+
+[链接文字](https://github.com)
+![图片替代文本](images/demo.png)</code></pre></figure>
+<p>标题最多六级。段落之间留空行；列表与代码块前后也要留空行，否则渲染容易粘连。</p>
+<h2 id="sec-2" class="doc-heading">二、代码块与表格</h2>
+<p>代码块用三个反引号加语言标识，GitHub 会做语法高亮：</p>
+<figure class="codeblock" data-lang="markdown"><div class="codeblock__bar"><span class="codeblock__lang">markdown</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-markdown">```bash
+git switch -c feature/login
+git push -u origin feature/login
+```
+
+```yaml
+name: CI
+on: [push]
+```</code></pre></figure>
+<p>表格用管道符与分隔行：</p>
+<figure class="codeblock" data-lang="markdown"><div class="codeblock__bar"><span class="codeblock__lang">markdown</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-markdown">| 命令 | 作用 |
+| --- | --- |
+| `git status` | 查看状态 |
+| `git log` | 查看历史 |</code></pre></figure>
+<p>对齐方式由分隔行决定：<code>:---</code> 左对齐、<code>:---:</code> 居中、<code>---:</code> 右对齐。</p>
+<h2 id="sec-3" class="doc-heading">三、任务列表与折叠</h2>
+<p>任务列表在 Issue/PR 里会显示可勾选复选框，进度会汇总到列表顶部：</p>
+<figure class="codeblock" data-lang="markdown"><div class="codeblock__bar"><span class="codeblock__lang">markdown</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-markdown">- [x] 完成登录表单
+- [ ] 补充单元测试
+- [ ] 更新文档</code></pre></figure>
+<p>长日志或大段输出可以折叠，避免刷屏：</p>
+<figure class="codeblock" data-lang="markdown"><div class="codeblock__bar"><span class="codeblock__lang">markdown</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-markdown">&lt;details&gt;
+&lt;summary&gt;点击展开完整日志&lt;/summary&gt;
+
+```text
+... 很长很长的日志 ...
+```
+
+&lt;/details&gt;</code></pre></figure>
+<p>GitHub 允许在 Markdown 中直接写部分 HTML，<code>&lt;details&gt;</code>、<code>&lt;summary&gt;</code>、<code>&lt;br&gt;</code>、<code>&lt;sub&gt;</code> 等都可用；但复杂 HTML 会被安全策略过滤，优先用原生 Markdown。</p>
+<h2 id="sec-4" class="doc-heading">四、GitHub 扩展：警报、Mermaid、脚注</h2>
+<p><strong>警报（Alerts）</strong> 用引用块加类型标记，渲染成带颜色的提示框，支持五种类型：</p>
+<figure class="codeblock" data-lang="markdown"><div class="codeblock__bar"><span class="codeblock__lang">markdown</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-markdown">&gt; [!NOTE]
+&gt; 有用的补充信息。
+
+&gt; [!TIP]
+&gt; 更省事的做法。
+
+&gt; [!IMPORTANT]
+&gt; 必须知道的关键信息。
+
+&gt; [!WARNING]
+&gt; 可能造成数据丢失。
+
+&gt; [!CAUTION]
+&gt; 高风险操作的警告。</code></pre></figure>
+<p><strong>Mermaid</strong> 用代码块声明语言即可画流程图、时序图、甘特图：</p>
+<figure class="codeblock" data-lang="markdown"><div class="codeblock__bar"><span class="codeblock__lang">markdown</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-markdown">```mermaid
+flowchart LR
+  A[开分支] --&gt; B[提交]
+  B --&gt; C[推送]
+  C --&gt; D[创建 PR]
+  D --&gt; E[评审与合并]
+```</code></pre></figure>
+<p><strong>脚注</strong> 用 <code>[^1]</code> 标记，文末统一解释：</p>
+<figure class="codeblock" data-lang="markdown"><div class="codeblock__bar"><span class="codeblock__lang">markdown</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-markdown">这里有一个结论[^1]。
+
+[^1]: 数据来源与说明。</code></pre></figure>
+<p><strong>数学公式</strong> 用 <code>$...$</code>（行内）或 <code>$$...$$</code>（独立成段），GitHub 原生支持 MathJax 渲染。</p>
+<h2 id="sec-5" class="doc-heading">五、相对链接、图片与徽章</h2>
+<p>仓库内链接优先用相对路径，这样 fork、镜像、离线浏览都不会断：</p>
+<figure class="codeblock" data-lang="markdown"><div class="codeblock__bar"><span class="codeblock__lang">markdown</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-markdown">[安装说明](docs/install.md)
+[贡献指南](./CONTRIBUTING.md)
+![架构图](docs/assets/architecture.png)</code></pre></figure>
+<p>指向某个分支的固定内容，可以用 <code>blob</code> 链接；需要永久引用某次提交，用 commit SHA：</p>
+<figure class="codeblock" data-lang="text"><div class="codeblock__bar"><span class="codeblock__lang">输出</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-text">https://github.com/OWNER/REPO/blob/main/docs/install.md
+https://github.com/OWNER/REPO/blob/9a0d3e1/docs/install.md</code></pre></figure>
+<p>徽章（badge）常用 shields.io 生成，放在 README 顶部展示构建状态、版本、许可证：</p>
+<figure class="codeblock" data-lang="markdown"><div class="codeblock__bar"><span class="codeblock__lang">markdown</span><button class="codeblock__copy" type="button" aria-label="复制代码"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>复制</span></button></div><pre class=""><code class="language-markdown">![CI](https://github.com/OWNER/REPO/actions/workflows/ci.yml/badge.svg)
+![License](https://img.shields.io/badge/license-MIT-blue.svg)</code></pre></figure>
+<p>Actions 徽章地址可以在 <strong>Actions → 某个 workflow → 右上角 … → Create status badge</strong> 里直接复制，比自己拼 URL 可靠。</p>
+<h2 id="sec-6" class="doc-heading">六、README 的结构</h2>
+<p>一个能让人快速上手的 README，通常按这个顺序：</p>
+<ol><li><p><strong>项目名 + 一句话定位</strong>：这是什么、解决什么问题。</p></li><li><p><strong>徽章</strong>：CI、版本、License（可选，别堆太多）。</p></li><li><p><strong>快速开始</strong>：安装、配置、最小可运行命令。</p></li><li><p><strong>使用示例</strong>：输入与输出，最好可直接复制。</p></li><li><p><strong>目录结构</strong>：只列关键目录，不必贴完整树。</p></li><li><p><strong>贡献与测试</strong>：如何跑测试、提交 PR、代码规范。</p></li><li><p><strong>License</strong>：许可证名称与链接。</p></li></ol>
+<div class="admonition admonition--tip"><div class="admonition__icon"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3Z"/></svg></div><div class="admonition__body"><p class="admonition__title">提示</p><p>写 README 时假设读者<strong>完全不懂你的项目</strong>：每条命令都能直接粘贴运行，每个占位符都说明要替换成什么。可以在 GitHub 网页的预览标签里实时检查渲染效果，再提交。</p></div></div></div><nav class="pager" aria-label="翻页"><a class="pager-link pager-link--prev" href="issue.html"><span class="pager-dir">← 上一章</span><span class="pager-title">Issue：任务、缺陷与讨论</span></a><a class="pager-link pager-link--next" href="actions-basic.html"><span class="pager-dir">下一章 →</span><span class="pager-title">GitHub Actions 基础</span></a></nav></article><footer class="site-footer"><div class="site-footer__inner"><div class="site-footer__brand"><span class="brand-mark brand-mark--sm"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 7 4 5-4 5M12 17h7"/></svg></span>Tutorials 教程库</div><p class="site-footer__note">内容参考 GitHub Docs 与 GitHub CLI 官方文档整理，以 reStructuredText 编写，静态构建发布。</p><div class="site-footer__links"><a href="../index.html">教程库首页</a><a href="index.html">课程首页</a><a href="quiz.html">实战应用</a></div></div></footer>
+</main>
+<aside class="toc" aria-label="本页目录"><div class="toc-inner"><p class="toc-title">本页目录</p><nav class="toc-nav"><a class="toc-link toc-link--h2" href="#sec-1">一、基础语法</a><a class="toc-link toc-link--h2" href="#sec-2">二、代码块与表格</a><a class="toc-link toc-link--h2" href="#sec-3">三、任务列表与折叠</a><a class="toc-link toc-link--h2" href="#sec-4">四、GitHub 扩展：警报、Mermaid、脚注</a><a class="toc-link toc-link--h2" href="#sec-5">五、相对链接、图片与徽章</a><a class="toc-link toc-link--h2" href="#sec-6">六、README 的结构</a></nav></div></aside></div>
+<div class="search-modal" id="search-modal" hidden><div class="search-backdrop" data-close-search></div><div class="search-panel" role="dialog" aria-modal="true" aria-label="搜索教程"><div class="search-field"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.4-3.4"/></svg><input id="search-input" type="search" placeholder="搜索命令、概念或章节，例如 print" autocomplete="off" spellcheck="false" aria-label="搜索教程"><kbd>Esc</kbd></div><div class="search-results" id="search-results"><div class="search-empty"><p>输入关键词开始搜索</p><span>试试 “列表” 、 “生成器” 或 “Get-Process”</span></div></div><div class="search-foot"><span><kbd>↑</kbd><kbd>↓</kbd> 选择</span><span><kbd>↵</kbd> 打开</span><span><kbd>Esc</kbd> 关闭</span><span class="search-foot__brand">Tutorials 教程库</span></div></div></div>
+<script src="../assets/app.js" defer></script>
+</body>
+</html>
