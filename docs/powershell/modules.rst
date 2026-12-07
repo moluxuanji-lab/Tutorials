@@ -52,7 +52,7 @@ PowerShell 7.6 内置的包管理模块是 **PSResourceGet 1.2**，命令统一�
    Get-PSResourceRepository
    Set-PSResourceRepository -Name PSGallery -Trusted
 
-``-TrustRepository`` 表示不再逐次确认。首次使用 PSGallery 时，也可以先将其标记为可信，之后安装就不会反复提示。
+``PSGallery`` 指向官方的 `PowerShell Gallery <https://www.powershellgallery.com/>`_，默认已注册。``-TrustRepository`` 表示不再逐次确认。首次使用 PSGallery 时，也可以先将其标记为可信，之后安装就不会反复提示。
 
 二、版本锁定与私有仓库
 ----------------------

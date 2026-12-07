@@ -62,3 +62,4 @@ PowerShell 入门实例
 
 * 官方文档：`Microsoft PowerShell 文档 <https://docs.microsoft.com/powershell/>`_
 * 开源仓库：`PowerShell on GitHub <https://github.com/PowerShell/PowerShell>`_
+* 模块仓库：`PowerShell Gallery <https://www.powershellgallery.com/>`_，官方模块与脚本仓库，可用 ``Install-Module`` 直接安装
